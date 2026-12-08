@@ -694,6 +694,12 @@ h2 {
 }
 .try-birth { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-faint); }
 .try-birth-note { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-faint); line-height: 1.55; }
+.try-lab { display: block; margin: 0 0 5px; font-size: 13px; font-weight: 600;
+  color: var(--ink-muted); letter-spacing: .01em; }
+/* min-width:0 because the grid item is now this DIV and not the input: a
+   date input reports a wide intrinsic size and a `1fr` track respects it,
+   which is how a two-column row silently grows past its panel. */
+.try-fld { min-width: 0; }
 
 
 .try-birth.prashna-on .try-row { display: none; }
@@ -1156,8 +1162,13 @@ a { color: var(--plum-deep); }
         <h2>Take your first reading with Ru</h2>
         <p id="try-promise">Join the list, and she reads you once — here, before the app opens.</p>
         <p class="try-lang-row">
+          <!-- 🔴 ONE NAME PER FIELD, and it is the visible label. An explicit
+               aria-label WINS over a <label for>, so adding one here silences
+               the words on screen and lets the two drift apart (WCAG 2.5.3).
+               `tools/check-labels.cjs` sweeps every page for this; run it
+               before publishing. -->
           <label for="try-lang">Ru writes in</label>
-          <select id="try-lang" aria-label="The language Ru writes to you in">
+          <select id="try-lang">
             <option value="en">English</option>
             <option value="hinglish">Hinglish</option>
           </select>
@@ -1238,11 +1249,29 @@ a { color: var(--plum-deep); }
           
           <p class="try-birth-note" id="try-prashna-note" hidden>A Prashna kundli is cast for this
             moment, not for your birth. Ru needs one thing: where you are right now.</p>
+          <!-- Visible labels, and no aria-label on either: one name per field
+               (see above). The placeholders stay as the hint; the labels are
+               what survives typing.
+
+               "Time of birth" with no "if you know it": `readyToAsk()` refuses
+               without a time on this surface, so the name must not offer a
+               choice the Read button does not give. -->
           <div class="try-row">
-            <input id="try-dob" type="date" aria-label="Date of birth">
-            <input id="try-tob" type="time" aria-label="Time of birth, if you know it">
+            <div class="try-fld">
+              <label class="try-lab" for="try-dob">Date of birth</label>
+              <input id="try-dob" type="date">
+            </div>
+            <div class="try-fld">
+              <label class="try-lab" for="try-tob">Time of birth</label>
+              <input id="try-tob" type="time">
+            </div>
           </div>
-          <input id="try-pob" type="text" maxlength="120" placeholder="Town or city of birth" aria-label="Place of birth"
+          <!-- 🔴 THE LABEL AND THE PLACEHOLDER SAY THE SAME WORDS, AND ONLY
+               `setPlaceQuestion()` WRITES EITHER. This copy here is the
+               no-JS default and the "birth" branch of that helper must match
+               it word for word. -->
+          <label class="try-lab" for="try-pob" id="try-pob-lab">Town or city of birth</label>
+          <input id="try-pob" type="text" maxlength="120" placeholder="Town or city of birth"
                  autocomplete="off" role="combobox" aria-expanded="false" aria-controls="try-places">
           
           <ul class="try-places" id="try-places" role="listbox" aria-label="Matching places"></ul>
@@ -1281,8 +1310,9 @@ a { color: var(--plum-deep); }
         
         <form class="try-ask" id="try-form" novalidate hidden>
           <label class="sr-only" for="try-q">Your question</label>
-          <textarea id="try-q" rows="3" maxlength="300"
-                    placeholder="What would you like to ask?" aria-label="Your question"></textarea>
+          <!-- One name, and it is the sr-only <label for> above. -->
+        <textarea id="try-q" rows="3" maxlength="300"
+                    placeholder="What would you like to ask?"></textarea>
           <button class="btn btn-primary" type="submit" id="try-go">Ask Ru</button>
           <p class="wl-msg" id="try-msg" role="status" aria-live="polite"></p>
         </form>
@@ -1328,8 +1358,9 @@ a { color: var(--plum-deep); }
       
       <form class="try-panel try-follow" id="try-follow" novalidate hidden>
         <label class="sr-only" for="try-fq">Ask her something else</label>
+        <!-- The sr-only <label for> above is the only name. -->
         <textarea id="try-fq" rows="2" maxlength="300"
-                  placeholder="Ask her something else…" aria-label="Ask her something else"></textarea>
+                  placeholder="Ask her something else…"></textarea>
         <button class="btn btn-primary" type="submit" id="try-follow-go">Ask</button>
         <p class="wl-msg" id="try-follow-msg" role="status" aria-live="polite"></p>
       </form>
@@ -3256,13 +3287,7 @@ if (reduce || !("IntersectionObserver" in window)) {
             var bFld = document.getElementById("try-birth-fields");
             if (bAsk) bAsk.hidden = false;
             if (bFld) bFld.hidden = true;
-            var bb2 = document.getElementById("try-birth");
-            if (bb2) bb2.classList.remove("prashna-on");
-            var m1 = document.getElementById("try-birth-note"), m2 = document.getElementById("try-prashna-note");
-            if (m1) m1.hidden = false;
-            if (m2) m2.hidden = true;
-            var pb = document.getElementById("try-pob");
-            if (pb) pb.placeholder = "Town or city of birth";
+            setPlaceQuestion("birth");
         } else {
             buildDeck(deckSizes[chosen] || deckSizes.tarot);
         }
@@ -3275,6 +3300,29 @@ if (reduce || !("IntersectionObserver" in window)) {
        itself — while the question box was still gated shut on empty birth
        details, and the visitor was left looking at nothing with no control to
        press. Two readers of one condition is how they drift, so there is one. */
+    /* 🔴 ONE WRITER FOR "WHICH PLACE?" — the box asks for a BIRTHPLACE in a
+       chart reading and for WHERE YOU ARE STANDING in a Prashna, and four
+       surfaces have to agree: the class that hides the date row, the two
+       notes, the placeholder, and the visible label a screen reader speaks.
+
+       Every branch calls this. A surface added HERE reaches all of them; a
+       surface added to a branch is the defect coming back. */
+    function setPlaceQuestion(mode) {
+        var now = mode === "now";
+        var box = document.getElementById("try-birth");
+        if (box) box.classList[now ? "add" : "remove"]("prashna-on");
+        var birthNote = document.getElementById("try-birth-note");
+        var nowNote = document.getElementById("try-prashna-note");
+        if (birthNote) birthNote.hidden = now;
+        if (nowNote) nowNote.hidden = !now;
+        /* The SAME string into both: the label is the accessible name and the
+           placeholder is the sighted hint for the same box. */
+        var q = now ? "Town or city you are in now" : "Town or city of birth";
+        var input = document.getElementById("try-pob");
+        var label = document.getElementById("try-pob-lab");
+        if (input) input.placeholder = q;
+        if (label) label.textContent = q;
+    }
     function readyToAsk() {
         if (cardsWanted) return picked !== null;
         var dob = document.getElementById("try-dob");
@@ -3334,6 +3382,9 @@ if (reduce || !("IntersectionObserver" in window)) {
         }
         if (yes) yes.addEventListener("click", function() {
             prashna = false;
+            /* This branch resets the place question itself rather than
+               relying on whatever ran before it. */
+            setPlaceQuestion("birth");
             if (ask) ask.hidden = true;
             if (fields) fields.hidden = false;
             var dob = document.getElementById("try-dob");
@@ -3349,14 +3400,9 @@ if (reduce || !("IntersectionObserver" in window)) {
             clearBirth();
             if (ask) ask.hidden = true;
             if (fields) fields.hidden = false;
-            var bb = document.getElementById("try-birth");
-            if (bb) bb.classList.add("prashna-on");
-            var n1 = document.getElementById("try-birth-note"), n2 = document.getElementById("try-prashna-note");
-            if (n1) n1.hidden = true;
-            if (n2) n2.hidden = false;
+            setPlaceQuestion("now");
             var pp = document.getElementById("try-pob");
             if (pp) {
-                pp.placeholder = "Town or city you are in now";
                 try {
                     pp.focus();
                 } catch (e) {}

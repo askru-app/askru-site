@@ -404,7 +404,7 @@
           <span class="logo askru"><img src="assets/ask-ru-logo.webp" alt="" width="512" height="512" /></span>
           <h2>Ask Ru</h2>
           <p id="d-askru">Readings with Ru — from your birth chart, from tarot cards you pick yourself, or from an Oracle card.</p>
-          <span id="askru-chip" class="chip">App ready November 2026</span>
+          <span id="askru-chip" class="chip">Web live · Play launch 12 Feb 2027</span>
           <span id="askru-go" class="go">Open room <span aria-hidden="true">→</span></span>
         </button>
       </div>
@@ -454,7 +454,7 @@
         <div class="sec-head"><h2 id="vid-h">See the product</h2></div>
         <p class="sec-note">A 3-minute walkthrough of the built app — every screen here is the real design, not a concept.</p>
         <div id="video-slot"></div>
-        <p class="white-note"><strong>Teatalz's launch is being re-planned as funds allow.</strong> Ask Ru, from the same company, will be ready by November 2026.</p>
+        <p class="white-note"><strong>Teatalz's launch is being re-planned as funds allow.</strong> Ask Ru, from the same company, is live on the web; its Google Play launch is proposed for 12 February 2027.</p>
       </section>
 
       <section class="sec" aria-labelledby="dr-t-h">
@@ -470,7 +470,7 @@
       <button class="backlink" type="button" data-back>← All rooms</button>
       <header class="roomhead">
         <img src="assets/ask-ru-logo.webp" alt="" />
-        <div><h1 id="h-askru">Ask Ru</h1><div class="sub">App ready November 2026</div></div>
+        <div><h1 id="h-askru">Ask Ru</h1><div class="sub">Live on the web · Google Play launch proposed 12 February 2027</div></div>
         <span class="badge">Private · Invited investors</span>
       </header>
       <p class="room-intro">Ask Ru is a separate app from the same company, with Ru as its face. Its build status and documents are kept in Ask Ru’s own data room.</p>
@@ -492,7 +492,7 @@
 
       <section class="sec" aria-labelledby="bs-a-h">
         <div class="sec-head"><h2 id="bs-a-h">Build status</h2></div>
-        <p class="sec-note">Milestones towards the app being ready by November 2026. Achieved means built and checked in our records; dates are when that happened.</p>
+        <p class="sec-note">Milestones towards the Google Play launch, proposed for 12 February 2027. Achieved means built and checked in our records; dates are when that happened.</p>
         <div id="a-bs" aria-live="polite"><span class="muted">Loading…</span></div>
       </section>
 
@@ -743,13 +743,13 @@ function paintAskRuTile() {
     if (askRuReady()) {
         t.removeAttribute("aria-disabled");
         $("askru-chip").className = "chip";
-        $("askru-chip").textContent = "App ready November 2026";
+        $("askru-chip").textContent = "Web live · Play launch 12 Feb 2027";
         $("askru-go").innerHTML = 'Open room <span aria-hidden="true">→</span>';
     } else {
         t.setAttribute("aria-disabled", "true");
         $("askru-chip").className = "chip soon";
         $("askru-chip").textContent = "Opening soon";
-        $("askru-go").textContent = "App ready November 2026";
+        $("askru-go").textContent = "Web live · Play launch 12 Feb 2027";
     }
 }
 

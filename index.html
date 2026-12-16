@@ -368,7 +368,9 @@ h2 {
 
 
 .flows { display: grid; gap: 22px; }
-@media (min-width: 880px) { .flows { grid-template-columns: repeat(3, 1fr); gap: 26px; } }
+/* Two up, then two up again: four flows in a three-column grid leave one
+   orphan on a row of its own. Changed 16 Dec 2026 with the Prashna column. */
+@media (min-width: 880px) { .flows { grid-template-columns: repeat(2, 1fr); gap: 26px; } }
 .flow {
   background: var(--card); border: 1px solid var(--line); border-radius: 20px;
   padding: 24px 24px 20px; box-shadow: var(--shadow);
@@ -1226,6 +1228,33 @@ a { color: var(--plum-deep); }
         </div>
 
         
+        <!-- 🔴 THE QUESTION IS ASKED FIRST — 16 December 2026.
+             FOUNDER: *"Website reading order: question first, like the app."*
+             This <form> used to sit BELOW #try-cards, so the website asked for
+             the question only after a card had been picked — the app asks it
+             before the shuffle. Moving the node is half of it; #try-ritual is
+             now gated on the question (gateRitual) and the deck is laid only
+             after it, so the ORDER changed and not just the layout.
+
+             ⚠️ IT IS STILL THE LAST PRESS TOO. "Ask Ru" is the only thing
+             that calls try-ru, and it stays that way: after the pick, gateAsk()
+             scrolls back up to this box with the question still in it. A card
+             tap firing the reading by itself would leave the person looking at
+             a hidden button for the whole call, with no "Ru is reading…".
+
+             🔵 WHAT THIS DOES NOT DO: there is no "who picks the card" step
+             on this page. The app asks it; here the person always picks, and
+             nothing on this surface can draw for them. -->
+        <form class="try-ask" id="try-form" novalidate hidden>
+          <label class="sr-only" for="try-q">Your question</label>
+          <!-- One name, and it is the sr-only <label for> above. -->
+        <textarea id="try-q" rows="3" maxlength="300"
+                    placeholder="What would you like to ask?"></textarea>
+          <button class="btn btn-primary" type="submit" id="try-go">Ask Ru</button>
+          <p class="wl-msg" id="try-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        
         <!-- 🔴 THIS IS THE VEDIC BLOCK, AND IT SITS IN THE SHARED PANEL.
              A grep for "date, time and place of birth" lands here, inside
              #try-pick, which also holds the Tarot and Oracle controls — and it
@@ -1307,15 +1336,6 @@ a { color: var(--plum-deep); }
           </div>
         </div>
 
-        
-        <form class="try-ask" id="try-form" novalidate hidden>
-          <label class="sr-only" for="try-q">Your question</label>
-          <!-- One name, and it is the sr-only <label for> above. -->
-        <textarea id="try-q" rows="3" maxlength="300"
-                    placeholder="What would you like to ask?"></textarea>
-          <button class="btn btn-primary" type="submit" id="try-go">Ask Ru</button>
-          <p class="wl-msg" id="try-msg" role="status" aria-live="polite"></p>
-        </form>
       </div>
 
       <div class="try-out" id="try-out" hidden aria-live="polite"></div>
@@ -1686,7 +1706,7 @@ a { color: var(--plum-deep); }
     <div class="wrap">
       <div class="section-head reveal">
         <h2>How a reading goes</h2>
-        <p>Three sections, three different paths. The difference is the point — in one you never touch a card, in another you pick every one of them.</p>
+        <p>Four sections, four different paths. The difference is the point — in one you never touch a card, in another you pick every one of them.</p>
       </div>
       <div class="flows">
         
@@ -1717,7 +1737,29 @@ a { color: var(--plum-deep); }
             <li><strong>One card, drawn with a breath.</strong> Its own deck, not the tarot in another coat.</li>
             <li><strong>One short message.</strong> No spread, no positions, nothing to decode.</li>
           </ol>
-          <p class="flow-note">The shortest of the three, on purpose.</p>
+          <p class="flow-note">The shortest of the four, on purpose.</p>
+        </div>
+
+        <!-- 🔴 THE FOURTH PATH, ADDED 16 December 2026 — and it was added
+             because of the number above it. FOUNDER: *write "four" sections,
+             not three.* "Four of them you can try on this page" has been true
+             higher up the page since 8 Dec; this section still said "Three
+             sections, three different paths" over three columns.
+
+             ⚠️ CHANGING THE WORD ALONE WOULD HAVE BEEN A NEW LIE. "Four"
+             over three columns is a count whose noun is not there. The fourth
+             IS on this page — #try-birth-prashna, the "No — read this moment"
+             button — and every step below is read off that branch:
+             setPlaceQuestion("now") asks only where you are, and the submit
+             sends birth.place with no date and no time. -->
+        <div class="flow reveal d1">
+          <p class="flow-tag">Prashna</p>
+          <ol>
+            <li><strong>You do not know your birth time.</strong> Say so, and this is the path she takes — no date, no time, nothing to look up.</li>
+            <li><strong>Where you are, now.</strong> The one thing she needs. The chart is cast for this moment, in the place you are standing.</li>
+            <li><strong>She reads that chart, and only that.</strong> One question, answered from the moment you asked it.</li>
+          </ol>
+          <p class="flow-note">The same chart method as Vedic, without the birth details.</p>
         </div>
       </div>
     </div>
@@ -2034,6 +2076,22 @@ if (reduce || !("IntersectionObserver" in window)) {
     var ritualMsg = document.getElementById("try-ritual-msg");
     var cardsWanted = false;
     ritualGo.addEventListener("click", function() {
+        /* 🔴 NOTHING IS SHUFFLED BEFORE THE QUESTION — 16 Dec 2026. This panel
+           is only up because gateRitual() saw a question, but it is never
+           taken down again, so the question can still be emptied while it is
+           on screen. This is the gate that lays the deck, so this is where the
+           order is actually enforced. */
+        if (!questionWritten()) {
+            say(ritualMsg, "Write your question first — it is just above.", "bad");
+            try {
+                q.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+                q.focus();
+            } catch (e) {}
+            return;
+        }
         /* Read takes the panel down with it. So it only goes down once there is
            something to come back up — otherwise it stays, and says why. */
         if (!cardsWanted && !readyToAsk()) {
@@ -2236,6 +2294,13 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (b) b.value = p.pob || "";
         chosenPlaceId = p.placeId || null;
         if (q && p.q) q.value = p.q;
+        /* 🔴 AND THE RITUAL HAS TO COME BACK WITH IT — 16 December 2026.
+           Setting q.value in script fires no "input" event, so gateRitual()
+           never ran and #try-ritual stayed hidden — which made the
+           `!ritual.hidden` guard below false and the ritualGo.click() a no-op.
+           That is the 22 November money bug again, reached through the new
+           order: payment taken, deck never laid, nobody can pick. */
+        gateRitual();
         /* 🔴 A CARD IS NEVER RESTORED, BUT THE PERSON MUST REACH THE PICK —
            22 November 2026, and this is the half I got wrong the first time.
 
@@ -3261,7 +3326,16 @@ if (reduce || !("IntersectionObserver" in window)) {
             x.setAttribute("aria-pressed", String(x === b));
         });
         birth.hidden = chosen !== "vedic";
-        ritual.hidden = false;
+        /* 🔴 THE QUIET MOMENTS WAIT FOR THE QUESTION — 16 Dec 2026. This line
+           used to OPEN the panel, so the three breaths and "Pick my card" came
+           up the instant a mode was chosen and the question was asked at the
+           very end. gateRitual() opens it now, and only once there is a
+           question to hold during them.
+
+           ⚠️ The assignment that opens it is not written anywhere else, in
+           code or in prose — a check that counts the writers of this property
+           cannot tell a sentence about one from one. */
+        ritual.hidden = true;
         say(ritualMsg, "");
         ritualClosing.textContent = chosen === "vedic" ? "Then press Read." : "Then pick your card.";
         ritualGo.textContent = chosen === "vedic" ? "Read" : "Pick my card";
@@ -3269,7 +3343,12 @@ if (reduce || !("IntersectionObserver" in window)) {
         cardsWanted = chosen !== "vedic";
         picked = null;
         prashna = false;
-        askForm.hidden = true;
+        /* 🔴 OPEN, NOT GATED — 16 Dec 2026. gateAsk() only ever unhides this
+           box once readyToAsk() is true, which on a card mode means AFTER the
+           pick. That is the order the founder asked us to turn round, so the
+           box opens with the mode and the submit handler carries the refusal
+           instead (see "NOT READY YET" there). */
+        askForm.hidden = false;
         /* 🔴 21 Nov 2026 — the angel goes with the section. Tarot’s angel sitting
            above an Oracle reading is the same wrongness as Tarot's cards would be,
            and this handler already clears everything else for that reason. */
@@ -3345,6 +3424,31 @@ if (reduce || !("IntersectionObserver" in window)) {
             q.focus();
         } catch (e) {}
     }
+    /* 🔴 QUESTION → QUIET MOMENTS → SHUFFLE → PICK — 16 December 2026.
+       FOUNDER: *"Website reading order: question first, like the app."*
+
+       The app goes question → shuffle → Ru asks who picks → two quiet
+       moments → the person picks. This page went mode → quiet moments →
+       shuffle → pick → question, which is the one step he named.
+
+       ONE WRITER for "may the ritual show": the mode handler hides it, this
+       opens it, and nothing else touches #try-ritual on the way in. It never
+       hides it again — editing a question down to two letters after the deck
+       is out must not take the only control on screen away with it.
+
+       ⚠️ FOUR CHARACTERS, BECAUSE THAT IS WHAT THE SUBMIT ALREADY REFUSES
+       ("Write your question first — a few words is enough"). A second,
+       different threshold here is two readers of one condition. */
+    function questionWritten() {
+        return !!q && (q.value || "").trim().length >= 4;
+    }
+    function gateRitual() {
+        if (!chosen) return;
+        if (!questionWritten()) return;
+        if (!ritual.hidden) return;
+        ritual.hidden = false;
+    }
+    if (q) q.addEventListener("input", gateRitual);
     [ "try-dob", "try-tob", "try-pob" ].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener("input", function() {
@@ -3818,10 +3922,28 @@ if (reduce || !("IntersectionObserver" in window)) {
             q.focus();
             return;
         }
-        if (chosen === "tarot" && picked === null) {
-            say(msg, "Pick one of the five first — she reads the one you choose.", "bad");
-            try {
-                deck.scrollIntoView({
+        /* 🔴 NOT READY YET — 16 December 2026, and this guard is the price of
+           asking the question first. The box used to be HIDDEN until
+           readyToAsk() was true, so this handler could assume a picked card
+           and, on Vedic, a date, a time and a place. It is open from the mode
+           choice now, so the same refusal has to be said out loud here.
+
+           ⚠️ IT REPLACED A TAROT-ONLY TEST. The old line read
+           `chosen === "tarot" && picked === null` and said nothing at all on
+           Oracle — readyToAsk() covers every mode, and it is the one
+           readyToAsk() the ritual button already asks. */
+        if (!readyToAsk()) {
+            gateRitual();
+            var waiting = cardsWanted
+                ? (cards.hidden
+                    ? [ "A moment first — the three breaths are just below, and then you pick.", ritual ]
+                    : [ "Pick your card first — she reads the one you choose.", deck ])
+                : [ prashna
+                    ? "Ru needs the place you are asking from — it is just below."
+                    : "Ru needs your date, time and place of birth — they are just below.", birth ];
+            say(msg, waiting[0], "bad");
+            if (waiting[1]) try {
+                waiting[1].scrollIntoView({
                     behavior: "smooth",
                     block: "center"
                 });

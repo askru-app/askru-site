@@ -78,6 +78,17 @@
     
     .wl-slice { margin: 10px 0 0; font-size: 13px; opacity: .7; }
 
+      /* 🔴 16 Dec 2026 — the waiting list is a dropdown, paged 25 at a time. */
+      .wl-drop > summary.wl-sum { cursor: pointer; font-weight: 600; padding: 8px 0; list-style: revert; }
+      .wl-drop > summary.wl-sum::marker { opacity: .55; }
+      .wl-pager { display: flex; align-items: center; gap: 14px; margin: 12px 0 0; }
+      .wl-pg { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .85; }
+      .wl-pg:hover:not([disabled]) { opacity: 1; }
+      /* ⚠️ Visibly dead, not invisible: a reader on the last page should see that
+         Next exists and has nothing left, not wonder where the button went. */
+      .wl-pg[disabled] { opacity: .35; cursor: default; }
+      .wl-pgnote { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; }
+
     
     .card{width:100%;max-width:var(--form);margin:4vh auto 0;background:rgba(30,14,25,.62);border:1px solid var(--border);
       border-radius:24px;padding:32px 30px 26px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -1138,18 +1149,71 @@ async function loadAskRuWaitlist() {
            ⚠️ AND IT SURVIVES A SLICE. When this shows only the most recent rows,
            numbering from 1 would be a different lie, so the first row shown takes
            its true position among the people who are actually listed. */
-        var firstPos = people.length < total ? (total - people.length + 1) : 1;
-        var rows = people.map(function(p, i) {
-            return "<tr>" + '<td class="wl-rank">' + esc(String(firstPos + i)) + "</td>" + "<td>" + esc(p.name || "—") + "</td>" + '<td class="wl-mail">' + esc(p.email || "—") + "</td>" + "<td>" + esc(p.language || "—") + "</td>" + "<td>" + esc(fmtDay(p.joined)) + "</td>" + "</tr>";
-        }).join("");
-        var table = '<div class="wl-tablewrap"><table class="wl">' + "<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Language</th><th>Joined</th></tr></thead>" + "<tbody>" + rows + "</tbody></table></div>";
-        var slice = people.length < total ? '<p class="wl-slice">Showing the ' + people.length + " most recent of " + total.toLocaleString("en-IN") + ".</p>" : "";
-        box.innerHTML = head + table + slice;
+        /* 🔴 25 AT A TIME, IN A DROPDOWN — 16 December 2026, his instruction.
+           The table was drawing every listed person at once; at 54 rows it already
+           pushed the rest of the room off the screen, and it only grows.
+        
+           🔴 THE NUMBERS DO NOT RESTART ON PAGE 2, AND THAT IS THE WHOLE TRAP. The
+           note above records what happened the last time this column was wrong: the
+           founder read a table numbered 4..42 under a headline that said 32, on the
+           one page whose claim is "counted from our own database, not an estimate".
+           Paging is exactly where that recurs — a per-page index would print 1..25
+           on every page and quietly renumber 54 people into 25. So the row keeps its
+           ABSOLUTE position (firstPos + its index in the whole list), and the pager
+           only decides which slice of that list is on screen.
+        
+           ⚠️ The RPC returns at most the 200 most recent, so paging walks THAT list,
+           not the table. The "most recent of total" line below still says so, and it
+           is the only thing that does. */
+        window.__askRuWl = { people: people, total: total, page: 0, per: 25 };
+        box.innerHTML = head + '<div id="a-wl-list"></div>';
+        askRuWlRender();
+
     } catch (e) {
         box.innerHTML = '<span class="errtxt">Couldn\'t load the waiting list. Please try again.</span>';
     }
 }
 
+/* 🔴 The pager. Called by the loader and by the two buttons it draws. It is a
+   window function because the buttons are inline handlers, like every other
+   control on this page. */
+function askRuWlRender() {
+    var st = window.__askRuWl;
+    var host = $("a-wl-list");
+    if (!st || !host) return;
+    var people = st.people, total = st.total, per = st.per;
+    var pages = Math.max(1, Math.ceil(people.length / per));
+    if (st.page < 0) st.page = 0;
+    if (st.page > pages - 1) st.page = pages - 1;
+    var from = st.page * per;
+    var to = Math.min(from + per, people.length);
+
+    /* 🔴 ABSOLUTE, not per-page. See the long note in the loader. */
+    var firstPos = people.length < total ? (total - people.length + 1) : 1;
+
+    var rows = "";
+    for (var i = from; i < to; i++) {
+        var p = people[i];
+        rows += "<tr>" + '<td class="wl-rank">' + esc(String(firstPos + i)) + "</td>" + "<td>" + esc(p.name || "—") + "</td>" + '<td class="wl-mail">' + esc(p.email || "—") + "</td>" + "<td>" + esc(p.language || "—") + "</td>" + "<td>" + esc(fmtDay(p.joined)) + "</td>" + "</tr>";
+    }
+    var table = '<div class="wl-tablewrap"><table class="wl">' + "<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Language</th><th>Joined</th></tr></thead>" + "<tbody>" + rows + "</tbody></table></div>";
+
+    /* Prev as well as Next: he asked for Next, but a Next that dead-ends on the
+       last page leaves a reader with no way back to the first 25. */
+    var pager = pages > 1
+        ? '<div class="wl-pager">' +
+          '<button type="button" class="wl-pg" onclick="window.__askRuWl.page--;askRuWlRender();"' + (st.page === 0 ? " disabled" : "") + ">Previous</button>" +
+          '<span class="wl-pgnote">Showing ' + (from + 1) + "–" + to + " of " + people.length + "</span>" +
+          '<button type="button" class="wl-pg" onclick="window.__askRuWl.page++;askRuWlRender();"' + (st.page >= pages - 1 ? " disabled" : "") + ">Next</button>" +
+          "</div>"
+        : "";
+
+    var slice = people.length < total ? '<p class="wl-slice">Showing the ' + people.length + " most recent of " + total.toLocaleString("en-IN") + ".</p>" : "";
+
+    /* The dropdown he asked for. `open` on the first page only, so the room does
+       not reopen it under somebody who collapsed it and then paged. */
+    host.innerHTML = '<details class="wl-drop"' + " open" + '><summary class="wl-sum">The people on the waiting list (' + people.length + ')</summary>' + table + pager + slice + "</details>";
+}
 function fmtDay(iso) {
     if (!iso) return "—";
     var d = new Date(iso);

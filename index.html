@@ -1202,7 +1202,9 @@ a { color: var(--plum-deep); }
              never hold up the page a visitor came here to read. -->
         <div class="h-captcha" id="try-captcha"
              data-sitekey="a440ca84-50b0-4a62-86fa-cd42d14ce384"
-             data-theme="dark"></div>
+             data-theme="dark"
+             data-expired-callback="askruCaptchaGone"
+             data-error-callback="askruCaptchaGone"></div>
 
         <button class="btn btn-primary" type="submit" id="try-join-go">Join the list &amp; read me</button>
         <p class="wl-msg" id="try-join-msg" role="status" aria-live="polite"></p>
@@ -3292,12 +3294,39 @@ if (reduce || !("IntersectionObserver" in window)) {
            solved it. Sent when present and simply left out when not.
            Wrapped because hCaptcha may not be there at all (blocked, offline, an
            extension), and a join must never die on a missing third-party global. */
+        /* 🔴 21 Dec 2026 — AN EMPTY BOX USED TO BE SENT AS "no captcha" AND REFUSED.
+           The server answers CAPTCHA_REQUIRED with "Please complete the box that says
+           you are not a robot", and the branch below threw that away for "That did not
+           go through… write to help@teatalz.com" — so the one person who could fix it
+           in a second was told to email support instead. Every free reading on this
+           page is behind this button, so the whole website funnel ended here.
+
+           The function log settles what was happening: over 24 hours, five
+           waitlist-join.captcha_missing and NOT ONE captcha_rejected or
+           captcha_unreachable. No token ever reached hCaptcha, so the secret and the
+           sitekey were never even in question.
+
+           ⚠️ AN UNSOLVED BOX AND AN EXPIRED ONE LOOK THE SAME HERE. getResponse()
+           returns "" for both, and an hCaptcha token dies after about two minutes —
+           shorter than this page's own flow, which is pick a mode, type a question,
+           shuffle, pick a card, and only then press this button. So someone who ticks
+           the box first and reads carefully arrives here with nothing, which is why
+           it failed "with or without touching hCaptcha". The expired-callback added
+           on the widget clears it so the box visibly comes back. */
+        var capToken = "";
         try {
             if (typeof hcaptcha !== "undefined" && hcaptcha && typeof hcaptcha.getResponse === "function") {
-                var cap = hcaptcha.getResponse();
-                if (cap) body.captchaToken = cap;
+                capToken = hcaptcha.getResponse() || "";
+                if (capToken) body.captchaToken = capToken;
             }
         } catch (e) {}
+        if (!capToken && document.getElementById("try-captcha")) {
+            joinGo.disabled = false;
+            joinGo.textContent = was;
+            say(joinMsg, "Please tick the box that says you are not a robot, just above, and press this again.", "bad");
+            try { document.getElementById("try-captcha").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+            return;
+        }
         api("waitlist-join", {
             body: body
         }).then(function(res) {
@@ -3305,7 +3334,11 @@ if (reduce || !("IntersectionObserver" in window)) {
             joinGo.textContent = was;
             var b = res.body;
             if (!b || !b.ok) {
-                say(joinMsg, "That did not go through. Try again in a moment, or write to help@teatalz.com.", "bad");
+                /* The server writes these for the visitor, not for us. Its own sentence
+                   tells them what to do; the generic one only tells them to go away. */
+                var why = (b && b.error && b.error.message) ? String(b.error.message) : "";
+                say(joinMsg, why || "That did not go through. Try again in a moment, or write to help@teatalz.com.", "bad");
+                try { if (b && b.error && b.error.code === "CAPTCHA_FAILED" && typeof hcaptcha !== "undefined") hcaptcha.reset(); } catch (e) {}
                 return;
             }
             try {
@@ -4478,6 +4511,18 @@ if (reduce || !("IntersectionObserver" in window)) {
      async + defer: it renders the widget when it arrives and the rest of the page
      never waits for it. The site key here is PUBLIC by design; the secret lives in the function's
      environment and appears nowhere in this repo. -->
+<script>
+/* Named on the widget as data-expired-callback and data-error-callback. hCaptcha
+   calls it when a solved token dies or the challenge errors; without it the box
+   still LOOKS ticked while getResponse() has already gone empty. */
+function askruCaptchaGone() {
+    try { if (typeof hcaptcha !== "undefined") hcaptcha.reset(); } catch (e) {}
+    try {
+        var m = document.getElementById("try-join-msg");
+        if (m && !m.textContent) m.textContent = "The robot check timed out. Please tick the box again.";
+    } catch (e) {}
+}
+</script>
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </body>
 </html>

@@ -111,10 +111,8 @@ header.nav {
 
 .nav-in .name { font-size: 36px; letter-spacing: .2px; white-space: nowrap; }
 @media (max-width: 470px) {
-  
   .nav-in img { width: 56px; height: 56px; border-radius: 15px; }
   .nav-in .name { font-size: 29px; }
-  .pill { font-size: 10.5px; letter-spacing: .2px; padding: 6px 10px; }
 }
 .pill {
   margin-left: auto;
@@ -122,6 +120,9 @@ header.nav {
   color: var(--plum-deep); background: var(--violet-soft);
   border: 1px solid color-mix(in srgb, var(--plum) 28%, transparent);
   padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+}
+@media (max-width: 470px) {
+  .pill { font-size: 10.5px; line-height: 1.35; letter-spacing: .2px; padding: 6px 11px; white-space: normal; text-align: center; }
 }
 
 
@@ -368,8 +369,6 @@ h2 {
 
 
 .flows { display: grid; gap: 22px; }
-/* Two up, then two up again: four flows in a three-column grid leave one
-   orphan on a row of its own. Changed 16 Dec 2026 with the Prashna column. */
 @media (min-width: 880px) { .flows { grid-template-columns: repeat(2, 1fr); gap: 26px; } }
 .flow {
   background: var(--card); border: 1px solid var(--line); border-radius: 20px;
@@ -477,8 +476,6 @@ h2 {
   border-top: 1px solid rgba(255,255,255,.14); color: var(--ink-muted); }
 
 .try-deeper { width: auto; min-height: 44px; padding: 0 22px; margin: 16px auto; display: block; }
-/* 🔴 17 Nov 2026 — the line that says a NEW reading starts here. Without it the five-card
-   reading appended under the last answer and read as the same reply continuing. */
 .try-divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 14px;
   font-size: 12.5px; letter-spacing: 1.4px; text-transform: uppercase;
   color: var(--ink-muted); font-weight: 700; }
@@ -511,10 +508,6 @@ h2 {
   transition: background .12s ease, border-color .12s ease; }
 .try-practice .em { font-size: 17px; line-height: 1; }
 .try-practice[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
-/* 🔴 ARMED IS NOT MARKED. The filled pill above says "you did this today" and
-   is the saved state; this one says "tap again to confirm" and has saved
-   nothing yet. One style for both is what made the panel read as though a
-   first tap had been recorded. */
 .try-practice.is-armed { border-color: var(--plum); border-style: dashed; border-width: 2px; }
 .try-practice.is-done { cursor: default; opacity: 1; }
 .try-practice:disabled:not(.is-done) { opacity: .6; cursor: progress; }
@@ -591,7 +584,6 @@ h2 {
 .try-perk strong { color: var(--gold); font-weight: 700; }
 .try-unlock { margin: 4px 0 14px; font-size: 14.5px; line-height: 1.55; color: var(--ink-muted); }
 .try-unlock strong { color: var(--ink); font-weight: 700; }
-/* Today's Muhurat — shown only after joining. */
 .try-muhurat select { margin-top: 14px; }
 .try-muhurat .try-link { width: auto; margin-top: 0; }
 .try-mu-out { margin-top: 6px; }
@@ -609,7 +601,6 @@ h2 {
 .try-mu-extra p { margin: 0; }
 .try-mu-extra strong { color: var(--ink); }
 @media (max-width: 420px) { .try-mu-row { font-size: 14px; gap: 8px; padding: 10px; } .try-mu-row b { flex-basis: 3.8em; } }
-/* A glimpse of the app. The app is cream by day and plum by night, and this band does the same. */
 .glimpse { padding: 62px 0; }
 .glimpse .more { margin-top: 6px; }
 .faiths { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 18px; }
@@ -698,9 +689,6 @@ h2 {
 .try-birth-note { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-faint); line-height: 1.55; }
 .try-lab { display: block; margin: 0 0 5px; font-size: 13px; font-weight: 600;
   color: var(--ink-muted); letter-spacing: .01em; }
-/* min-width:0 because the grid item is now this DIV and not the input: a
-   date input reports a wide intrinsic size and a `1fr` track respects it,
-   which is how a two-column row silently grows past its panel. */
 .try-fld { min-width: 0; }
 
 
@@ -751,9 +739,6 @@ h2 {
   max-width: 520px; margin: 0 auto; }
 .try-angel-name { margin: 0; font-weight: 700; letter-spacing: .4px; }
 .try-angel-line { margin: 6px 0 0; color: var(--ink-muted); line-height: 1.6; }
-/* The line that says the five cards are waiting for the angel sits under a
-   centred button, so it is centred too. Only this one: the angel card’s own
-   blessing and words keep the alignment they already had. */
 #try-deeper-hint { text-align: center; }
 
 .try-after { margin-top: 18px; text-align: center; }
@@ -1113,13 +1098,6 @@ a { color: var(--plum-deep); }
   <div class="wrap nav-in">
     <img src="assets/logo.webp" alt="">
     <span class="word name">Ask Ru</span>
-    <!-- 🔴 "Launching soon" ALONE WAS ATTACHED TO THE BRAND — 20 Nov 2026.
-         The app is in final testing; the website reads people today and takes
-         money. The pill said neither of those, it said Ask Ru is not here yet,
-         and askru.in is the page every investor mail links to. Our own
-         llms.txt had it right all along: "The website is live and gives
-         readings today. The app is in final testing." The founder, 20 Nov:
-         *"App is launching soon website is live."* -->
     <span class="pill">Live · app launching soon</span>
   </div>
 </header>
@@ -1164,11 +1142,6 @@ a { color: var(--plum-deep); }
         <h2>Take your first reading with Ru</h2>
         <p id="try-promise">Join the list, and she reads you once — here, before the app opens.</p>
         <p class="try-lang-row">
-          <!-- 🔴 ONE NAME PER FIELD, and it is the visible label. An explicit
-               aria-label WINS over a <label for>, so adding one here silences
-               the words on screen and lets the two drift apart (WCAG 2.5.3).
-               `tools/check-labels.cjs` sweeps every page for this; run it
-               before publishing. -->
           <label for="try-lang">Ru writes in</label>
           <select id="try-lang">
             <option value="en">English</option>
@@ -1188,18 +1161,9 @@ a { color: var(--plum-deep); }
         <div class="try-row">
           <input id="try-phone" type="tel" name="mobile" inputmode="tel" autocomplete="tel"
                  placeholder="Phone (optional)" aria-label="Your phone number, optional">
-          <!-- 🔴 The language Ru writes in used to sit here, inside this form. The
-               form is hidden the instant somebody joins, and a returning visitor
-               never sees it at all — so the one control that chose the language of
-               every reading was unreachable by everyone who had a reading to take.
-               It now lives at the top of the reading panel, which stays on screen.
-               Still ONE node, read by both the join call and the reading. -->
         </div>
         <p class="try-unlock"><strong>What joining unlocks:</strong> one free reading right here — Vedic, Tarot or Oracle, and a Prashna chart of this moment if you do not know your birth time — today&rsquo;s Muhurat for your city, a place among the first 1,000 who read free, and — if you are among the first 10,000 to join — one free reading every week in the app.</p>
 
-        <!-- The robot check. It renders itself from the data- attributes; the script is
-             loaded at the end of the page with async+defer so a slow third party can
-             never hold up the page a visitor came here to read. -->
         <div class="h-captcha" id="try-captcha"
              data-sitekey="a440ca84-50b0-4a62-86fa-cd42d14ce384"
              data-theme="dark"
@@ -1230,26 +1194,8 @@ a { color: var(--plum-deep); }
         </div>
 
         
-        <!-- 🔴 THE QUESTION IS ASKED FIRST — 16 December 2026.
-             FOUNDER: *"Website reading order: question first, like the app."*
-             This <form> used to sit BELOW #try-cards, so the website asked for
-             the question only after a card had been picked — the app asks it
-             before the shuffle. Moving the node is half of it; #try-ritual is
-             now gated on the question (gateRitual) and the deck is laid only
-             after it, so the ORDER changed and not just the layout.
-
-             ⚠️ IT IS STILL THE LAST PRESS TOO. "Ask Ru" is the only thing
-             that calls try-ru, and it stays that way: after the pick, gateAsk()
-             scrolls back up to this box with the question still in it. A card
-             tap firing the reading by itself would leave the person looking at
-             a hidden button for the whole call, with no "Ru is reading…".
-
-             🔵 WHAT THIS DOES NOT DO: there is no "who picks the card" step
-             on this page. The app asks it; here the person always picks, and
-             nothing on this surface can draw for them. -->
         <form class="try-ask" id="try-form" novalidate hidden>
           <label class="sr-only" for="try-q">Your question</label>
-          <!-- One name, and it is the sr-only <label for> above. -->
         <textarea id="try-q" rows="3" maxlength="300"
                     placeholder="What would you like to ask?"></textarea>
           <button class="btn btn-primary" type="submit" id="try-go">Ask Ru</button>
@@ -1257,14 +1203,6 @@ a { color: var(--plum-deep); }
         </form>
 
         
-        <!-- 🔴 THIS IS THE VEDIC BLOCK, AND IT SITS IN THE SHARED PANEL.
-             A grep for "date, time and place of birth" lands here, inside
-             #try-pick, which also holds the Tarot and Oracle controls — and it
-             reads as though a card reading asks for a chart. It does not: the
-             mode handler sets `birth.hidden = chosen !== "vedic"`, so this whole
-             block is hidden for every mode but Vedic, and `readyToAsk()` only
-             consults these fields when cardsWanted is false.
-             Said out loud because it has twice been read the other way. -->
         <div class="try-birth" id="try-birth" hidden>
           
           <div id="try-birth-ask">
@@ -1280,13 +1218,6 @@ a { color: var(--plum-deep); }
           
           <p class="try-birth-note" id="try-prashna-note" hidden>A Prashna kundli is cast for this
             moment, not for your birth. Ru needs one thing: where you are right now.</p>
-          <!-- Visible labels, and no aria-label on either: one name per field
-               (see above). The placeholders stay as the hint; the labels are
-               what survives typing.
-
-               "Time of birth" with no "if you know it": `readyToAsk()` refuses
-               without a time on this surface, so the name must not offer a
-               choice the Read button does not give. -->
           <div class="try-row">
             <div class="try-fld">
               <label class="try-lab" for="try-dob">Date of birth</label>
@@ -1297,10 +1228,6 @@ a { color: var(--plum-deep); }
               <input id="try-tob" type="time">
             </div>
           </div>
-          <!-- 🔴 THE LABEL AND THE PLACEHOLDER SAY THE SAME WORDS, AND ONLY
-               `setPlaceQuestion()` WRITES EITHER. This copy here is the
-               no-JS default and the "birth" branch of that helper must match
-               it word for word. -->
           <label class="try-lab" for="try-pob" id="try-pob-lab">Town or city of birth</label>
           <input id="try-pob" type="text" maxlength="120" placeholder="Town or city of birth"
                  autocomplete="off" role="combobox" aria-expanded="false" aria-controls="try-places">
@@ -1330,8 +1257,6 @@ a { color: var(--plum-deep); }
 
         <div class="try-cards" id="try-cards" hidden>
           <p class="try-cards-note" id="try-cards-note">She has shuffled. <strong>Pick one.</strong></p>
-          <!-- 19 Nov 2026 - shown only while the five are being picked. Same
-               deck, same taps; what changes is how many are kept. -->
           <button class="btn btn-primary" type="button" id="try-spread-go" hidden disabled>Read these five</button>
           <div class="try-deck" id="try-deck" role="group" aria-label="Pick a card">
             
@@ -1350,11 +1275,6 @@ a { color: var(--plum-deep); }
         <div class="try-angel-blessing" id="try-angel-out" hidden>
           <p class="try-angel-name" id="try-angel-name"></p>
           <p class="try-angel-line" id="try-angel-line"></p>
-          <!-- 19 Nov 2026 — what the angel actually says. The blessing above
-               used to end "let's see what they say about your cards" and this
-               paragraph did not exist, so nothing ever said it. The words come
-               from the server with the angel (`says_en` / `says_hinglish`) and
-               are written, not generated: showing them costs no model call. -->
           <p class="try-angel-line" id="try-angel-says"></p>
         </div>
       </div>
@@ -1380,7 +1300,6 @@ a { color: var(--plum-deep); }
       
       <form class="try-panel try-follow" id="try-follow" novalidate hidden>
         <label class="sr-only" for="try-fq">Ask her something else</label>
-        <!-- The sr-only <label for> above is the only name. -->
         <textarea id="try-fq" rows="2" maxlength="300"
                   placeholder="Ask her something else…"></textarea>
         <button class="btn btn-primary" type="submit" id="try-follow-go">Ask</button>
@@ -1480,38 +1399,6 @@ a { color: var(--plum-deep); }
 
       
       <p class="try-seats reveal" id="try-seats">
-        <!-- 🔴 ₹31 WAS HERE, AS "the inaugural price until the app launches" —
-             changed to ₹51 on 20 November 2026.
-
-             THE FOUNDER: "31 rs hata do, keep 51 rs only... kyunki user next
-             reading tabhi lega jab wo first se happy hoga, to hum actual price
-             hi charge karenge."
-
-             The second reading is already self-selecting: nobody pays for
-             another one unless the first was worth it. So the discount bought
-             nothing the free first reading had not already bought, and it set a
-             price we would later have to RAISE on the people who liked us
-             earliest.
-
-             ⚠️ IT ALSO ENDED A SPLIT. The app has charged ₹51 all along
-             (askru_prices.reading_paise), while this page’s reading came from
-             offer.joiner_reading_paise at ₹31 — one product, two prices, and
-             investor.html had that gap written down as a known problem. The
-             charge itself is offer.joiner_reading_paise, which the founder set to
-             the app’s own price; this sentence only has
-             to agree with it.
-
-             ✏️ 16 Dec 2026 — ₹101 AND ₹151 ADDED, AND THEY NAME THINGS THIS PAGE DOES
-             NOT SELL. The founder: *"Life Coach Rs 151: yes, write it on the
-             website."* QA then found it had only reached `llms.txt`, which is read
-             by crawlers and not by people — so the page still said ₹51 was the
-             price, full stop.
-
-             ⚠️ BOTH ARE WRITTEN AS "in the app", because his next sentence fixes
-             what this page offers: *"for now the website keeps only Vedic, Tarot,
-             Oracle and Prashna, with Muhurat free to look at."* Stating a price
-             without saying where it applies would read as a fourth thing to buy
-             here, which is the opposite of what he asked for. -->
         <span>The first 1,000 on the list read free. After that a reading is ₹51 — the same price as in the app — and from launch, everyone in the first 10,000 gets one free reading a week. In the app, Kundli Milan is ₹101 and Life Coach, where Ru sits with you over a longer conversation, is ₹151.</span>
         <span id="try-count" hidden></span>
       </p>
@@ -1633,14 +1520,6 @@ a { color: var(--plum-deep); }
           <p>Worked out from your date, time and place, with 7.8 lakh towns and cities to choose from. Not a sun sign.</p>
         </article>
         <article class="mini reveal d2">
-          <!-- 8 Dec 2026 — SIX ON THE CHART, PRANA IN WORDS, AND THE DEHA IS GATED BY ARITHMETIC.
-               chart-view.ts LEVEL_TITLE draws all six (the founder: "show depth 6"). reading-facts.ts
-               lets Ru SPEAK the Deha only when this chart margin is smaller than the Deha window —
-               and the file own measurement is that the longest possible Deha is 22.55 hours while the
-               engine smallest margin is 2 days, i.e. the margin is at least 2.1x the longest Deha.
-               So today she never names it, and this line is true BY ARITHMETIC, not by a rule.
-               If the app ever collects a birth time to better than one minute, that branch opens and
-               this sentence becomes wrong without anybody touching this file. Re-read it that day. -->
           <h4>Dasha, six levels deep</h4>
           <p>Your Vimshottari periods drawn down to the Deha &mdash; six levels &mdash; and read out loud down to the Prana.</p>
         </article>
@@ -1754,18 +1633,6 @@ a { color: var(--plum-deep); }
           <p class="flow-note">The shortest of the four, on purpose.</p>
         </div>
 
-        <!-- 🔴 THE FOURTH PATH, ADDED 16 December 2026 — and it was added
-             because of the number above it. FOUNDER: *write "four" sections,
-             not three.* "Four of them you can try on this page" has been true
-             higher up the page since 8 Dec; this section still said "Three
-             sections, three different paths" over three columns.
-
-             ⚠️ CHANGING THE WORD ALONE WOULD HAVE BEEN A NEW LIE. "Four"
-             over three columns is a count whose noun is not there. The fourth
-             IS on this page — #try-birth-prashna, the "No — read this moment"
-             button — and every step below is read off that branch:
-             setPlaceQuestion("now") asks only where you are, and the submit
-             sends birth.place with no date and no time. -->
         <div class="flow reveal d1">
           <p class="flow-tag">Prashna</p>
           <ol>
@@ -2048,20 +1915,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var emailEl = document.getElementById("try-email");
     var phoneEl = document.getElementById("try-phone");
     var langEl = document.getElementById("try-lang");
-    /* 🔴 THE CHOICE HAS TO SURVIVE A RELOAD — the page promises it does.
-       A few hundred lines up it says "English or Hinglish — you choose, and
-       she stays in it". She did not: the select went back to English on every
-       reload and on every return visit, and nothing was stored anywhere.
-
-       ⚠️ IT MATTERS MORE THAN IT LOOKS. Hinglish is where our output is
-       weakest and it is the path with almost no real traffic — so a silent
-       reset to English is part of how that stays true. We would keep shipping
-       a language almost nobody had exercised.
-
-       Every reader in this file goes through `langEl.value`, so restoring the
-       element is the whole fix; there is no second copy to keep in step. The
-       stored value is checked against the two we accept, because anything
-       else here ends up in a request body. */
     try {
       var _lang = localStorage.getItem("askru_lang");
       if (langEl && (_lang === "en" || _lang === "hinglish")) langEl.value = _lang;
@@ -2090,11 +1943,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var ritualMsg = document.getElementById("try-ritual-msg");
     var cardsWanted = false;
     ritualGo.addEventListener("click", function() {
-        /* 🔴 NOTHING IS SHUFFLED BEFORE THE QUESTION — 16 Dec 2026. This panel
-           is only up because gateRitual() saw a question, but it is never
-           taken down again, so the question can still be emptied while it is
-           on screen. This is the gate that lays the deck, so this is where the
-           order is actually enforced. */
         if (!questionWritten()) {
             say(ritualMsg, "Write your question first — it is just above.", "bad");
             try {
@@ -2106,18 +1954,7 @@ if (reduce || !("IntersectionObserver" in window)) {
             } catch (e) {}
             return;
         }
-        /* Read takes the panel down with it. So it only goes down once there is
-           something to come back up — otherwise it stays, and says why. */
         if (!cardsWanted && !readyToAsk()) {
-            /* 🔴 SAY WHAT IS ACTUALLY ABOVE — 21 Nov 2026.
-               The message named the birth FIELDS and the focus went to the
-               first empty one. But before the yes/no question is answered,
-               `#try-birth-fields` is display:none inside a VISIBLE
-               `#try-birth`, so there is no visible field: the focus correctly
-               did nothing and the sentence pointed at boxes nobody could see.
-               What is just above in that state is the question itself. So the
-               words and the focus both follow whichever is on screen, read
-               from the page rather than assumed. */
             var first = [ "try-dob", "try-tob", "try-pob" ].map(function(id) {
                 return document.getElementById(id);
             }).filter(function(el) {
@@ -2162,15 +1999,8 @@ if (reduce || !("IntersectionObserver" in window)) {
     var chosen = null;
     var token = null;
     var picked = null;
-    /* While true, taps on the deck collect FIVE positions instead of one. */
     var spreadPicking = false;
     var spreadPicks = [];
-    /* 🔴 THE FIVE THEY PICKED, KEPT FOR THE REST OF THE READING — 19 Nov 2026.
-       The clarifier sent only {clarify: idx}, so the server saw no picks and
-       fell back to its own seed-drawn five — a DIFFERENT spread from the one
-       on screen. Every clarifier then read the same seed cards, which is why
-       the founder saw the same reply each time. The picks have to outlive the
-       call that made them. */
     var lastSpreadPicks = null;
     var askWasOpen = false;
     var followWasOpen = false;
@@ -2183,9 +2013,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         token = null;
     }
     function say(el, text, kind) {
-        /* A missing node must not take the handler down with it: say() is called
-           from inside click handlers, and a thrown TypeError there leaves the
-           screen frozen mid-step with no error anyone can see. */
         if (!el) return;
         el.textContent = text || "";
         el.className = "wl-msg" + (kind ? " " + kind : "");
@@ -2217,35 +2044,7 @@ if (reduce || !("IntersectionObserver" in window)) {
             } catch (e) {}
         }
     }
-    /* ── 🔴 WHAT A PERSON WHO PAID COMES BACK TO — 22 November 2026 ─────────
-       The founder: "website pe user ne payment kar but usko payment ki baad jo
-       redirect kiya wo homepage pe kar diya jaha usko fir details dalne ko bola
-       but free reading khatam ho gaye esa bola ... saurab ne test kiya tha usne
-       reading le kyoki old tab open tha".
-
-       WHAT ACTUALLY HAPPENS, and it is not what it first looks like. `payTabOpen`
-       opens a NEW tab and Razorpay returns the browser to THAT tab, at the bare
-       site root. So the person is looking at a fresh askru.in with nothing in it:
-       no mode, no birth details, and a free reading already spent — which is
-       exactly the two sentences he was shown. The tab that still holds their
-       reading is the one BEHIND it, which is the only reason Saurabh got his.
-
-       ⚠️ IT IS NOT THE POPUP BLOCKER. `opened_as` is recorded on every order
-       and the database has NOT ONE 'same' row, so the tab always opened. The
-       tidy explanation was wrong and the column is what said so.
-
-       ⚠️ AND THE TAB CANNOT ASK THE OTHER ONE. `payTabGo` sets `tab.opener =
-       null` on purpose, against reverse tabnabbing. So the returning tab has to
-       be able to stand on its own, which is what this is: the state is written
-       down before the browser leaves, and read back when it returns.
-
-       🔵 THE SERVER WAS NEVER THE PROBLEM. `try-ru` already claims a paid,
-       unused credit when it would otherwise refuse — so a person who simply
-       reaches the ask box gets the reading they paid for. Nothing here touches
-       the money; it only gets them back to the box. */
     var PEND = "askru_try_pending";
-    /** An hour: long enough for any payment, short enough that an abandoned one
-        does not come back days later and fill the form with a stale chart. */
     var PEND_MS = 3600000;
 
     function savePending() {
@@ -2255,13 +2054,6 @@ if (reduce || !("IntersectionObserver" in window)) {
                 p = document.getElementById("try-pob");
             window.localStorage.setItem(PEND, JSON.stringify({
                 mode: chosen,
-                /* 🔴 PRASHNA IS NOT A MODE, IT IS A BRANCH INSIDE VEDIC — and
-                   that is exactly why it was missed. Somebody who answered "No,
-                   I do not know my birth details" is in `vedic` with
-                   `prashna = true` and only a place to give. Restoring the mode
-                   alone drops them back into the full birth form and asks for a
-                   date, a time and a place they do not have — the same dead end
-                   the card modes were in, reached a different way. */
                 prashna: prashna,
                 dob: d ? d.value : "",
                 tob: t ? t.value : "",
@@ -2284,16 +2076,9 @@ if (reduce || !("IntersectionObserver" in window)) {
             } catch (e) {}
             return false;
         }
-        /* The mode button, not the variables it sets: pressing it is what puts
-           the whole section into the state that mode needs, and a hand-written
-           copy of those eight assignments is a second place to keep correct. */
         var btn = modes ? modes.querySelector('.try-mode[data-mode="' + p.mode + '"]') : null;
         if (!btn) return false;
         btn.click();
-        /* 🔴 The Prashna branch, before the fields: pressing the button is what
-           hides the birth fields, shows the Prashna note and sets the flag that
-           `readyToAsk` consults — eight things this must not keep its own copy
-           of. Only on the mode that has the branch. */
         if (p.prashna && p.mode === "vedic") {
             try {
                 var noBtn = document.getElementById("try-birth-prashna");
@@ -2308,35 +2093,7 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (b) b.value = p.pob || "";
         chosenPlaceId = p.placeId || null;
         if (q && p.q) q.value = p.q;
-        /* 🔴 AND THE RITUAL HAS TO COME BACK WITH IT — 16 December 2026.
-           Setting q.value in script fires no "input" event, so gateRitual()
-           never ran and #try-ritual stayed hidden — which made the
-           `!ritual.hidden` guard below false and the ritualGo.click() a no-op.
-           That is the 22 November money bug again, reached through the new
-           order: payment taken, deck never laid, nobody can pick. */
         gateRitual();
-        /* 🔴 A CARD IS NEVER RESTORED, BUT THE PERSON MUST REACH THE PICK —
-           22 November 2026, and this is the half I got wrong the first time.
-
-           A paid Oracle reading was taken live and never delivered: the payment
-           landed at 09:03:36, the credit was never claimed, and the session
-           never asked again. The restore put the mode back and stopped, because
-           `readyToAsk` refuses while `picked` is null — correctly, the person
-           picks their own card. So the ask box never opened, while the sentence
-           beside it said "your details are back — ask Ru below". There was
-           nothing to ask with. They gave up, and the money stayed taken.
-
-           ⚠️ I TESTED VEDIC AND SHIPPED ALL THREE. Vedic restores to a form and
-           looks right; the two card modes do not, and nothing I ran went near
-           them.
-
-           Pressing the ritual button is what carries on: for a card mode it
-           lays the deck out at the pick, and for Vedic it closes the ritual and
-           opens the ask. One call, because the button already knows the
-           difference — a second copy of that branch here is a second place to
-           keep correct. It is guarded: on Vedic the button refuses unless the
-           details are really there, which is the same refusal a person would
-           meet, and leaving them at the ritual is then the honest outcome. */
         gateAsk(true);
         try {
             if (ritualGo && ritual && !ritual.hidden) ritualGo.click();
@@ -2400,31 +2157,7 @@ if (reduce || !("IntersectionObserver" in window)) {
     }
     var deeperBtn = document.getElementById("try-deeper");
     var deeperHint = document.getElementById("try-deeper-hint");
-    /* Set when the person presses "Get me an angel" — not when one is merely
-       available, because the gate is about their choice, not our draw. */
     var angelTaken = false;
-    /* 🔴 DECLARED HERE, ABOVE ITS FIRST USE — moved 25 Nov 2026.
-       It was first written beside READINGS_PAUSED, 680 lines BELOW this point.
-       The gates inside showBuyIfSpent() and the click handler still worked,
-       because those run later and the var is assigned by then. The setup-time
-       guard right under this block did NOT: at that moment the hoisted var was
-       still undefined, so the button stayed visible and enabled inside a hidden
-       box. It read correctly in the source and did nothing in the browser,
-       which is the only reason it was caught — by looking at the live page
-       rather than at the diff. */
-    /* 🔴 PAID QUESTIONS OFF FOR THE TEST WINDOW — 25 November 2026.
-       Founder: "for testing abhi payment gateway off kar de for 24 hours …
-       website pe se ask another question pe bhi wo option off kar de", and
-       "website pe ek line likh diyo paid questions are off for testing will be
-       back after 24 hours".
-       This is NARROWER than READINGS_PAUSED on purpose. That switch pauses the
-       whole reading flow, free reading included, and testers need the free one
-       to have anything to review. This hides only the thing that takes money:
-       the "Read me again — ₹51" box. The free follow-up ("Ask her something
-       else") calls try-ru and charges nothing, so it stays.
-       🔴 SET THIS BACK TO false WHEN THE WINDOW CLOSES. Nothing turns it off by
-       itself, and a payment path that is quietly off earns nothing while
-       looking perfectly healthy — which is harder to notice than an outage. */
     var PAID_QUESTIONS_OFF = false;
     var PAID_OFF_NOTE = "Paid questions are off while we test. They will be back in 24 hours. Your free reading is unaffected.";
 
@@ -2432,14 +2165,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var buyGo = document.getElementById("try-buy-go");
     var buyMsg = document.getElementById("try-buy-msg");
     var buyPaise = null;
-    /* 🔴 TAKE THE BUTTON OUT AT SETUP, NOT ONLY WHERE THE BOX IS SHOWN.
-       Measured on the live page after the first version of this change: the box
-       was hidden, and inside it the button still read "Read me again — ₹51",
-       un-hidden, because showBuyIfSpent() only runs once a reading has been
-       taken in this browser. Harmless as long as nothing else un-hides the box
-       — and this file's own comment, written after the ₹31 button took money
-       outside the pause, says that is not an assumption worth making about a
-       path that charges. So it comes out here, before any path can reach it. */
     if (PAID_QUESTIONS_OFF && buyGo) {
       buyGo.hidden = true;
       buyGo.disabled = true;
@@ -2454,30 +2179,11 @@ if (reduce || !("IntersectionObserver" in window)) {
         }
     }).catch(function() {});
     function showBuyIfSpent() {
-        /* 🔴 L1 — THE ₹31 BUTTON WAS OUTSIDE THE PAUSE, AND IT TAKES MONEY.
-           Measured on the rendered page: #try-buy
-           and #try-follow are NOT inside #try-pick, so hiding the reading flow
-           never touched them. The exposed person is a visitor who already used
-           their free reading and comes back now — moreOpen is false for them,
-           so they were offered "Read me again — ₹31", which opens a live
-           Razorpay link. They would pay, come back, and showPick would refuse
-           to open the reading. Money taken, nothing delivered.
-
-           ⚠️ GATED HERE RATHER THAN IN showPick, because this function has its
-           own way in: hasRead is set by showStreak(), which runs for any token
-           holder and does not go through showPick at all. A gate in showPick
-           would have looked complete and left this path open — which is exactly
-           how the first version of the pause went out. */
         if (READINGS_PAUSED) {
             buyBox.hidden = true;
             if (follow) follow.hidden = true;
             return;
         }
-        /* 🔴 THE TEST WINDOW. Unlike the pause above this SHOWS the box and
-           takes the button out of it: the person this fires for has already
-           used their free reading, so hiding the panel silently would leave
-           them staring at nothing with no idea why. They get the sentence
-           instead. The free follow-up is deliberately left alone. */
         if (PAID_QUESTIONS_OFF) {
             if (buyGo) buyGo.hidden = true;
             var ttl = buyBox.querySelector(".try-after-title");
@@ -2494,17 +2200,10 @@ if (reduce || !("IntersectionObserver" in window)) {
         buyBox.hidden = false;
     }
     buyGo.addEventListener("click", function() {
-        /* 🔴 A SECOND LOCK ON THE SAME DOOR. The box is hidden above; this
-           refuses the click even if some other line un-hides it (the Razorpay
-           return handler un-hides try-modes directly, so "nothing else touches
-           this" is not an assumption worth making about a path that charges). */
         if (READINGS_PAUSED) {
             say(buyMsg, "Readings are paused for a moment — nothing to pay for. You are on the list and we will tell you the minute Ru opens.", "ok");
             return;
         }
-        /* The second lock, same door, same reason the first one is commented
-           the way it is: the box is hidden above, and a path that charges is
-           not a path to assume nothing else can reach. */
         if (PAID_QUESTIONS_OFF) {
             say(buyMsg, PAID_OFF_NOTE, "ok");
             return;
@@ -2539,9 +2238,6 @@ if (reduce || !("IntersectionObserver" in window)) {
                         keepalive: true
                     }).catch(function() {});
                 } catch (e) {}
-                /* 🔴 Before the browser goes anywhere. Razorpay returns to a
-                   bare askru.in and whatever is only in this page's memory is
-                   gone by then. */
                 savePending();
                 payTabGo(payTab, b.payUrl);
                 return;
@@ -2668,21 +2364,9 @@ if (reduce || !("IntersectionObserver" in window)) {
                 practicesRow.appendChild(btn);
             }
         }
-        /* 🔴 WHAT WAS ALREADY MARKED TODAY — 20 Nov 2026.
-           `askru_try_streak` answers `today: true` when ANYTHING was marked, but
-           never says WHICH, so a reload drew every button unmarked under a
-           heading that read "marked for today". The server is being given a
-           `marked_today` list; until that lands this reads an absent field as
-           "nothing known", never as "nothing marked", so the page is honest on
-           both sides of that change. */
         var done = b.marked_today;
         if (Array.isArray(done)) for (var k = 0; k < done.length; k++) markDone(done[k]);
     }
-    /* THE ONLY THING `aria-pressed` IS ALLOWED TO MEAN: marked for today.
-       It used to also mean "armed, tap again to confirm", so a screen reader
-       heard "pressed" for a tap that had saved nothing — and arming a second
-       practice cleared the first one's "true", wiping a mark the server had
-       already stored. Arming now wears its own attribute. */
     function markDone(key) {
         var el = practicesRow.querySelector('.try-practice[data-practice="' + String(key).replace(/"/g, "") + '"]');
         if (!el) return;
@@ -2720,8 +2404,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (b.disabled || b.getAttribute("aria-pressed") === "true") return;
         if (pickedPractice !== key) {
             pickedPractice = key;
-            /* Arming clears only the ARMED mark on the others. Their
-               `aria-pressed` is a saved fact and is not ours to touch. */
             Array.prototype.forEach.call(practicesRow.querySelectorAll(".try-practice"), function(x) {
                 if (x === b) return;
                 x.classList.remove("is-armed");
@@ -2756,11 +2438,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     });
     var spreadEl = document.getElementById("try-spread");
     var spreadLaid = false;
-    /* 🔴 EVERY CLARIFIER TAKEN, BY POSITION — 19 Nov 2026. The reply carries
-       only the one drawn on this turn, and `layTheFive` rebuilds the grid from
-       the reply, so each clarifier used to erase the one before it and offer
-       its button again. Keyed to the five cards themselves: a different five is
-       a different reading and clears this without anybody remembering to. */
     var clarifiersSeen = [null, null, null, null, null];
     var clarifiersFor = "";
     function layTheFive(sp) {
@@ -2782,11 +2459,6 @@ if (reduce || !("IntersectionObserver" in window)) {
                 c.className = "what";
                 c.textContent = String(sp.cards[idx]);
                 cell.appendChild(w);
-                /* 🔴 THE PICTURE, BESIDE THE NAME — 19 Nov 2026. `sp.art` comes
-                   from the same pair the server built the name from, so the
-                   Hierophant cannot end up wearing the Star's picture.
-                   ⚠️ Falls back to the name alone: an older server sends no
-                   `art` at all, and a missing file removes its own image. */
                 var artName = sp.art && sp.art[idx];
                 if (artName) {
                     var im = document.createElement("img");
@@ -2807,10 +2479,6 @@ if (reduce || !("IntersectionObserver" in window)) {
                     ex.className = "extra";
                     ex.textContent = "Clarifier — " + String(mine.name);
                     cell.appendChild(ex);
-                    /* 🔴 AND ITS FACE — 19 Nov 2026. `clarifier.art` has been in
-                       the reply since the five got theirs; only the name was read.
-                       Same fallbacks as the five: no art, or a missing file, and the
-                       name stands alone rather than a broken image. */
                     if (mine.art) {
                         var cim = document.createElement("img");
                         cim.className = "try-card-art try-card-art-small";
@@ -2848,26 +2516,10 @@ if (reduce || !("IntersectionObserver" in window)) {
             token: token
         });
         if (what.clarify === undefined) payload.deeper = true; else payload.clarify = what.clarify;
-        /* 🔴 17 Nov 2026 — the angel, if one has been taken. Until today the page kept it to
-           itself: Ru was never told an angel had come, so no spread and no clarifier ever
-           read through it — while the blessing on screen promised "dekhte hain wo aapke cards
-           ke baare mein kya kehte hain". The server matches the name against its own list. */
         if (theAngel && theAngel.name) payload.angel = theAngel.name;
-        /* Positions of the face-down cards they tapped - never codes. */
         if (what.picks && what.picks.length === 5) lastSpreadPicks = what.picks.slice(0, 5);
-        /* Sent on the deeper read AND on every clarifier after it, so all of
-           them read the cards the person actually chose. */
         if (lastSpreadPicks && lastSpreadPicks.length === 5) payload.spreadPicks = lastSpreadPicks;
         var hing = langEl && langEl.value === "hinglish";
-        /* The line that says a new reading begins here — see `divider`. */
-        /* 🔴 THE ANGEL IS NAMED HERE, BY THE PAGE — 19 Nov 2026.
-           The prompt was asked three times to name it and did not: the founder
-           took an angel, waited for five cards, and saw no trace of it. The
-           reading IS read through the angel — `angelFact` travels on this
-           call — but an influence nobody can see is the same as none.
-           The page knows which angel was taken for certain, so it says so.
-           Same move as the greeting: what the model will not do reliably, the
-           server or the page does. */
         var through = (theAngel && theAngel.name)
             ? (hing ? " — " + theAngel.name + " ke through" : " — through " + theAngel.name)
             : "";
@@ -2890,18 +2542,8 @@ if (reduce || !("IntersectionObserver" in window)) {
         });
     }
     deeperBtn.addEventListener("click", function() {
-        /* 🔴 THE FIVE ARE PICKED FIRST - 19 Nov 2026. This used to call
-           straight through and the server drew all five, while the page's own
-           FAQ said they were picked by you. */
         spreadPicking = true;
         spreadPicks = [];
-        /* 🔴 THE NEW-QUESTION BOX GOES AWAY WHILE THEY PICK — 19 Nov 2026.
-           `gateAsk` opens the ask panel after the first reading and nothing
-           closes it, so laying the deck above it put "What would you like to
-           ask?" directly under the five cards being picked. The founder:
-           "ussi wo new question samjh raha hai jab ke ye initial reading ka
-           continuation hai." Its state is remembered and put back, so asking
-           something new afterwards still works. */
         askWasOpen = askForm ? !askForm.hidden : false;
         followWasOpen = follow ? !follow.hidden : false;
         if (askForm) askForm.hidden = true;
@@ -2923,7 +2565,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         spreadPicking = false;
         spreadGo.hidden = true;
         if (cards) cards.hidden = true;
-        /* Put back exactly what was open before the deck covered it. */
         if (askForm && askWasOpen) askForm.hidden = false;
         if (follow && followWasOpen) follow.hidden = false;
         askSpread({ picks: sending }, spreadGo);
@@ -3073,36 +2714,10 @@ if (reduce || !("IntersectionObserver" in window)) {
     }
     window.addEventListener("resize", layTree);
     buildDeck(5);
-    /* ============================================================= 20 Nov 2026
-       🔴 READINGS ARE PAUSED ON THIS SURFACE, ON THE FOUNDER'S WORD.
-
-       TO TURN READINGS BACK ON: set this to false. That is the whole change.
-
-       ⚠️ THE WAITLIST IS UNTOUCHED AND STILL WORKS. Somebody can still join;
-       they simply are not offered a reading while this is true. The sentence
-       they see is the one this page already had for exactly this state, a few
-       hundred lines down — so nobody is told a new thing, and nothing promises
-       a reading that will not come.
-
-       ⚠️ THIS FLAG IS NOT A SECURITY CONTROL. It lives in the browser, so it
-       stops the UI and nothing else; the server decides what it will serve.
-       Never treat it as the thing protecting anybody.
-
-       🔵 EVERY COMMENT IN THIS FILE IS SERVED TO EVERY VISITOR, from a public
-       repository, and is crawlable. Keep them to what this page does for the
-       person reading it. Engineering history, incidents, and anything about how
-       a safety control is built belong in the private repo.
-       ============================================================= */
     var READINGS_PAUSED = false;
 
 
 
-    /* Our own preview while readings are paused. The link carries a key once,
-       the key is kept on this browser, and the reading panel opens here and
-       nowhere else. It is a convenience for testing, not a control: the
-       server decides what it serves, and this only moves the UI.
-       The key is dropped from the address bar as soon as it is stored, so it
-       is not left in history, in a shared link or in a referrer. */
     try {
       var _pv = location.hash.match(/^#preview=([A-Za-z0-9_-]{6,64})$/);
       if (_pv) {
@@ -3112,18 +2727,6 @@ if (reduce || !("IntersectionObserver" in window)) {
       if (localStorage.getItem("askru_preview") === "B68rJQB8QtM2") READINGS_PAUSED = false;
     } catch (e) {}
 
-    /* 🔴 L2 — AND IT HAS TO BE SAID TO THE PEOPLE WHO HAVE NOT READ YET.
-       The first version rewrote the promise inside showPick(), which is only
-       reached from `if (token)`. So a RETURNING visitor — who already had their
-       reading — saw the honest line, and a FIRST-TIME visitor, who is the whole
-       audience of a join-the-list page, still read "Join the list, and she
-       reads you once". The fix was inverted: it told the truth to exactly the
-       people it did not matter to. Caught in review, in a fresh browser,
-       which is the path I did not test.
-
-       So it runs HERE, at load, before anything asks whether there is a token.
-       The heading goes with it: "Take your first reading with Ru" is the same
-       promise in bigger type. */
     (function sayWhatIsTrue() {
         if (!READINGS_PAUSED) return;
         var promise = document.getElementById("try-promise");
@@ -3136,8 +2739,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (READINGS_PAUSED) {
             pick.hidden = true;
             join.hidden = false;
-            /* The promise and the heading are rewritten at load now — see
-               sayWhatIsTrue() above, and L2 for why it cannot live here. */
             say(joinMsg, "You are on the list. Free readings are not switched on just yet — we will tell you.", "ok");
             return;
         }
@@ -3155,24 +2756,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     }
     if (token) {
         showPick(false);
-        /* 🔴 THE RAZORPAY RETURN, AND WHY IT IS NOT A WAY PAST THE PAUSE.
-           20 Nov 2026, measured on the rendered paused page rather
-           than reasoned about. This handler unhides #try-modes and writes a
-           "You are back. Ask Ru your question below" line — which reads, in the
-           source, exactly like a door around READINGS_PAUSED. It is not one.
-           #try-modes, #try-form and #try-msg are all children of #try-pick,
-           and the pause branch of showPick() hides #try-pick itself, so with the
-           flag on this line is written into a subtree nobody can see: measured
-           on the live page, modes height 0, form hidden, no mode buttons.
-
-           ⚠️ THE LINE IS STILL READABLE TO A TOOL. textContent does not care
-           about visibility, which is how a check of this page could report that
-           a visitor was invited to ask during a pause. If you are testing the
-           pause, measure what is on SCREEN, not what is in the DOM.
-
-           And the first probe of this found nothing because the test URL
-           carried only razorpay_payment_link_status — the handler needs the
-           _id. A false negative on the URL, not on the code. */
         (function() {
             var status = null;
             try {
@@ -3192,24 +2775,7 @@ if (reduce || !("IntersectionObserver" in window)) {
             var msg = document.getElementById("try-msg");
             if (m) m.hidden = false;
             gateAsk();
-            /* 🔴 22 Nov 2026 — this used to open the mode list and say "ask
-               below" at a form with nothing in it. The details are put back
-               first, and the sentence says which of the two happened.
-
-               ⚠️ DEFERRED BY A TICK, AND THAT IS NOT TIDINESS. This block runs
-               where it sits in the script; the mode buttons are wired by a
-               delegated listener further DOWN, so a restore called from here
-               pressed a button nothing was listening to. Measured on the local
-               copy before this line existed: the three fields came back and the
-               mode did not — birth block hidden, aria-pressed unset. A timeout
-               of zero is simply "after this script has finished attaching
-               itself", which is exactly the condition being waited on. */
             var saidLine = function (restored) {
-                /* 🔴 WHAT IS ACTUALLY ON SCREEN DECIDES THE SENTENCE — 22 Nov
-                   2026. "ask Ru below" was printed above a card pick with no
-                   ask box on it, to somebody who had just paid. Read from the
-                   page rather than assumed: `cardsWanted` is set by the mode
-                   this restore just chose. */
                 var next = restored
                     ? (cardsWanted ? "pick your card and ask" : "ask Ru below")
                     : "pick your reading and ask below";
@@ -3290,29 +2856,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (nm) body.name = nm;
         var mobile = (phoneEl.value || "").trim();
         if (mobile) body.mobile = mobile;
-        /* The robot check's answer, if the widget managed to load and the person
-           solved it. Sent when present and simply left out when not.
-           Wrapped because hCaptcha may not be there at all (blocked, offline, an
-           extension), and a join must never die on a missing third-party global. */
-        /* 🔴 21 Dec 2026 — AN EMPTY BOX USED TO BE SENT AS "no captcha" AND REFUSED.
-           The server answers CAPTCHA_REQUIRED with "Please complete the box that says
-           you are not a robot", and the branch below threw that away for "That did not
-           go through… write to help@teatalz.com" — so the one person who could fix it
-           in a second was told to email support instead. Every free reading on this
-           page is behind this button, so the whole website funnel ended here.
-
-           The function log settles what was happening: over 24 hours, five
-           waitlist-join.captcha_missing and NOT ONE captcha_rejected or
-           captcha_unreachable. No token ever reached hCaptcha, so the secret and the
-           sitekey were never even in question.
-
-           ⚠️ AN UNSOLVED BOX AND AN EXPIRED ONE LOOK THE SAME HERE. getResponse()
-           returns "" for both, and an hCaptcha token dies after about two minutes —
-           shorter than this page's own flow, which is pick a mode, type a question,
-           shuffle, pick a card, and only then press this button. So someone who ticks
-           the box first and reads carefully arrives here with nothing, which is why
-           it failed "with or without touching hCaptcha". The expired-callback added
-           on the widget clears it so the box visibly comes back. */
         var capToken = "";
         try {
             if (typeof hcaptcha !== "undefined" && hcaptcha && typeof hcaptcha.getResponse === "function") {
@@ -3334,8 +2877,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             joinGo.textContent = was;
             var b = res.body;
             if (!b || !b.ok) {
-                /* The server writes these for the visitor, not for us. Its own sentence
-                   tells them what to do; the generic one only tells them to go away. */
                 var why = (b && b.error && b.error.message) ? String(b.error.message) : "";
                 say(joinMsg, why || "That did not go through. Try again in a moment, or write to help@teatalz.com.", "bad");
                 try { if (b && b.error && b.error.code === "CAPTCHA_FAILED" && typeof hcaptcha !== "undefined") hcaptcha.reset(); } catch (e) {}
@@ -3371,15 +2912,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             x.setAttribute("aria-pressed", String(x === b));
         });
         birth.hidden = chosen !== "vedic";
-        /* 🔴 THE QUIET MOMENTS WAIT FOR THE QUESTION — 16 Dec 2026. This line
-           used to OPEN the panel, so the three breaths and "Pick my card" came
-           up the instant a mode was chosen and the question was asked at the
-           very end. gateRitual() opens it now, and only once there is a
-           question to hold during them.
-
-           ⚠️ The assignment that opens it is not written anywhere else, in
-           code or in prose — a check that counts the writers of this property
-           cannot tell a sentence about one from one. */
         ritual.hidden = true;
         say(ritualMsg, "");
         ritualClosing.textContent = chosen === "vedic" ? "Then press Read." : "Then pick your card.";
@@ -3388,15 +2920,7 @@ if (reduce || !("IntersectionObserver" in window)) {
         cardsWanted = chosen !== "vedic";
         picked = null;
         prashna = false;
-        /* 🔴 OPEN, NOT GATED — 16 Dec 2026. gateAsk() only ever unhides this
-           box once readyToAsk() is true, which on a card mode means AFTER the
-           pick. That is the order the founder asked us to turn round, so the
-           box opens with the mode and the submit handler carries the refusal
-           instead (see "NOT READY YET" there). */
         askForm.hidden = false;
-        /* 🔴 21 Nov 2026 — the angel goes with the section. Tarot’s angel sitting
-           above an Oracle reading is the same wrongness as Tarot's cards would be,
-           and this handler already clears everything else for that reason. */
         resetAngel();
         out.innerHTML = "";
         if (chartsEl) {
@@ -3418,19 +2942,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         say(msg, "");
         gateAsk();
     });
-    /* 🔴 WHAT THE READ BUTTON NEEDS, ASKED IN ONE PLACE — 20 Nov 2026.
-       gateAsk() held this test privately, so the Read button could not ask it
-       and pressed on regardless: it hid the ritual panel — the panel holding
-       itself — while the question box was still gated shut on empty birth
-       details, and the visitor was left looking at nothing with no control to
-       press. Two readers of one condition is how they drift, so there is one. */
-    /* 🔴 ONE WRITER FOR "WHICH PLACE?" — the box asks for a BIRTHPLACE in a
-       chart reading and for WHERE YOU ARE STANDING in a Prashna, and four
-       surfaces have to agree: the class that hides the date row, the two
-       notes, the placeholder, and the visible label a screen reader speaks.
-
-       Every branch calls this. A surface added HERE reaches all of them; a
-       surface added to a branch is the defect coming back. */
     function setPlaceQuestion(mode) {
         var now = mode === "now";
         var box = document.getElementById("try-birth");
@@ -3439,8 +2950,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         var nowNote = document.getElementById("try-prashna-note");
         if (birthNote) birthNote.hidden = now;
         if (nowNote) nowNote.hidden = !now;
-        /* The SAME string into both: the label is the accessible name and the
-           placeholder is the sighted hint for the same box. */
         var q = now ? "Town or city you are in now" : "Town or city of birth";
         var input = document.getElementById("try-pob");
         var label = document.getElementById("try-pob-lab");
@@ -3469,21 +2978,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             q.focus();
         } catch (e) {}
     }
-    /* 🔴 QUESTION → QUIET MOMENTS → SHUFFLE → PICK — 16 December 2026.
-       FOUNDER: *"Website reading order: question first, like the app."*
-
-       The app goes question → shuffle → Ru asks who picks → two quiet
-       moments → the person picks. This page went mode → quiet moments →
-       shuffle → pick → question, which is the one step he named.
-
-       ONE WRITER for "may the ritual show": the mode handler hides it, this
-       opens it, and nothing else touches #try-ritual on the way in. It never
-       hides it again — editing a question down to two letters after the deck
-       is out must not take the only control on screen away with it.
-
-       ⚠️ FOUR CHARACTERS, BECAUSE THAT IS WHAT THE SUBMIT ALREADY REFUSES
-       ("Write your question first — a few words is enough"). A second,
-       different threshold here is two readers of one condition. */
     function questionWritten() {
         return !!q && (q.value || "").trim().length >= 4;
     }
@@ -3531,8 +3025,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         }
         if (yes) yes.addEventListener("click", function() {
             prashna = false;
-            /* This branch resets the place question itself rather than
-               relying on whatever ran before it. */
             setPlaceQuestion("birth");
             if (ask) ask.hidden = true;
             if (fields) fields.hidden = false;
@@ -3569,7 +3061,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     function paintDeck() {
         Array.prototype.forEach.call(deck.querySelectorAll(".try-card-back"), function(b) {
             var v = Number(b.getAttribute("data-pick"));
-            /* One selection in the single-card flow, five in the spread. */
             b.setAttribute("aria-pressed", String(spreadPicking ? spreadPicks.indexOf(v) >= 0 : v === picked));
         });
         if (spreadPicking && spreadGo) {
@@ -3583,9 +3074,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         var b = e.target.closest(".try-card-back");
         if (!b) return;
         var v = Number(b.getAttribute("data-pick"));
-        /* 🔴 THE FIVE. Tapping a chosen card again takes it back - the
-           alternative is somebody stuck with a card they did not mean and no
-           way out but a reload. */
         if (spreadPicking) {
             var at = spreadPicks.indexOf(v);
             if (at >= 0) spreadPicks.splice(at, 1);
@@ -3598,57 +3086,26 @@ if (reduce || !("IntersectionObserver" in window)) {
         say(msg, "");
         gateAsk(true);
     });
-    /* 🔴 RU WRITES MARKDOWN AND THIS PAGE WAS PRINTING THE MARKS — 19 Nov 2026.
-       The founder, on a live five-card reading: *"ye advice and past star na
-       aye."* The screen read `**Past** — Nine of Swords` and `soften *how* you
-       hold it`, asterisks and all. She has always written this way; the APP
-       renders it, so only the website ever showed the marks.
-
-       ⚠️ ESCAPED FIRST, FORMATTED SECOND, AND NOTHING ELSE IS ALLOWED THROUGH.
-       `textContent` was safe by construction; `innerHTML` is not. Her text is
-       model output and therefore untrusted — `tarot-cards.ts` states the rule
-       for this boundary — so every `&`, `<` and `>` is turned into an entity
-       BEFORE the two replacements run. After escaping there is no way to write
-       a tag, and the only tags in the result are the <strong> and <em> this
-       function itself inserts.
-
-       🔵 Bold before italic: `**x**` must be consumed before the single-star
-       rule sees it, or `**Past**` becomes an empty <em> wrapping `*Past*`. */
     function markdownish(text) {
         return String(text)
             .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
             .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
-            /* ⚠️ THE STARS MUST HUG THEIR WORDS. Written as `[^*\n]+` first,
-               which turned "5 * 3 = 15 and 2 * 2" into one long italic — a
-               multiplication sign is not emphasis. So the opening star is
-               followed by a non-space and the closing star preceded by one. */
             .replace(/(^|[\s(])\*(\S|\S[^*\n]*?\S)\*(?=[\s).,!?;:]|$)/g, "$1<em>$2</em>");
     }
     function bubble(who, text) {
         var el = document.createElement("p");
         el.className = who === "you" ? "try-you" : "try-ru";
-        /* The person's own words are never formatted — they did not write
-           markdown, and anything star-shaped in their question is theirs. */
         if (who === "you") el.textContent = text;
         else el.innerHTML = markdownish(text);
         out.appendChild(el);
         out.hidden = false;
     }
-    /* 🔴 17 Nov 2026 — A NEW READING NEEDS TO LOOK LIKE ONE.
-       The founder, 14 Nov: "detail it out click karne pe last chat ke neeche he continue hua
-       ... ye confusion dega user ko." Pressing it appended more bubbles under the previous
-       answer with nothing between them, so the five-card reading read as the same reply
-       going on. This puts a named line across the thread first, so the person can see where
-       one reading ended and the next began. */
     function divider(text) {
         var el = document.createElement("p");
         el.className = "try-divider";
         el.textContent = text;
         out.appendChild(el);
         out.hidden = false;
-        /* Brought into view as soon as it is drawn, which is BEFORE the answer arrives: the
-           person sees the new section open while Ru is still reading, rather than watching
-           the old answer sit there for ten seconds and then more text appear under it. */
         try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
         return el;
     }
@@ -3913,17 +3370,9 @@ if (reduce || !("IntersectionObserver" in window)) {
             if (angelOut.hidden) angelWrap.hidden = false;
         }
         deeperBtn.hidden = !(!spreadLaid && !b.spread && b.mode === "tarot");
-        /* 🔴 SHUT UNTIL THE ANGEL IS TAKEN. The angel only reaches Ru on this
-           call and the clarifiers after it; opening the five cards first is
-           how somebody ends up with an angel that read nothing. */
         deeperBtn.disabled = !angelTaken;
         if (deeperHint) {
           deeperHint.textContent = (langEl && langEl.value === "hinglish")
-            /* ✏️ 20 Nov 2026, his words after using it: "jaha maine get the
-               angel click kiya waha likho for detailed reading get you angel".
-               The old line said what the angel would DO; this says what the
-               person gets. Same words as the app's `REVEALED.angelFirst`, so
-               the two surfaces do not drift. */
             ? "Detailed reading ke liye apna angel bulaiye."
             : "For a detailed reading, get your angel.";
           deeperHint.hidden = deeperBtn.hidden || angelTaken;
@@ -3967,16 +3416,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             q.focus();
             return;
         }
-        /* 🔴 NOT READY YET — 16 December 2026, and this guard is the price of
-           asking the question first. The box used to be HIDDEN until
-           readyToAsk() was true, so this handler could assume a picked card
-           and, on Vedic, a date, a time and a place. It is open from the mode
-           choice now, so the same refusal has to be said out loud here.
-
-           ⚠️ IT REPLACED A TAROT-ONLY TEST. The old line read
-           `chosen === "tarot" && picked === null` and said nothing at all on
-           Oracle — readyToAsk() covers every mode, and it is the one
-           readyToAsk() the ritual button already asks. */
         if (!readyToAsk()) {
             gateRitual();
             var waiting = cardsWanted
@@ -4015,13 +3454,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             };
         }
         bubble("you", text);
-        /* 🔴 21 Nov 2026 — AND BEFORE THE CALL, NOT AFTER IT. A second reading in the
-           SAME section never passes through the mode switch, so without this line the
-           latch survives it. It has to run HERE rather than in the .then below, because
-           render() assigns the NEW angel on its way through — clearing afterwards would
-           throw away the very angel this reading just drew.
-           ⚠️ NOT on the follow-up form below: a follow-up continues THIS reading, and
-           the angel it was taken for still has to be the one Ru reads through. */
         resetAngel();
         api("try-ru", {
             body: body
@@ -4031,11 +3463,6 @@ if (reduce || !("IntersectionObserver" in window)) {
             if (render(res) && !(res.body && res.body.noReading)) {
                 if (!(res.body && res.body.moreReadings)) pick.hidden = true;
                 spreadLaid = false;
-                /* 🔴 AND THE CLARIFIERS GO WITH IT. The key on the five is the
-                   ordinary guard; this covers the one case it cannot see — the
-                   same person tapping the same five face-down cards again, which
-                   the session seed turns into the SAME five. A new reading must
-                   not open wearing the last one’s clarifiers. */
                 clarifiersSeen = [null, null, null, null, null];
                 clarifiersFor = "";
                 spreadEl.hidden = true;
@@ -4056,23 +3483,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var angelLine = document.getElementById("try-angel-line");
     var angelSays = document.getElementById("try-angel-says");
     var theAngel = null;
-    /* 🔴 THE ANGEL WAS A ONE-WAY LATCH — 21 November 2026.
-       FOUNDER, testing the live site: *"oracle mai angel aya nahi"*. He was right,
-       and the Oracle section is innocent. Every one of these variables was moved in
-       exactly ONE place — the "Get me an angel" click handler below — and in no
-       place was any of them ever moved back. Not on a mode switch, not on a new
-       reading, nowhere in this file.
-       So once he took ARIEL during Tarot, angelOut.hidden was false and angelGo.hidden
-       was true FOR THE REST OF THE SESSION. When his Oracle reading came back, the
-       guard in render() reads "if (angelOut.hidden) angelWrap.hidden = false;" — false,
-       so nothing opened — while the line above it quietly replaced theAngel with the
-       Oracle's angel. An angel was drawn, was sent, and had no way to appear.
-       ⚠️ AND IT WAS NOT ONLY THE ANGEL. angelTaken gates the five-card button
-       (deeperBtn.disabled = !angelTaken) and hides its hint. Latched true, every later
-       reading opened with the five already unlocked — the exact thing that gate was
-       written to prevent: five cards read by an angel that read nothing.
-       The guard on the first line is for the one call that could arrive before these
-       elements have been looked up. */
     function resetAngel() {
         if (!angelWrap || !angelGo || !angelOut) return;
         theAngel = null;
@@ -4094,12 +3504,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (!theAngel) return;
         var hing = langEl && langEl.value === "hinglish";
         var words = hing ? theAngel.blessing_hinglish : theAngel.blessing_en;
-        /* 🔴 THE ANGEL'S OWN WORDS — 19 Nov 2026. Until today this handler
-           rendered the blessing and stopped, while the blessing's last line
-           said "let's see what they say about your cards". Nothing asked and
-           nothing answered. These arrive with the angel from `try-ru`; they
-           are written rather than generated, so this costs no call. Guarded
-           because an older server deploy does not send them. */
         var says = (hing ? theAngel.says_hinglish : theAngel.says_en) || "";
         angelName.textContent = theAngel.name;
         angelLine.textContent = words;
@@ -4109,7 +3513,6 @@ if (reduce || !("IntersectionObserver" in window)) {
         }
         angelGo.hidden = true;
         angelOut.hidden = false;
-        /* The five cards were waiting for this. */
         angelTaken = true;
         if (deeperBtn) deeperBtn.disabled = false;
         if (deeperHint) deeperHint.hidden = true;
@@ -4315,9 +3718,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     });
 })();</script>
 <script>
-/* Today's Muhurat, for somebody who has joined. Founder, 12 Nov 2026: the day's timings on the
-   website, only after the visitor has given their details. The door is the join token and the
-   SERVER checks it (try-muhurat); this script only decides when the panel is on the page. */
 (function () {
   var cfg = window.ASKRU || {};
   var STORE = "askru.try.token";
@@ -4329,7 +3729,7 @@ if (reduce || !("IntersectionObserver" in window)) {
   var here = document.getElementById("try-mu-here");
   var msg = document.getElementById("try-mu-msg");
   var out = document.getElementById("try-mu-out");
-  var mem = null; /* the token, for a browser that will not let us read localStorage */
+  var mem = null;
 
   function tok() {
     var t = null;
@@ -4340,7 +3740,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     msg.textContent = text || "";
     msg.className = "wl-msg" + (kind ? " " + kind : "");
   }
-  /* On the page only while the visitor is joined: a token, and the join form put away. */
   function sync() {
     if (!join.hidden) mem = null;
     var open = !!tok() && join.hidden;
@@ -4356,26 +3755,10 @@ if (reduce || !("IntersectionObserver" in window)) {
     return e;
   }
   function clock(ms, tz, off) {
-    /* 🔴 TO THE NEAREST MINUTE, BECAUSE THE APP DOES — 21 Nov 2026.
-       `Intl.DateTimeFormat` TRUNCATES: 12:27:40 prints as 12:27. The app's
-       `clock()` rounds, deliberately and with its reason written down — the
-       founder's instruction on the panchang tables was "best panchang find
-       karo ussi mila do", and a published table prints 06:25 where truncation
-       gives 06:24.
-
-       So one computed instant was being printed by two different rules on two
-       surfaces, and the same Abhijit could read a minute apart depending on
-       which of our own screens you looked at. The QA session caught the two
-       disagreeing on the same day. Whichever number is right, a reader who
-       compares them sees us disagree with ourselves — so there is one rule
-       now, and it is the app's, because that one has a reason behind it. */
     var at = Math.round(ms / 60000) * 60000;
     try {
       return new Intl.DateTimeFormat("en-IN", { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(at));
     } catch (e) {
-      /* The same rounded instant as the path above. A fallback that rounds
-         differently from the normal path is the original defect, hiding in
-         the branch nobody looks at. */
       var d = new Date(at + (off || 0) * 1000), h = d.getUTCHours(), m = d.getUTCMinutes();
       return ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " am" : " pm");
     }
@@ -4401,18 +3784,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var p = day.panchang;
     if (p && p.tithi) {
       var pk = p.paksha === "shukla" ? "Shukla " : p.paksha === "krishna" ? "Krishna " : "";
-      /* 🔴 AND WHEN EACH OF THEM STOPS BEING TRUE — 20 Nov 2026.
-
-         Read at 7pm, this line said "nakshatra: Purva
-         Bhadrapada". It was correct at sunrise and had ended at 6:56am; Uttara
-         Bhadrapada ran the other twelve hours. Naming the day by its sunrise
-         tithi is proper convention, so the words were not wrong — but with no
-         end time, an evening visitor reads a limb that stopped before
-         breakfast. Every published panchang prints "upto …, then …".
-
-         ⚠️ A null end is a real answer, not a gap: a long tithi can outlast
-         the whole day, and then there is no time to print. The server sends
-         null for that case and this prints nothing extra rather than a guess. */
       var e = day.ends || {};
       var upto = function (ms, after) {
         if (!ms) return "";
@@ -4426,8 +3797,6 @@ if (reduce || !("IntersectionObserver" in window)) {
     var ul = el("ul", "try-mu-list");
     (t.dayChoghadiya || []).forEach(function (c) {
       var live = now >= c.fromMs && now < c.toMs;
-      /* 13 Nov 2026: Rahu Kaal is one of these eight parts. The part that IS Rahu Kaal is not shown as Good,
-         whatever its choghadiya is called - the line under this list says not to begin anything in it. */
       var hit = [t.rahuKaal, t.yamaganda, t.gulika].filter(function (b) { return !!b && c.fromMs < b.toMs && c.toMs > b.fromMs; })[0];
       var inRahu = !!hit;
       var ok = c.good && !inRahu;
@@ -4447,8 +3816,6 @@ if (reduce || !("IntersectionObserver" in window)) {
       q.appendChild(document.createTextNode(" " + f(per.fromMs) + " – " + f(per.toMs) + " · " + note));
       ex.appendChild(q);
     };
-    /* 13 Nov 2026: the engine sends only the part of Abhijit that is clear of Rahu Kaal, Yamaganda and
-       Gulika, and says what it left out. The whole of it used to be called the best window here. */
     var cut = t.abhijitCut;
     line("Abhijit", t.abhijit, cut
       ? "the best window today. The full Abhijit muhurat is " + f(cut.fullFromMs) + " – " + f(cut.fullToMs) + "; the part of it inside " + cut.by + " is left out"
@@ -4507,14 +3874,7 @@ if (reduce || !("IntersectionObserver" in window)) {
 })();
 </script>
 
-<!-- hCaptcha, last and out of the way.
-     async + defer: it renders the widget when it arrives and the rest of the page
-     never waits for it. The site key here is PUBLIC by design; the secret lives in the function's
-     environment and appears nowhere in this repo. -->
 <script>
-/* Named on the widget as data-expired-callback and data-error-callback. hCaptcha
-   calls it when a solved token dies or the challenge errors; without it the box
-   still LOOKS ticked while getResponse() has already gone empty. */
 function askruCaptchaGone() {
     try { if (typeof hcaptcha !== "undefined") hcaptcha.reset(); } catch (e) {}
     try {

@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<!-- 🔴 NEVER INDEX. This page only ever holds a signed, expiring link to an
-     investor document. It is reached from inside the data room and from
-     nowhere else. -->
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>Document — Ask Ru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,39 +50,12 @@
 <main id="main"></main>
 
 <script>
-/* ──────────────────────────────────────────────────────────────────────────
-   🔴 THIS PAGE DID NOT EXIST UNTIL 20 NOVEMBER 2026.
-
-   `investor.html` has rendered a Read button for every PDF for as long as the
-   data room has had documents:
-
-       <a href="doc.html?u=…&t=…">Read</a>
-
-   and `doc.html` was never written. Not on disk, not in git, not deployed. So
-   every Read in the room answered 404, for every investor who clicked one,
-   while Download — a different code path — worked. The founder found it:
-   *"jab read pe click kar raha hu to 404 de raha hai download ho raha hai."*
-
-   ⚠️ IT WAS INVISIBLE FROM INSIDE THE ROOM. The room's own checks ask whether
-   the documents are there and whether the links are signed. Both were true.
-   Nothing asked whether the page the Read button points AT exists — a link is
-   not a page, and the room never followed its own.
-
-   ── 🔴 WHY THE URL IS CHECKED BEFORE IT IS USED ─────────────────────────
-   `u` arrives in the query string, so it is whatever is in the link somebody
-   clicked. Framing it unchecked would let a crafted link put any site inside
-   a page on our domain, wearing our header — and an investor would have no
-   way to tell. So the only thing this page will open is an https URL whose
-   host is our own Supabase storage. Anything else gets the refusal below and
-   is never put in the DOM.
-   ────────────────────────────────────────────────────────────────────────── */
 (function () {
   var OUR_HOSTS = ["zoceydoogxrpmmlxwhvd.supabase.co", "hyxkhjxrpsmjztbdtcee.supabase.co"];
   var qs = new URLSearchParams(location.search);
   var raw = qs.get("u") || "";
   var title = qs.get("t") || "Document";
 
-  /* textContent, never innerHTML — the title is somebody else's string too. */
   document.getElementById("title").textContent = title;
   document.title = title + " — Ask Ru";
 
@@ -115,28 +85,12 @@
     return;
   }
 
-  /* A signed link carries its own expiry. When it has run out the storage
-     host answers with an error rather than the file, and the frame shows that
-     — which is the honest outcome: the link expired, the room still works. */
   var dl = document.getElementById("dl");
   dl.href = url.href;
   dl.setAttribute("download", title.replace(/[\\/:*?"<>|]+/g, " ").trim() || "document");
 
   var main = document.getElementById("main");
 
-  /* ── 🔴 A PHONE DOES NOT RENDER A PDF IN A FRAME — 20 Nov 2026 ──────────
-     The first version of this page framed the PDF and sandboxed the frame
-     with `sandbox=""`. On a desktop that works. On Android Chrome there is no
-     inline PDF viewer for an iframe at all, so the founder got a page that
-     loaded and then did nothing: *"data room mai read pe jab gaye pdf open
-     karne ka button not working."* The empty sandbox made it worse — Chrome's
-     viewer needs scripting, and `sandbox=""` removes it.
-
-     So the phone gets a button, not a frame. Opening the signed link directly
-     hands the file to the system viewer, which is what a person on a phone
-     expects anyway. The frame stays for the desktop, where it is the nicer
-     thing, and the direct link stays visible there too — a frame that fails
-     silently is how this was missed in the first place. */
   var onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 760;
 
   var open = document.createElement("a");
@@ -164,10 +118,6 @@
   var frame = document.createElement("iframe");
   frame.src = url.href;
   frame.title = title;
-  /* ⚠️ NOT SANDBOXED TO NOTHING. The host was already checked against our own
-     two Supabase projects above, which is the control that matters here; an
-     empty sandbox added no safety a validated host did not already give, and
-     it stopped the viewer from running. */
   frame.setAttribute("referrerpolicy", "no-referrer");
   main.appendChild(frame);
 })();

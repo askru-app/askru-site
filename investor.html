@@ -78,14 +78,11 @@
     
     .wl-slice { margin: 10px 0 0; font-size: 13px; opacity: .7; }
 
-      /* 🔴 16 Dec 2026 — the waiting list is a dropdown, paged 25 at a time. */
       .wl-drop > summary.wl-sum { cursor: pointer; font-weight: 600; padding: 8px 0; list-style: revert; }
       .wl-drop > summary.wl-sum::marker { opacity: .55; }
       .wl-pager { display: flex; align-items: center; gap: 14px; margin: 12px 0 0; }
       .wl-pg { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .85; }
       .wl-pg:hover:not([disabled]) { opacity: 1; }
-      /* ⚠️ Visibly dead, not invisible: a reader on the last page should see that
-         Next exists and has nothing left, not wonder where the button went. */
       .wl-pg[disabled] { opacity: .35; cursor: default; }
       .wl-pgnote { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; }
 
@@ -262,9 +259,6 @@
     .vid-wrap{border:1px solid var(--border);border-radius:20px;overflow:hidden;
       background:#120a11;box-shadow:0 26px 70px rgba(124,92,255,.2)}
     .vid-wrap video{display:block;width:100%;height:auto;background:#120a11}
-    /* One film at a time, chosen by the reader — the founder's call, 21 Nov 2026.
-       Stacking both players made the page long and made the investor scroll past
-       the one they did not want. Tabs only appear when there is more than one. */
     .vid-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
     .vid-tabs button{appearance:none;cursor:pointer;font:inherit;font-size:.82rem;
       background:transparent;color:var(--ink-3);border:1px solid var(--border);
@@ -523,16 +517,6 @@
     <div id="docmsg" class="inv-msg ok" role="status" aria-live="polite"></div>
 
     
-    <!-- 🔴 THE WELCOME DIALOG IS GONE — 22 November 2026, the founder: "Ye pop hatao".
-         It met every named visitor with "Ask Ru will be ready by November 2026" (it IS
-         November 2026), "Teatalz is a solopreneur project, and I run it myself" (Saurabh
-         joins the investor meetings), and "Both rooms update every Tuesday". Three claims
-         the company had moved past, shown before anybody had seen a document.
-
-         ⚠️ `greet()` IS KEPT AS A NO-OP BELOW, not deleted. It is called from two places,
-         and this file has its own note about a thrown TypeError inside a handler leaving
-         the screen frozen with no error anyone can see. The same reason the listeners that
-         reached for #greet-x went with the markup rather than being left to find nothing. -->
 
     <p class="foot">
       Questions? Reach the founder at <a href="mailto:founder@teatalz.com" style="color:var(--ink-2)">founder@teatalz.com</a>.<br />
@@ -866,37 +850,10 @@ async function loadAskRu() {
             return d && d.ok === true;
         }
         loaded.askru = true;
-        /* 🔴 THE ROOM CAN HOLD MORE THAN ONE FILM — 21 Nov 2026.
-           This read `filter(...)[0]`, so the section played the FIRST video row
-           and every other one fell through to the document list below — where a
-           non-PDF row gets only a Download button and no way to watch. So a
-           second film was either invisible as a film, or, if it sorted first,
-           it took the slot from the showreel. Worse quietly: the download
-           filename and the two log labels were the literal word "Showreel",
-           so whichever film an investor opened, the room recorded the other.
-           Everything per-video now, and every label comes from the row's own
-           title rather than from this file. */
         var avids = d.docs.filter(function(x) {
             return x.category === "Video";
         });
         if (avids.length) {
-            /* ── 🔴 ONE FILM AT A TIME, THE READER CHOOSES — 21 Nov 2026 ──
-               FOUNDER: *"waha tab de dena — ek tarah showreel and ek taraf
-               deck, ki investor switch kar sake jo usko dekhna hai"*.
-
-               Before this both players were stacked, so an investor who wanted
-               the deck film scrolled past the showreel to reach it, and the
-               section was two screens tall on a phone.
-
-               ⚠️ SWITCHING PAUSES THE ONE YOU LEAVE. Two <video> elements on a
-               page both keep playing when one is hidden, so without this a
-               reader who switched tabs would hear the showreel talking under
-               the deck. Hiding a player is not stopping it.
-
-               🔵 THE TABS ONLY EXIST WHEN THERE IS SOMETHING TO SWITCH
-               BETWEEN. With one film a tab strip is a control that does
-               nothing, and the labels come from each row's own title, so the
-               room cannot label a film something the document list does not. */
             var slot = $("askru-video-slot");
             var many = avids.length > 1;
             var tabs = !many ? "" : '<div class="vid-tabs" role="tablist" aria-label="Which film to watch">' + avids.map(function(v, i) {
@@ -906,11 +863,6 @@ async function loadAskRu() {
             }).join("") + "</div>";
             slot.innerHTML = tabs + avids.map(function(v, i) {
                 var u = bust(v.url);
-                /* A filename, not a title — no spaces, slashes or quotes.
-                   And the prefix is only added when the title does not already
-                   carry it: the showreel row is called "Ask Ru Showreel", which
-                   came out as "Ask-Ru-Ask-Ru-Showreel.mp4" in an investor's
-                   downloads folder. */
                 var slug = String(v.title || "video").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
                 var fn = (/^Ask-Ru/i.test(slug) ? slug : "Ask-Ru-" + slug) + ".mp4";
                 return '<div class="vid-panel" id="ar-panel-' + i + '"' + (many ? ' role="tabpanel" aria-labelledby="ar-tab-' + i + '"' : "") + (i === 0 ? "" : " hidden") + ">" +
@@ -928,7 +880,6 @@ async function loadAskRu() {
                         tab.setAttribute("aria-selected", i === n ? "true" : "false");
                         tab.tabIndex = i === n ? 0 : -1;
                     }
-                    /* The one being left stops making noise. */
                     if (vid && i !== n && !vid.paused) try { vid.pause(); } catch (e) {}
                 });
             }
@@ -950,8 +901,6 @@ async function loadAskRu() {
                         showFilm(i);
                         logDoc("Opened", label + " (video)");
                     });
-                    /* Arrow keys, because a tablist a keyboard cannot move
-                       through is a tablist in name only. */
                     tab.addEventListener("keydown", function(e) {
                         var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
                         if (!step) return;
@@ -993,41 +942,10 @@ function loadAskRuPanels() {
     });
 }
 
-/* 🔴 WHAT A READING COSTS A PERSON, IN FULL — 20 Nov 2026.
-       The page printed ONE price and called it "sells for", and the figure it
-       read was the PRE-LAUNCH one (₹31) while every investor mail said ₹51.
-       One product, two numbers — and the mail carried a link to the page that
-       disagreed with it. The founder set out the whole ladder, so the room
-       prints all of it: free before launch, another reading before launch,
-       after launch, and matchmaking.
-
-       ✅ THE SPLIT THIS PARAGRAPH WAS WRITTEN ABOUT IS CLOSED — 20 Nov 2026,
-       later the same day. The founder removed the ₹31 pre-launch price
-       ("keep 51 rs only... hum actual price hi charge karenge"), so
-       offer.joiner_reading_paise now matches the app’s own reading price, so
-       there is ONE price before and
-       after launch. The ladder below needs no change for it, because not one
-       figure in it is written here — which is the point of the next paragraph,
-       and is why this correction is a comment and not an edit.
-
-       ⚠️ EVERY FIGURE COMES FROM `config`, through the RPC. Not one price is
-       written into this page, so the day he changes a price the room changes
-       with it — rather than waiting for somebody to remember this line. */
     function priceLadder(p) {
         if (!p) return "Price is the one the database charges.";
         var rs = function (paise) { return "₹" + (Number(paise) / 100).toFixed(0); };
         var bits = [];
-        /* 🔴 ONE PRICE NOW — 20 Nov 2026. The founder removed the ₹31
-           pre-launch reading ("keep 51 rs only... hum actual price hi charge
-           karenge"), so offer.joiner_reading_paise and the app price are the
-           same figure. Left alone, the ladder printed it twice — "a further
-           reading before launch is X; after launch a reading is X" — which
-           reads like a room that has not noticed its own numbers.
-
-           ⚠️ IT COMPARES THE TWO FIGURES RATHER THAN HARD-CODING EITHER. The
-           day he splits them again this goes back to the two-line form on its
-           own, which is the whole point of nothing being written into this
-           page. */
         var samePrice = isFinite(Number(p.before_launch_paise))
           && isFinite(Number(p.after_launch_paise))
           && Number(p.before_launch_paise) === Number(p.after_launch_paise);
@@ -1062,13 +980,6 @@ function loadAskRuPanels() {
         var wl = d.waitlist || {}, rd = d.readings || {}, u = d.unit || {}, of = d.offer || {}, vs = d.visits || {}, rv = d.revenue || {};
         var html = [];
         var seatsTaken = Number(of.seats_taken || 0), seatsTotal = Number(of.seats_total || 0);
-        /* 🔴 VISITS AND THE UNIT COST FIRST — 20 Nov 2026, the founder asked for both
-           at the top of this section. They are read from the database on every
-           load, so an investor opening the room at any hour sees that hour's
-           numbers, not a figure somebody typed into the page.
-           ⚠️ The visit tile says "our own included" underneath, because
-           `askru_visit` has no internal flag and raw traffic presented as if it
-           were all strangers is the same defect as calling a test account a user. */
         html.push('<div class="tr-grid">'
           + trStat(fmtInt(vs.total), "visits to askru.in", (vs.devices ? fmtInt(vs.devices) + " devices" : "") + (vs.devices ? " · " : "") + "our own included")
           + trStat(isFinite(Number(u.cost_rupees)) ? "₹" + Number(u.cost_rupees).toFixed(2) : "—", "cost of one reading", isFinite(Number(u.price_rupees)) ? "sells for ₹" + Number(u.price_rupees).toFixed(0) : "")
@@ -1128,43 +1039,6 @@ async function loadAskRuWaitlist() {
             return;
         }
         var head = '<div class="wl-count">' + total.toLocaleString("en-IN") + "<small>" + (total === 1 ? "person on the waiting list" : "people on the waiting list") + "</small></div>";
-        /* 🔴 THE NUMBER IN THIS COLUMN IS A POSITION IN THIS TABLE, NOT join_rank
-           — 22 November 2026.
-
-           The founder, looking at the live page: "waiting list 4 se kyo shuru ho
-           rahi hai and abhi 42 hai live waiting list". He was reading a table
-           whose headline said 32 and whose last row was numbered 42, starting at
-           4 with 7 and 8 missing.
-
-           `p.rank` is `join_rank`, the row's position in the WHOLE list including
-           our own ten test entries — which this page filters out and must. So the
-           gaps were the removed rows, drawn for an investor to count. The number
-           and the list contradicted each other on the one page whose whole claim
-           is "counted from our own database, not an estimate".
-
-           ⚠️ `join_rank` ITSELF IS NOT WRONG AND IS NOT TOUCHED. It decides who is
-           inside the first thousand and reads free, so it belongs to the row. It
-           just is not what a reader of THIS table is counting.
-
-           ⚠️ AND IT SURVIVES A SLICE. When this shows only the most recent rows,
-           numbering from 1 would be a different lie, so the first row shown takes
-           its true position among the people who are actually listed. */
-        /* 🔴 25 AT A TIME, IN A DROPDOWN — 16 December 2026, his instruction.
-           The table was drawing every listed person at once; at 54 rows it already
-           pushed the rest of the room off the screen, and it only grows.
-        
-           🔴 THE NUMBERS DO NOT RESTART ON PAGE 2, AND THAT IS THE WHOLE TRAP. The
-           note above records what happened the last time this column was wrong: the
-           founder read a table numbered 4..42 under a headline that said 32, on the
-           one page whose claim is "counted from our own database, not an estimate".
-           Paging is exactly where that recurs — a per-page index would print 1..25
-           on every page and quietly renumber 54 people into 25. So the row keeps its
-           ABSOLUTE position (firstPos + its index in the whole list), and the pager
-           only decides which slice of that list is on screen.
-        
-           ⚠️ The RPC returns at most the 200 most recent, so paging walks THAT list,
-           not the table. The "most recent of total" line below still says so, and it
-           is the only thing that does. */
         window.__askRuWl = { people: people, total: total, page: 0, per: 25 };
         box.innerHTML = head + '<div id="a-wl-list"></div>';
         askRuWlRender();
@@ -1174,9 +1048,6 @@ async function loadAskRuWaitlist() {
     }
 }
 
-/* 🔴 The pager. Called by the loader and by the two buttons it draws. It is a
-   window function because the buttons are inline handlers, like every other
-   control on this page. */
 function askRuWlRender() {
     var st = window.__askRuWl;
     var host = $("a-wl-list");
@@ -1188,7 +1059,6 @@ function askRuWlRender() {
     var from = st.page * per;
     var to = Math.min(from + per, people.length);
 
-    /* 🔴 ABSOLUTE, not per-page. See the long note in the loader. */
     var firstPos = people.length < total ? (total - people.length + 1) : 1;
 
     var rows = "";
@@ -1198,8 +1068,6 @@ function askRuWlRender() {
     }
     var table = '<div class="wl-tablewrap"><table class="wl">' + "<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Language</th><th>Joined</th></tr></thead>" + "<tbody>" + rows + "</tbody></table></div>";
 
-    /* Prev as well as Next: he asked for Next, but a Next that dead-ends on the
-       last page leaves a reader with no way back to the first 25. */
     var pager = pages > 1
         ? '<div class="wl-pager">' +
           '<button type="button" class="wl-pg" onclick="window.__askRuWl.page--;askRuWlRender();"' + (st.page === 0 ? " disabled" : "") + ">Previous</button>" +
@@ -1210,8 +1078,6 @@ function askRuWlRender() {
 
     var slice = people.length < total ? '<p class="wl-slice">Showing the ' + people.length + " most recent of " + total.toLocaleString("en-IN") + ".</p>" : "";
 
-    /* The dropdown he asked for. `open` on the first page only, so the room does
-       not reopen it under somebody who collapsed it and then paged. */
     host.innerHTML = '<details class="wl-drop"' + " open" + '><summary class="wl-sum">The people on the waiting list (' + people.length + ')</summary>' + table + pager + slice + "</details>";
 }
 function fmtDay(iso) {
@@ -1246,12 +1112,6 @@ async function loadAskRuBuild() {
     }
 }
 
-/* 🔴 22 Nov 2026 — THE WELCOME DIALOG WAS REMOVED and this is deliberately still
-   a function. It is called from two places further down; deleting it would throw
-   a ReferenceError inside the very handlers that load the rooms, and this file
-   already carries a note about a thrown error in a handler leaving the screen
-   frozen with nothing on it that anyone can see. The markup it filled is gone,
-   so there is nothing left for it to do. */
 function greet() {}
 
 async function loadTraction() {

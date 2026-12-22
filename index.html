@@ -516,6 +516,9 @@ h2 {
 .try-more { text-align: left; }
 .try-buy-go { width: auto; min-height: 44px; padding: 0 24px; display: inline-block; margin-top: 12px; }
 
+#try-gst { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+#try-gst p { margin: 0; font-weight: 700; }
+#try-gst select { width: 100%; max-width: 340px; min-height: 44px; padding: 0 12px; font: inherit; border-radius: 10px; }
 .try-more-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
 
 .try-todays { margin: 10px 0 0; font-size: 15px; line-height: 1.55; }
@@ -2176,8 +2179,59 @@ if (reduce || !("IntersectionObserver" in window)) {
         if (res.status >= 200 && res.status < 300 && b.ok && typeof b.amountPaise === "number") {
             buyPaise = b.amountPaise;
             buyGo.textContent = "Read me again — ₹" + buyPaise / 100;
+            if (b.gst && b.gst.on) showGst(b.gst);
         }
     }).catch(function() {});
+    /* GST, once it is on: the sum before anybody pays, and the state the invoice
+       has to name. The server works out the same sum and decides; this shows it.
+       Nothing is drawn while GST is off. */
+    var gstState = null;
+    function rupees(p) {
+        return "₹" + (p % 100 === 0 ? p / 100 : (p / 100).toFixed(2));
+    }
+    function showGst(g) {
+        if (gstState || !buyGo || !Array.isArray(g.states) || !g.states.length) return;
+        var tax = Math.round(buyPaise * g.rateBp / 10000);
+        var box = document.createElement("div"), sum = document.createElement("p"), label = document.createElement("label"), find = document.createElement("button");
+        box.id = "try-gst";
+        sum.textContent = rupees(buyPaise) + " + GST " + rupees(tax) + " = " + rupees(buyPaise + tax);
+        gstState = document.createElement("select");
+        gstState.id = "try-gst-state";
+        label.htmlFor = "try-gst-state";
+        label.textContent = "Which state are you in? The GST invoice has to say it.";
+        var first = document.createElement("option");
+        first.value = "";
+        first.textContent = "Choose your state";
+        gstState.appendChild(first);
+        g.states.forEach(function(x) {
+            var o = document.createElement("option");
+            o.value = x.code;
+            o.textContent = x.name;
+            gstState.appendChild(o);
+        });
+        find.type = "button";
+        find.className = "btn btn-ghost";
+        find.textContent = "Use my location";
+        find.addEventListener("click", function() {
+            var no = function() {
+                find.disabled = false;
+                say(buyMsg, "Could not tell from your location. Please choose your state.", "bad");
+            };
+            if (!navigator.geolocation) return no();
+            find.disabled = true;
+            navigator.geolocation.getCurrentPosition(function(at) {
+                rpc("askru_state_near", { p_lat: at.coords.latitude, p_lon: at.coords.longitude }).then(function(res) {
+                    if (res.status !== 200 || !res.body) return no();
+                    gstState.value = res.body;
+                    find.hidden = true;
+                    say(buyMsg, "");
+                }).catch(no);
+            }, no, { maximumAge: 6e5, timeout: 1e4 });
+        });
+        [ sum, label, gstState, find ].forEach(function(x) { box.appendChild(x); });
+        buyGo.parentNode.insertBefore(box, buyGo);
+        buyGo.textContent = "Read me again — " + rupees(buyPaise + tax);
+    }
     function showBuyIfSpent() {
         if (READINGS_PAUSED) {
             buyBox.hidden = true;
@@ -2209,6 +2263,11 @@ if (reduce || !("IntersectionObserver" in window)) {
             return;
         }
         if (!token) return;
+        if (gstState && !gstState.value) {
+            say(buyMsg, "Please choose your state first.", "bad");
+            gstState.focus();
+            return;
+        }
         buyGo.disabled = true;
         var was = buyGo.textContent;
         buyGo.textContent = "Opening…";
@@ -2216,14 +2275,16 @@ if (reduce || !("IntersectionObserver" in window)) {
         var payTab = payTabOpen();
         api("try-reading-pay", {
             body: {
-                token: token
+                token: token,
+                state_code: gstState ? gstState.value : null
             }
         }).then(function(res) {
             var b = res.body || {};
             buyGo.disabled = false;
             buyGo.textContent = was;
             if (res.status >= 200 && res.status < 300 && b.ok && b.payUrl) {
-                var rs = typeof b.amountPaise === "number" ? b.amountPaise / 100 : null;
+                var due = typeof b.totalPaise === "number" ? b.totalPaise : b.amountPaise;
+                var rs = typeof due === "number" ? rupees(due).slice(1) : null;
                 say(buyMsg, rs !== null ? "Opening the payment page for ₹" + rs + ". Come back here and ask." : "Opening the payment page. Come back here and ask.", "ok");
                 pick.hidden = false;
                 modes.hidden = false;

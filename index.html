@@ -932,6 +932,12 @@ a { color: var(--plum-deep); }
     "@type": "Offer",
     "price": "51",
     "priceCurrency": "INR",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "51",
+      "priceCurrency": "INR",
+      "valueAddedTaxIncluded": false
+    },
     "category": "One reading, one question, with follow-ups on the same reading",
     "availability": "https://schema.org/InStock",
     "url": "https://askru.in/"
@@ -1402,7 +1408,7 @@ a { color: var(--plum-deep); }
 
       
       <p class="try-seats reveal" id="try-seats">
-        <span>The first 1,000 on the list read free. After that a reading is ₹51 — the same price as in the app — and from launch, everyone in the first 10,000 gets one free reading a week. In the app, Kundli Milan is ₹101 and Life Coach, where Ru sits with you over a longer conversation, is ₹151.</span>
+        <span>The first 1,000 on the list read free. After that a reading is ₹51 plus 18% GST — the same price as in the app — and from launch, everyone in the first 10,000 gets one free reading a week. In the app, Kundli Milan is ₹101 and Life Coach, where Ru sits with you over a longer conversation, is ₹151, plus GST.</span>
         <span id="try-count" hidden></span>
       </p>
       </div>
@@ -2172,19 +2178,19 @@ if (reduce || !("IntersectionObserver" in window)) {
       buyGo.hidden = true;
       buyGo.disabled = true;
     }
-    api("try-reading-pay", {
-        method: "GET"
-    }).then(function(res) {
-        var b = res.body || {};
-        if (res.status >= 200 && res.status < 300 && b.ok && typeof b.amountPaise === "number") {
-            buyPaise = b.amountPaise;
-            buyGo.textContent = "Read me again — ₹" + buyPaise / 100;
-            if (b.gst && b.gst.on) showGst(b.gst);
-        }
-    }).catch(function() {});
-    /* GST, once it is on: the sum before anybody pays, and the state the invoice
-       has to name. The server works out the same sum and decides; this shows it.
-       Nothing is drawn while GST is off. */
+    function readPrice() {
+        api("try-reading-pay", {
+            method: "GET"
+        }).then(function(res) {
+            var b = res.body || {};
+            if (res.status >= 200 && res.status < 300 && b.ok && typeof b.amountPaise === "number") {
+                buyPaise = b.amountPaise;
+                buyGo.textContent = "Read me again — ₹" + buyPaise / 100;
+                if (b.gst && b.gst.on) showGst(b.gst);
+            }
+        }).catch(function() {});
+    }
+    readPrice();
     var gstState = null;
     function rupees(p) {
         return "₹" + (p % 100 === 0 ? p / 100 : (p / 100).toFixed(2));
@@ -2307,6 +2313,7 @@ if (reduce || !("IntersectionObserver" in window)) {
             try {
                 console.error("try-reading-pay failed", res.status, b && (b.error && b.error.code) || "");
             } catch (e) {}
+            if (b.error && b.error.field === "state" && !gstState) readPrice();
             say(buyMsg, b && b.error && b.error.message || "Could not open the payment page just now. Try once more in a moment.", "bad");
         }).catch(function() {
             payTabClose(payTab);

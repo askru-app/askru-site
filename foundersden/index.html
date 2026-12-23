@@ -328,6 +328,21 @@
       <div id="updates"></div>
     </section>
 
+    <section class="sec rise" id="erp" hidden>
+      <h2>ERP: who may enter</h2>
+      <p style="margin:0 0 14px"><button class="primary" type="button" id="erp-open">Open the ERP</button></p>
+      <div id="erp-team"></div>
+      <div class="row" style="margin-top:16px">
+        <div><label for="e-name">Name</label><input id="e-name" /></div>
+        <div><label for="e-login">Login (a–z, 0–9)</label><input id="e-login" autocapitalize="off" spellcheck="false" /></div>
+        <div style="flex:0 0 auto"><button class="primary" type="button" id="e-add">Make a login</button></div>
+      </div>
+      <p class="sec-note">A new login can see nothing until you switch something on. Its first password is shown once, here.</p>
+      <p class="msg" id="e-msg" role="status" aria-live="polite"></p>
+      <div class="upd" id="e-pass" hidden><p id="e-pass-text" role="status" aria-live="polite"></p><p style="margin-top:9px"><button type="button" id="e-pass-done">I have written it down</button></p></div>
+      <details><summary>Who did what</summary><div id="erp-log" class="sec-note"></div></details>
+    </section>
+
     <div id="body"></div>
   </div>
 
@@ -919,9 +934,71 @@
             paintWho();
             paintUpdates();
             paintMetrics();
+            loadErp();
             return d;
         });
     }
+    var ERP_URL = "https://askru-erp.sk-u-web-investors.workers.dev/";
+    var MAY = [ [ "books", "See the books" ], [ "wallets", "See wallet balances" ], [ "refunds", "See refunds" ], [ "bank", "See the bank and fees" ], [ "gst", "See GST and invoices" ], [ "entries", "Make entries" ], [ "spend", "Bills, payments and salaries" ], [ "people", "Staff and attendance" ] ];
+    var ERP_WHY = { login_taken: "That login is already used.", bad_details: "Check the name and login: 3 to 30 letters or numbers.", locked: "Too many wrong codes in the last hour. It opens again by itself." };
+    function loadErp() {
+        return rpc("erp_founder_team", { code: CODE }).then(function(d) {
+            $("erp").hidden = !(d && d.ok);
+            if (!d || !d.ok) return;
+            $("erp-team").innerHTML = d.members.length ? '<div class="invs">' + d.members.map(function(m) {
+                return '<div class="inv' + (m.active ? "" : " off") + '" style="cursor:default" data-id="' + m.id + '"><div class="row1"><div class="av">' + esc(initials(m.name)) + '</div><div><div class="nm">' + esc(m.name) + '</div><div class="fm">' + esc(m.login) + "</div></div></div>" +
+                    MAY.map(function(p) {
+                        return '<label style="display:flex;gap:9px;align-items:center;min-height:34px"><input type="checkbox" style="width:18px;height:18px;flex:none" value="' + p[0] + '"' + (m.perms.indexOf(p[0]) >= 0 ? " checked" : "") + (m.active ? "" : " disabled") + " />" + p[1] + "</label>";
+                    }).join("") +
+                    '<div class="meta">' + (!m.active ? "Turned off" : m.locked ? "Locked for 15 minutes after wrong passwords" : m.waiting ? "Has not chosen a password yet" : m.last_seen ? "Last in " + esc(stamp(new Date(m.last_seen))) : "Never signed in") + "</div>" +
+                    '<div class="acts"><button type="button" data-do="reset">New password</button><button type="button" data-do="' + (m.active ? "off" : "on") + '"' + (m.active ? ' class="danger"' : "") + ">" + (m.active ? "Turn off" : "Turn on") + "</button></div></div>";
+            }).join("") + "</div>" : '<p class="none-yet">Only you can enter. Nobody else has a login.</p>';
+            $("erp-log").innerHTML = d.log.length ? d.log.map(function(l) {
+                return "<div>" + esc(stamp(new Date(l.at))) + " · <b>" + esc(l.who) + "</b> · " + esc(l.action) + (l.detail && l.detail.login ? " (" + esc(l.detail.login) + ")" : "") + "</div>";
+            }).join("") : "Nothing yet.";
+        }).catch(function() { $("erp").hidden = true; });
+    }
+    function erpDo(fn, body, done) {
+        var m = $("e-msg");
+        body.code = CODE;
+        say(m, "", "Saving…");
+        return rpc(fn, body).then(function(d) {
+            if (!d || !d.ok) say(m, "err", d && ERP_WHY[d.reason] || "That was not saved.");
+            else say(m, "ok", done(d));
+            return loadErp();
+        }).catch(function() { say(m, "err", "Could not reach the database."); return loadErp(); });
+    }
+    function showPass(login, pw) {
+        $("e-pass-text").innerHTML = "First password for <b>" + esc(login) + "</b>: <b style=\"font-family:monospace;font-size:17px\">" + esc(pw) + "</b><br>Write it down now. It cannot be shown again.";
+        $("e-pass").hidden = false;
+    }
+    $("e-pass-done").addEventListener("click", function() { $("e-pass").hidden = true; $("e-pass-text").textContent = ""; });
+    $("e-add").addEventListener("click", function() {
+        var name = $("e-name").value.trim(), login = $("e-login").value.trim().toLowerCase();
+        erpDo("erp_founder_member_add", { p_name: name, p_login: login, p_perms: [] }, function(d) {
+            $("e-name").value = $("e-login").value = "";
+            showPass(login, d.password);
+            return "Login " + login + " is made.";
+        });
+    });
+    $("erp-team").addEventListener("change", function(e) {
+        var c = e.target.closest("[data-id]");
+        erpDo("erp_founder_member_set", { p_id: +c.dataset.id, p_active: null, p_perms: [].map.call(c.querySelectorAll("input:checked"), function(i) { return i.value; }) }, function() { return "Saved."; });
+    });
+    $("erp-team").addEventListener("click", function(e) {
+        var a = e.target.dataset.do, c = e.target.closest("[data-id]");
+        if (!a) return;
+        if (a === "reset") erpDo("erp_founder_member_reset", { p_id: +c.dataset.id }, function(d) { showPass(c.querySelector(".fm").textContent, d.password); return "The old password no longer works."; });
+        else erpDo("erp_founder_member_set", { p_id: +c.dataset.id, p_perms: null, p_active: a === "on" }, function() { return a === "on" ? "Turned on." : "Turned off, and signed out."; });
+    });
+    $("erp-open").addEventListener("click", function() {
+        var w = window.open("", "_blank");
+        rpc("erp_founder_ticket", { code: CODE }).then(function(d) {
+            if (!d || !d.ok) { if (w) w.close(); return say($("e-msg"), "err", "The ERP did not open."); }
+            if (w) { w.opener = null; w.location = ERP_URL + "#in=" + d.ticket; }
+            else say($("e-msg"), "err", "Your browser stopped the new tab. Allow it and press again.");
+        }).catch(function() { if (w) w.close(); say($("e-msg"), "err", "Could not reach the database."); });
+    });
     $("f-gate").addEventListener("submit", function(e) {
         e.preventDefault();
         var v = $("code").value.trim(), m = $("gatemsg");

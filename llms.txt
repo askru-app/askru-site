@@ -29,7 +29,7 @@
 - The first 1,000 on the waiting list read free. After that a reading is ₹51 plus 18% GST, ₹60.18 in all. The website's inaugural ₹31 was withdrawn on 20 November 2026, so askru.in and the app now charge the same price for a reading.
 - From launch, the first 10,000 to join get one free reading a week.
 - In the app: ₹51 a reading (Vedic, Tarot, Oracle, Muhurat or Prashna), ₹101 for Kundli Milan, ₹151 for Life Coach. Carrying a conversation past its included questions is ₹31 (a continuation price, not the withdrawn ₹31 joiner price above). The wallet is a rupee balance, topped up from ₹99 — not coins, not credits. 18% GST is added when the wallet is topped up, and nothing more is added when a reading is taken.
-- A reading includes thirty follow-up questions and five remedy questions. They are separate buckets and neither borrows from the other, so a reading carries thirty-five questions in all. Buying a continuation opens another full set.
+- A reading on the website is one question and one answer. In the app, a reading includes thirty follow-up questions and five remedy questions. They are separate buckets and neither borrows from the other, so a reading carries thirty-five questions in all. Buying a continuation opens another full set.
 
 ## Status
 The website is live. The app is in final testing — Android first, iOS next. Any launch date quoted elsewhere is a target set by the company, not a shipped date.
@@ -43,6 +43,9 @@ The website is live. The app is in final testing — Android first, iOS next. An
 - https://askru.in/ — home, and the free reading
 - https://askru.in/choghadiya/ — today's Choghadiya and Rahu Kaal
 - https://askru.in/kundli-milan/ — Kundli Milan
+- https://askru.in/festivals/ — festivals and fasts of 2027: date, puja time and paran, city by city
+- https://askru.in/rahu-kaal/ — Rahu Kaal today, in twelve cities
+- https://askru.in/ru/ — who Ru is
 - https://teatalz.com/askru-privacy.html — privacy policy
 - https://teatalz.com/askru-terms.html — terms
 - https://teatalz.com/askru-refund.html — refunds

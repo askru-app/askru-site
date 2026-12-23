@@ -22,13 +22,13 @@
 - **A real chart, not a horoscope column.** The chart is computed, not retrieved: sidereal positions, houses, dashas and transits for that one birth.
 - **It says when it does not know.** A birth time that cannot carry an answer gets "I do not know" instead of an invented one.
 - **The price is on the screen before the question.** No per-minute meter, no auto-renewing charge, no call queue.
-- **Every belief, one calendar.** The festival and fast calendar carries seven traditions. Ru never asks anyone's religion.
+- **Every belief, one calendar.** The festival and fast calendar carries seven traditions. A reader may choose the one they follow, and nobody has to.
 
 ## Pricing
 - One free reading on the website for anyone who joins the waiting list — Vedic, Tarot or Oracle, or a Prashna chart of the moment where the birth time is not known. One per account, ever. In the app the free reading is Vedic, Tarot or Oracle only — Kundli Milan, Muhurat, Prashna and Life Coach are never free there.
 - The first 1,000 on the waiting list read free. After that a reading is ₹51 plus 18% GST, ₹60.18 in all. The website's inaugural ₹31 was withdrawn on 20 November 2026, so askru.in and the app now charge the same price for a reading.
 - From launch, the first 10,000 to join get one free reading a week.
-- In the app: ₹51 a reading (Vedic, Tarot, Oracle, Muhurat or Prashna), ₹101 for Kundli Milan, ₹151 for Life Coach. Carrying a conversation past its included questions is ₹31 (a continuation price, not the withdrawn ₹31 joiner price above). The wallet is a rupee balance, topped up from ₹99 to ₹2,999 — not coins, not credits. 18% GST is added when the wallet is topped up, and nothing more is added when a reading is taken.
+- In the app: ₹51 a reading (Vedic, Tarot, Oracle, Muhurat or Prashna), ₹101 for Kundli Milan, ₹151 for Life Coach. Carrying a conversation past its included questions is ₹31 (a continuation price, not the withdrawn ₹31 joiner price above). The wallet is a rupee balance, topped up from ₹99 — not coins, not credits. 18% GST is added when the wallet is topped up, and nothing more is added when a reading is taken.
 - A reading includes thirty follow-up questions and five remedy questions. They are separate buckets and neither borrows from the other, so a reading carries thirty-five questions in all. Buying a continuation opens another full set.
 
 ## Status

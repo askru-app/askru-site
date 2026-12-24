@@ -46,6 +46,7 @@ The website is live. The app is in final testing — Android first, iOS next. An
 - https://askru.in/festivals/ — festivals and fasts of 2027: date, puja time and paran, city by city
 - https://askru.in/rahu-kaal/ — Rahu Kaal today, in twelve cities
 - https://askru.in/ru/ — who Ru is
+- https://askru.in/welfare/ — Ask Ru Welfare: a part of every purchase goes towards society
 - https://teatalz.com/askru-privacy.html — privacy policy
 - https://teatalz.com/askru-terms.html — terms
 - https://teatalz.com/askru-refund.html — refunds

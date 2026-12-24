@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Founder Den</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
+  *{font-variant-ligatures:none!important}
+  @font-face{font-family:Corm;font-weight:600;font-display:swap;src:url(/f/c6.woff2) format("woff2")}
+  @font-face{font-family:Spec;font-weight:400;font-display:swap;src:url(/f/s4.woff2) format("woff2")}
+  @font-face{font-family:Spec;font-weight:600;font-display:swap;src:url(/f/s6.woff2) format("woff2")}
+  .mark{background:url(/a/logo.webp) center/cover !important;color:transparent !important}
   :root {
     color-scheme: light;
     --paper:#faf1dd; --paper-alt:#f7ead0; --card:#fffbf0; --card-alt:#f5ead6;
     --ink:#3b2f47; --ink-2:#5a4d66; --ink-3:#6f6480;
     --line:#ecdfc8; --line-2:#f1e8d6;
-    --plum:#7c5cff; --plum-deep:#5b3fc0; --rose:#ff8fb4; --gold:#c98b2a;
+    --plum:#6B2C5E; --plum-deep:#451A3F; --rose:#C9537E; --gold:#c98b2a;
     --good:#2f9e6a; --warn:#c25b6b;
     --r:20px;
   }
@@ -24,16 +26,16 @@
   body {
     background:linear-gradient(168deg, var(--paper), var(--paper-alt) 58%, var(--paper));
     background-attachment:fixed; color:var(--ink);
-    font:15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font:16px/1.6 Spec, Georgia, serif;
     min-height:100vh; padding:30px 18px 84px; -webkit-font-smoothing:antialiased;
     position:relative; overflow-x:hidden;
   }
   .glow { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
   .glow i { position:absolute; display:block; border-radius:50%; filter:blur(60px); opacity:.5; }
   .glow i:nth-child(1){ width:46vw; height:46vw; left:-10vw; top:-12vw;
-    background:radial-gradient(circle, rgba(124,92,255,.30), transparent 70%); animation:drift1 26s ease-in-out infinite; }
+    background:radial-gradient(circle, rgba(107,44,94,.30), transparent 70%); animation:drift1 26s ease-in-out infinite; }
   .glow i:nth-child(2){ width:38vw; height:38vw; right:-8vw; top:6vh;
-    background:radial-gradient(circle, rgba(255,143,180,.26), transparent 70%); animation:drift2 32s ease-in-out infinite; }
+    background:radial-gradient(circle, rgba(201,83,126,.26), transparent 70%); animation:drift2 32s ease-in-out infinite; }
   .glow i:nth-child(3){ width:42vw; height:42vw; left:28vw; bottom:-16vw;
     background:radial-gradient(circle, rgba(201,139,42,.20), transparent 70%); animation:drift3 38s ease-in-out infinite; }
   @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(6vw,4vh)} }
@@ -50,12 +52,12 @@
                width:auto; min-height:40px; padding:0 13px; border:0; border-radius:10px;
                background:transparent; color:var(--plum-deep); font:inherit;
                font-size:13px; font-weight:600; letter-spacing:.2px; cursor:pointer; }
-  .pw .pw-reveal:hover { background:rgba(124,92,255,.10); }
+  .pw .pw-reveal:hover { background:rgba(107,44,94,.10); }
   .pw .pw-reveal:focus-visible { outline:2px solid var(--plum); outline-offset:2px; }
 
   
   .art { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
-         color:var(--art-tint, #7c5cff); }
+         color:var(--art-tint, #6B2C5E); }
   .art svg { position:absolute; opacity:.055; }
   .art .wheel { width:min(78vmin,760px); height:min(78vmin,760px);
                 right:-16vmin; top:-14vmin; animation:turn 240s linear infinite; }
@@ -67,7 +69,7 @@
   @media (prefers-reduced-motion: reduce) { .art svg { animation:none !important } }
 
   .wrap { max-width:1080px; margin:0 auto; position:relative; }
-  .serif { font-family:"Playfair Display", Georgia, serif; }
+  .serif { font-family:Corm, Georgia, serif; }
   .rise { animation:rise .5s cubic-bezier(.2,.7,.3,1) both; }
   @keyframes rise { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
 
@@ -76,7 +78,7 @@
   button { cursor:pointer; min-height:41px; padding:0 17px; transition:transform .08s, box-shadow .18s; }
   button:hover:not([disabled]) { box-shadow:0 5px 16px -8px rgba(59,47,71,.45); }
   button:active:not([disabled]) { transform:translateY(1px); }
-  button.primary { background:linear-gradient(135deg, var(--plum), var(--plum-deep));
+  button.primary { background:linear-gradient(120deg, var(--plum), #A83A5E);
                    color:#fff; border-color:transparent; font-weight:650; }
   button.ghost { background:transparent; color:var(--ink-2); }
   button.danger { background:transparent; color:var(--warn); border-color:rgba(194,91,107,.35); }
@@ -88,13 +90,16 @@
   .gate { max-width:400px; margin:12vh auto 0; background:rgba(255,251,240,.9);
           border:1px solid var(--line); border-radius:26px; padding:38px 32px; text-align:center;
           box-shadow:0 28px 70px -34px rgba(59,47,71,.5); backdrop-filter:blur(8px); }
-  .gate .mark, header.top .mark { background:linear-gradient(135deg, var(--plum), var(--plum-deep));
+  .gate .mark, header.top .mark { background:linear-gradient(120deg, var(--plum), #A83A5E);
                                   color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
   .gate .mark { width:48px; height:48px; margin:0 auto 15px; border-radius:15px; font-size:20px; }
   .gate h1 { font-size:26px; margin:0 0 4px; font-weight:600; }
   .gate p { color:var(--ink-3); margin:0 0 22px; font-size:13.5px; }
   .gate input { margin-bottom:12px; text-align:center; letter-spacing:.16em; }
   .gate button { width:100%; }
+  .gate .plain { margin-top:10px; min-height:44px; padding:0 8px; background:none; border:0; box-shadow:none; color:var(--plum-deep); font-size:14px; text-decoration:underline; }
+  .gate label { display:block; margin:0 0 6px; font-size:13.5px; color:var(--ink-3); text-align:left; }
+  .gate label.tick { display:flex; gap:9px; align-items:center; min-height:44px; margin:0; } .gate label.tick input { width:18px; height:18px; margin:0; flex:none; }
   .msg { margin:12px 0 0; font-size:13.5px; min-height:20px; }
   .msg.err { color:var(--warn); } .msg.ok { color:var(--good); }
 
@@ -129,12 +134,12 @@
   .invs { display:grid; gap:11px; grid-template-columns:repeat(auto-fit,minmax(262px,1fr)); }
   .inv { border:1px solid var(--line); border-radius:16px; padding:15px 16px; background:#fff;
          cursor:pointer; transition:border-color .15s, box-shadow .18s; }
-  .inv:hover { border-color:var(--plum); box-shadow:0 8px 22px -16px rgba(124,92,255,.7); }
-  .inv.on { border-color:var(--plum); box-shadow:0 0 0 2px rgba(124,92,255,.16); }
+  .inv:hover { border-color:var(--plum); box-shadow:0 8px 22px -16px rgba(107,44,94,.7); }
+  .inv.on { border-color:var(--plum); box-shadow:0 0 0 2px rgba(107,44,94,.16); }
   .inv.off { opacity:.62; }
   .inv .row1 { display:flex; align-items:center; gap:11px; }
   .inv .av { width:36px; height:36px; border-radius:11px; flex:none; font-size:13px; font-weight:700;
-             background:linear-gradient(135deg, var(--plum), var(--plum-deep)); color:#fff;
+             background:linear-gradient(120deg, var(--plum), #A83A5E); color:#fff;
              display:flex; align-items:center; justify-content:center; }
   .inv .nm { font-weight:600; }
   .inv .fm { font-size:12.5px; color:var(--ink-3); }
@@ -145,6 +150,8 @@
   .pill.off  { border-color:rgba(194,91,107,.4); color:var(--warn); }
   .inv .acts { display:flex; gap:7px; margin-top:12px; flex-wrap:wrap; }
   .inv .acts button { min-height:33px; padding:0 12px; font-size:12.5px; border-radius:10px; }
+  .right { display:flex; gap:9px; align-items:center; min-height:34px; } .right input { width:18px; height:18px; flex:none; }
+  @media (pointer:coarse) { .right,.inv .acts button { min-height:44px; } }
   .add-inv { border:1px dashed var(--line); border-radius:16px; padding:15px; color:var(--ink-3);
              background:transparent; display:flex; align-items:center; justify-content:center; min-height:100px; }
 
@@ -182,7 +189,7 @@
   .sw::after { content:""; position:absolute; top:3px; left:3px; width:23px; height:23px;
                border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(59,47,71,.3);
                transition:left .14s, background .14s; }
-  .sw[aria-pressed="true"] { background:linear-gradient(135deg, var(--plum), var(--plum-deep)); border-color:transparent; }
+  .sw[aria-pressed="true"] { background:linear-gradient(120deg, var(--plum), #A83A5E); border-color:transparent; }
   .sw[aria-pressed="true"]::after { left:27px; }
   .sw[disabled] { opacity:.4; cursor:default; }
 
@@ -265,10 +272,19 @@
   <div class="gate rise" id="gate">
     <div class="mark">R</div>
     <h1 class="serif">Founder Den</h1>
-    <p>Your code — not the investors’.</p>
+    <p id="gatesay">Your code — not the investors’.</p>
     <form id="f-gate" autocomplete="off">
       <input id="code" type="password" placeholder="••••••••" autocomplete="off" autocapitalize="off" spellcheck="false" required />
       <button class="primary" type="submit" id="go">Open</button>
+      <button class="plain" type="button" id="forgot">Forgot your code?</button>
+    </form>
+    <form id="f-new" hidden>
+      <label for="new1">New code</label>
+      <input id="new1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" required />
+      <label for="new2">Once more</label>
+      <input id="new2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" required />
+      <label class="tick"><input type="checkbox" id="newshow" /> Show what I type</label>
+      <button class="primary" type="submit" id="newgo">Save the new code</button>
     </form>
     <p class="msg" id="gatemsg" role="status" aria-live="polite"></p>
   </div>
@@ -352,7 +368,7 @@
     var URL_ = "https://hyxkhjxrpsmjztbdtcee.supabase.co";
     var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5eGtoanhycHNtanp0YmR0Y2VlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyNjc3MTgsImV4cCI6MjEwNDg0MzcxOH0.203raeaoCf_t6nawo1IkFm-Ayc5uMti-WkxksYn3ORs";
     var CODE = null, DATA = null, PICKED = null, EDITING = null;
-    var PIE = [ "#7c5cff", "#ff8fb4", "#c98b2a", "#5b3fc0", "#2f9e6a", "#4b63b0" ];
+    var PIE = [ "#6B2C5E", "#C9537E", "#c98b2a", "#451A3F", "#2f9e6a", "#4b63b0" ];
     function $(id) {
         return document.getElementById(id);
     }
@@ -468,13 +484,13 @@
         }).join(" ");
         var fill = line + " L " + xy[xy.length - 1][0].toFixed(1) + " " + (H - pad) + " L " + xy[0][0].toFixed(1) + " " + (H - pad) + " Z";
         var dots = xy.map(function(c, i) {
-            return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="4" fill="#7c5cff">' + "<title>" + esc(dayLabel(points[i].day)) + ": " + points[i].n + "</title></circle>";
+            return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="4" fill="#6B2C5E">' + "<title>" + esc(dayLabel(points[i].day)) + ": " + points[i].n + "</title></circle>";
         }).join("");
         var ticks = points.map(function(p, i) {
             if (points.length > 6 && i % Math.ceil(points.length / 5) !== 0 && i !== points.length - 1) return "";
             return '<text x="' + xy[i][0].toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10" fill="#6f6480">' + esc(dayLabel(p.day)) + "</text>";
         }).join("");
-        return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Joined per day">' + '<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">' + '<stop offset="0%" stop-color="#7c5cff" stop-opacity=".30"/>' + '<stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/></linearGradient></defs>' + '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="#ecdfc8"/>' + '<text x="' + pad + '" y="18" font-size="10" fill="#6f6480">peak ' + max + "</text>" + (xy.length > 1 ? '<path d="' + fill + '" fill="url(#gf)"/><path d="' + line + '" fill="none" stroke="#7c5cff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' : "") + dots + ticks + "</svg>";
+        return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Joined per day">' + '<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">' + '<stop offset="0%" stop-color="#6B2C5E" stop-opacity=".30"/>' + '<stop offset="100%" stop-color="#6B2C5E" stop-opacity="0"/></linearGradient></defs>' + '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="#ecdfc8"/>' + '<text x="' + pad + '" y="18" font-size="10" fill="#6f6480">peak ' + max + "</text>" + (xy.length > 1 ? '<path d="' + fill + '" fill="url(#gf)"/><path d="' + line + '" fill="none" stroke="#6B2C5E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' : "") + dots + ticks + "</svg>";
     }
     function bars(rows) {
         var max = Math.max.apply(null, rows.map(function(r) {
@@ -482,7 +498,7 @@
         }).concat([ 1 ]));
         return '<svg viewBox="0 0 300 ' + (rows.length * 44 + 10) + '" role="img" aria-label="Money">' + rows.map(function(r, i) {
             var w = Math.max(2, r.n / max * 190), y = i * 44 + 8;
-            return '<text x="0" y="' + (y + 13) + '" font-size="12" fill="#5a4d66">' + esc(r.label) + "</text>" + '<rect x="0" y="' + (y + 20) + '" width="' + w.toFixed(1) + '" height="14" rx="7" fill="' + (i ? "#c98b2a" : "#7c5cff") + '" opacity=".9"><title>' + esc(r.label) + ": ₹" + r.n + "</title></rect>" + '<text x="' + (w + 8).toFixed(1) + '" y="' + (y + 31) + '" font-size="12" font-weight="650" fill="#3b2f47">₹' + Number(r.n).toLocaleString("en-IN") + "</text>";
+            return '<text x="0" y="' + (y + 13) + '" font-size="12" fill="#5a4d66">' + esc(r.label) + "</text>" + '<rect x="0" y="' + (y + 20) + '" width="' + w.toFixed(1) + '" height="14" rx="7" fill="' + (i ? "#c98b2a" : "#6B2C5E") + '" opacity=".9"><title>' + esc(r.label) + ": ₹" + r.n + "</title></rect>" + '<text x="' + (w + 8).toFixed(1) + '" y="' + (y + 31) + '" font-size="12" font-weight="650" fill="#3b2f47">₹' + Number(r.n).toLocaleString("en-IN") + "</text>";
         }).join("") + "</svg>";
     }
     function paintCharts() {
@@ -939,7 +955,7 @@
         });
     }
     var ERP_URL = "https://askru-erp.sk-u-web-investors.workers.dev/";
-    var MAY = [ [ "books", "See the books" ], [ "wallets", "See wallet balances" ], [ "refunds", "See refunds" ], [ "bank", "See the bank and fees" ], [ "gst", "See GST and invoices" ], [ "entries", "Make entries" ], [ "spend", "Bills, payments and salaries" ], [ "people", "Staff and attendance" ] ];
+    var MAY = [ [ "books", "See the books" ], [ "wallets", "See wallet balances" ], [ "refunds", "See refunds" ], [ "bank", "See the bank and fees" ], [ "gst", "See GST and invoices" ], [ "entries", "Make entries" ], [ "spend", "Bills, payments and salaries" ], [ "people", "Staff and attendance" ], [ "customers", "Customers and their complaints" ], [ "private", "See a customer's whole email" ], [ "marketing", "Ads and the waiting list" ] ];
     var ERP_WHY = { login_taken: "That login is already used.", bad_details: "Check the name and login: 3 to 30 letters or numbers.", locked: "Too many wrong codes in the last hour. It opens again by itself." };
     function loadErp() {
         return rpc("erp_founder_team", { code: CODE }).then(function(d) {
@@ -948,7 +964,7 @@
             $("erp-team").innerHTML = d.members.length ? '<div class="invs">' + d.members.map(function(m) {
                 return '<div class="inv' + (m.active ? "" : " off") + '" style="cursor:default" data-id="' + m.id + '"><div class="row1"><div class="av">' + esc(initials(m.name)) + '</div><div><div class="nm">' + esc(m.name) + '</div><div class="fm">' + esc(m.login) + "</div></div></div>" +
                     MAY.map(function(p) {
-                        return '<label style="display:flex;gap:9px;align-items:center;min-height:34px"><input type="checkbox" style="width:18px;height:18px;flex:none" value="' + p[0] + '"' + (m.perms.indexOf(p[0]) >= 0 ? " checked" : "") + (m.active ? "" : " disabled") + " />" + p[1] + "</label>";
+                        return '<label class="right"><input type="checkbox" value="' + p[0] + '"' + (m.perms.indexOf(p[0]) >= 0 ? " checked" : "") + (m.active ? "" : " disabled") + " />" + p[1] + "</label>";
                     }).join("") +
                     '<div class="meta">' + (!m.active ? "Turned off" : m.locked ? "Locked for 15 minutes after wrong passwords" : m.waiting ? "Has not chosen a password yet" : m.last_seen ? "Last in " + esc(stamp(new Date(m.last_seen))) : "Never signed in") + "</div>" +
                     '<div class="acts"><button type="button" data-do="reset">New password</button><button type="button" data-do="' + (m.active ? "off" : "on") + '"' + (m.active ? ' class="danger"' : "") + ">" + (m.active ? "Turn off" : "Turn on") + "</button></div></div>";
@@ -1020,6 +1036,57 @@
             $("go").disabled = false;
             say(m, "err", "Could not reach the database.");
         });
+    });
+    var LINK = null;
+    var NEW_WHY = {
+        ended: "This link has ended. Press “Forgot your code?” for a new one.",
+        shape: "Leave no space at the start or the end, and keep it under 70 characters.",
+        easy: "That one is too easy to guess. Use a few words of your own, not only numbers or our names.",
+        investors: "An investor already has this code. Choose another one."
+    };
+    function founderCode(body) {
+        return fetch(URL_ + "/functions/v1/founder-code", { method: "POST", headers: { apikey: ANON, authorization: "Bearer " + ANON, "content-type": "application/json" }, body: JSON.stringify(body) }).then(function(r) { return r.json(); });
+    }
+    function gateFor(link) {
+        LINK = link;
+        $("f-gate").hidden = !!link;
+        $("f-new").hidden = !link;
+        $("gatesay").textContent = link ? "Choose a new code. Nobody else will see it." : "Your code — not the investors’.";
+        if (!link) $("f-new").reset();
+    }
+    function newWhy(d) { return d.reason === "short" ? "Use at least " + d.letters + " characters." : NEW_WHY[d.reason] || "That was not saved. Try again in a moment."; }
+    function takeLink() {
+        if (location.hash.indexOf("#naya=") !== 0) return;
+        var token = location.hash.slice(6);
+        history.replaceState(null, "", location.pathname);
+        CODE = null;
+        $("panel").hidden = true;
+        $("gate").hidden = false;
+        gateFor(token);
+        say($("gatemsg"), "", "");
+        founderCode({ token: token }).then(function(d) { if (!d.ok) { gateFor(null); say($("gatemsg"), "err", newWhy(d)); } }).catch(function() { say($("gatemsg"), "err", "Could not reach the server. Open the link again in a moment."); });
+    }
+    takeLink();
+    window.addEventListener("hashchange", takeLink);
+    $("forgot").addEventListener("click", function() {
+        var b = this, m = $("gatemsg");
+        b.disabled = true;
+        say(m, "", "Sending…");
+        founderCode({}).then(function() { say(m, "ok", "If it was not asked for too often, a link is on its way to the founder’s own mailbox. It works once."); })
+            .catch(function() { say(m, "err", "Could not reach the server."); })
+            .then(function() { setTimeout(function() { b.disabled = false; }, 20000); });
+    });
+    $("newshow").addEventListener("change", function() { $("new1").type = $("new2").type = this.checked ? "text" : "password"; });
+    $("f-new").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var m = $("gatemsg"), v = $("new1").value;
+        if (v !== $("new2").value) return say(m, "err", "The two are not the same.");
+        $("newgo").disabled = true;
+        say(m, "", "Saving…");
+        founderCode({ token: LINK, code: v }).then(function(d) {
+            if (d.ok || d.reason === "ended") gateFor(null);
+            say(m, d.ok ? "ok" : "err", d.ok ? "Your new code is set. Open the Den with it." : newWhy(d));
+        }).catch(function() { say(m, "err", "Could not reach the server. Nothing may have changed: try the new code, or press again."); }).then(function() { $("newgo").disabled = false; });
     });
     $("refresh").addEventListener("click", function() {
         if (!CODE) return;

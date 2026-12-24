@@ -125,7 +125,7 @@ async function judo(b) {
 const dikhao = () => { phirBtn(); if (F.on) kadam(); else if (F.v === 'jawab') { F.nayi = 1; phirBtn(); } };
 let CHABI = JS(SS('askru.sawaal'));
 const chabi = ({ token, language, ...n }) => { const s = JSON.stringify(n); if (CHABI?.s !== s) { CHABI = { s, k: [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('') }; SS('askru.sawaal', JSON.stringify(CHABI)); } return CHABI.k; };
-const bhejo = b => fn('try-ru', b, { headers: { ...HD, 'Idempotency-Key': chabi(b) } });
+const bhejo = async b => { const x = { headers: { ...HD, 'Idempotency-Key': chabi(b) } }; let r = await fn('try-ru', b, x); for (const ms of [2e3, 6e3]) { if (r.s) break; await ruko(ms); r = await fn('try-ru', b, x); } return r; };
 async function puchho() {
   if (F.wait) return; F.wait = 1; F.v = 'ruko'; dikhao(); const { f, way } = F,  b = { token: T, mode: way, question: F.q, language: l ? 'hinglish' : 'en' };
   if (way === 'vedic') Object.assign(b, { prashna: !!f.nope, birth: { dob: f.nope ? '' : f.dob, time: f.nope ? '' : f.tob, place: f.pob.trim(), place_id: F.pl } }); else b.pick = F.card;
@@ -144,7 +144,7 @@ const GR = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Ve
 const kundli = c => { const a = RASHI.indexOf(c?.lagnaSign), g = Array.from({ length: 12 }, () => []), n = J.kundli[c?.kind]; if (a < 0 || !c.grahas?.length || !n) return ''; c.grahas.forEach(x => g[x.house - 1]?.push([GR[x.graha] || String(x.graha).slice(0, 2), x.retrograde, x.graha])); return `<figure class="kn"><figcaption><b>${t(n[0])}</b><small>${t(n[1])}</small></figcaption><svg viewBox="0 0 300 300" role="img" aria-label="${esc(`${t(n[0])}. Lagna ${c.lagnaSign}. ` + g.map((x, i) => x.length ? `${i + 1}: ${x.map(y => y[2]).join(', ')}` : '').filter(Boolean).join('. '))}"><path d="M1.500 1.500H298.500V298.500H1.500ZM1.500 1.500L298.500 298.500M298.500 1.500L1.500 298.500M150 1.500L298.500 150L150 298.500L1.500 150Z"/>${GHAR.map(([x, y], i) => `<text class="rs" x="${x}" y="${y}">${(a + i) % 12 + 1}</text>${[0, 3, 6].map((r, k) => g[i].length > r ? `<text x="${x}" y="${y + 17 + k * 14}">${g[i].slice(r, r + 3).map(z => z[0] + (z[1] ? '<tspan class="vk">ᴿ</tspan>' : '')).join(' ')}</text>` : '').join('')}`).join('')}</svg></figure>`; };
 const ROOP = {
   ruko: () => `${poo(F.q)}${ruk('Ru')}<div class="jw">${TY}</div><p class="hint" id="rkh" role="status">${t(J.intezar[F.way === 'vedic' && F.f.nope ? 'prashna' : F.way])}</p>`, khabar: () => `${poo(F.q)}${ruk('Ru')}<div class="jw">${TY}</div><p class="hint" id="rkh" role="status">${t(J.khabar)}</p>`,
-  galti: () => `${poo(F.q)}${ruk('Ru')}<div class="jw"><p>${esc(F.msg)}</p></div>${F.fir ? btn('fir', t(J.fir)) : ''}${btn('x', t(J.close), 'pl')}`,
+  galti: () => `${poo(F.q)}${ruk('Ru')}<div class="jw"><p>${esc(F.msg)}</p></div>${F.fir ? `<p class="kh3">${t(J.ekbaar)}</p>${btn('fir', t(J.fir))}` : ''}${btn('x', t(J.close), 'pl')}`,
   mila: () => `${poo(F.q)}${ruk(t(F.mila ? J.mila : J.shayad))}<p class="kh3">${t(F.mila ? J.tabp : J.shayadp)}</p>${btn('fir', t(J.show))}`,
   tab: () => `${poo(F.q)}${ruk(t(J.tab))}<p class="kh3">${t(J.tabp)}</p>${btn('fir', t(J.dekha))}<a class="btn pl" href="${esc(F.url)}" target="_blank" rel="noopener">${t(J.phirkholo)}</a>`,
   abhi: () => `${poo(F.q)}${ruk('Ru')}<div class="jw"><p>${esc(F.msg)}</p></div>${btn('fir', t(J.show))}${F.url ? `<a class="btn pl" href="${esc(F.url)}" target="_blank" rel="noopener">${t(J.phirkholo)}</a>` : ''}${btn('naya', t(J.nayap), 'pl')}`,

@@ -3,9 +3,11 @@
   "before": 2,
   "after": 1,
   "dress": {
-    "christmas": { "words": ["Merry Christmas", "Merry Christmas"], "falls": "snow", "stands": "christmas-tree", "walks": "christmas-santa" }
+    "christmas": { "words": ["Merry Christmas", "Merry Christmas"], "falls": "snow", "stands": "christmas-tree", "walks": "christmas-santa" },
+    "newyear": { "words": ["Happy New Year", "Happy New Year"], "falls": "newyear-star", "bits": ["#e8b440", "#c8385f", "#2f9d8c", "#f7e6c0", "#7a48b0"], "stands": "newyear-clock", "walks": "newyear-girl" }
   },
   "days": [
-    { "on": "2026-12-25", "dress": "christmas" }
+    { "on": "2026-12-25", "dress": "christmas" },
+    { "on": "2027-01-01", "dress": "newyear" }
   ]
 }

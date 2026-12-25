@@ -15,7 +15,7 @@
     if (it.falls) {
       /* Far ones are small, soft and slow, near ones large and quick. Each has its own slant; they start as far to the left as the slant carries them, so that the whole window is filled evenly. */
       const fall = put('pv-fall', '<i></i>'.repeat(matchMedia('(min-width:760px)').matches ? 78 : 42)), part = (n, by) => n * by % 1;
-      [...fall.children].forEach((e, n) => { const d = n % 3, t = [19, 14, 10][d] + 4 * part(n, .73); e.className = ['far', 'mid', 'near'][d]; e.style.cssText = `--k:${part(n, .618).toFixed(3)};--dx:${(34 + 22 * part(n, .29)).toFixed(1)}vh;--z:${([4, 7, 13][d] + [2, 3, 6][d] * part(n, .37)).toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:-${(t * part(n, .382)).toFixed(1)}s`; });
+      [...fall.children].forEach((e, n) => { const d = n % 3, t = [19, 14, 10][d] + 4 * part(n, .73); e.className = ['far', 'mid', 'near'][d]; e.style.cssText = `--k:${part(n, .7549).toFixed(3)};--dx:${(34 + 22 * part(n, .29)).toFixed(1)}vh;--z:${([4, 7, 13][d] + [2, 3, 6][d] * part(n, .37)).toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:-${(t * part(n, .5698)).toFixed(1)}s`; });
       document.body.append(fall);
     }
     if (!pn) return;

@@ -51,4 +51,6 @@ The website is live. The app is in final testing — Android first, iOS next. An
 - https://teatalz.com/askru-privacy.html — privacy policy
 - https://teatalz.com/askru-terms.html — terms
 - https://teatalz.com/askru-refund.html — refunds
+- https://teatalz.com/askru-delivery.html — how a reading or a report reaches the buyer, and when
+- https://teatalz.com/askru-contact.html — how to reach the people behind Ask Ru
 - https://teatalz.com/contact.html — contact

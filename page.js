@@ -262,9 +262,7 @@ document.addEventListener('click', e => {
 });
 { const s = $('#stk'), seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); s.classList.toggle('on', ![...seen.values()].some(Boolean)); }, { rootMargin: '0px 0px -8% 0px' }); [$('.bx'), $('.gh .btn')].forEach(x => { seen.set(x, true); io.observe(x); }); }
 { let g; $('#mus').addEventListener('click', e => { const b = e.currentTarget; g ??= Object.assign(new Audio(window.GAANA || 'a/music.m4a'), { loop: true, volume: .5 }); const on = g.paused; on ? g.play() : g.pause(); b.setAttribute('aria-pressed', on); }); }
-/* What people let us show of their reviews: nothing is asked of the server before the reader comes near, and without an answer the section stays away. */
 const VK = { all: [], out: 0, more: false, phone: 0 }, vkz = w => w.length <= 48 ? 0 : w.length <= 110 ? 1 : w.length <= 230 ? 2 : 3;
-/** Rows without a hole: a row has U parts, every card takes the parts it needs, and the widest one of a short row takes the rest. */
 const vkRow = (L, need, U) => { const wait = L.map((_, i) => i), out = []; let at = 0; while (wait.length) { let room = U; const row = []; for (let j; room && (j = wait.findIndex(i => need(L[i]) <= room)) >= 0;) { const i = wait.splice(j, 1)[0]; out[i] = [need(L[i]), ++at]; row.push(i); room -= out[i][0]; } out[row.reduce((a, b) => out[b][0] > out[a][0] ? b : a)][0] += room; } return out; };
 async function kehteLao() { const { s, b } = await rpc('askru_reviews_shown', { p_from: VK.all.length }), L = s === 200 && Array.isArray(b?.reviews) ? b.reviews : null; if (!L) return; VK.all.push(...L); VK.more = !!b.more && !!L.length; VK.phone = VK.phone || b.phone || L.length; }
 function kehteLikho() {

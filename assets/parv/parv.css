@@ -1,4 +1,3 @@
-/* What a festival lays over the website. Nothing here moves a page or takes a click, and nothing stands before a word, a button or the question. On the home page the chain hangs on the ledge under Ru; on a phone the walker passes behind her, on wide screens he walks lower, along the chain, under the example questions. */
 @keyframes pv-in{from{opacity:0}}
 @keyframes pv-glow{from{opacity:.3}to{opacity:1}}
 @keyframes pv-fall{to{translate:var(--dx) calc(100vh + 60px);rotate:1turn}}

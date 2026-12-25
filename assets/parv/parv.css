@@ -1,15 +1,27 @@
-/* What a festival lays over the top of the home page. Nothing here moves the page: the chain hangs on the ledge under Ru, the greeting stands in the open sky. */
+/* What a festival lays over the website. Nothing here moves a page or takes a click, and nothing stands before a word, a button or the question. On the home page the chain hangs on the ledge under Ru; on a phone the walker passes behind her, on wide screens he walks lower, along the chain, under the example questions. */
 @keyframes pv-in{from{opacity:0}}
 @keyframes pv-glow{from{opacity:.3}to{opacity:1}}
-@keyframes pv-fall{to{translate:18px var(--pf)}}
-.pv{position:absolute;z-index:4;left:0;right:0;top:-34px;height:58px;pointer-events:none;background:var(--pv) 50% 0/168px 58px repeat-x;animation:pv-in .6s}
-.pv::after{content:"";position:absolute;inset:0;background:var(--pl) 50% 0/168px 58px repeat-x;animation:pv-glow 2.6s ease-in-out infinite alternate}
-.pv-f{position:absolute;inset:0 0 auto;height:var(--s);--pf:calc(var(--s) + 20px);overflow:hidden;pointer-events:none;animation:pv-in 1s}
-.pv-f i{position:absolute;top:-12px;width:9px;height:9px;border-radius:50%;animation:pv-fall 12s linear infinite}
-.pv-f.snow i{background:radial-gradient(#fff 30%,#fff9 55%,#fff0 72%)}
-.pv-g{position:absolute;left:18px;bottom:calc(100% + 36px);width:min(46vw,190px);font-family:Corm,Georgia,serif;font-weight:600;font-variant-ligatures:none;font-size:clamp(19px,5.6vw,28px);line-height:1.08;color:#ffe9ae;text-shadow:0 1px 2px #0b0d33,0 0 14px #0b0d33;animation:pv-in .6s}
+@keyframes pv-fall{to{translate:var(--dx) calc(100vh + 60px);rotate:1turn}}
+@keyframes pv-walk{from{translate:-100%}to{translate:100vw}}
+@keyframes pv-step{to{translate:-100%}}
+.pv-fall{position:fixed;z-index:20;inset:0;overflow:hidden;pointer-events:none;animation:pv-in 1s}
+.pv-fall i{position:absolute;top:-30px;left:calc((100% + var(--dx))*var(--k) - var(--dx));width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(#f6f9ff 12%,#d3dffb 42%,#a3b9eab3 60%,#a3b9ea00 72%);animation:pv-fall 12s linear infinite}
+.pv-fall .far{opacity:.75}.pv-fall .near{border-radius:0;background:var(--pv-fall) 0 0/100% 100%;opacity:.9}
+.pv-chain{position:absolute;z-index:4;left:0;right:0;top:-34px;height:58px;pointer-events:none;background:var(--pv-chain) 50% 0/168px 58px repeat-x;animation:pv-in .6s}
+.pv-chain::after,.pv-stands::after{content:"";position:absolute;inset:0;animation:pv-glow 2.6s ease-in-out infinite alternate}
+.pv-chain::after{background:var(--pv-chain-lit) 50% 0/168px 58px repeat-x}
+.pv-stands,.pv-walks{position:absolute;height:var(--h);pointer-events:none}
+.pv-stands{--h:106px;left:6px;top:calc(var(--s) - 22px - var(--h));aspect-ratio:13/19;background:var(--pv-stands) 0 0/100% 100%;animation:pv-in 1s}
+.pv-stands::after{background:var(--pv-stands-lit) 0 0/100% 100%;animation-duration:1.9s}
+.pv-walks{--h:60px;left:0;top:calc(var(--s) - 24px - var(--h));aspect-ratio:100/114;overflow:hidden;animation:pv-walk 21s linear -5s infinite}
+.pv-walks b{display:block;width:800%;height:100%;background:var(--pv-walks) 0 0/100% 100%;animation:pv-step .95s steps(8) infinite}
+.pv-words{position:absolute;z-index:5;left:min(50% + 84px,100% - 88px);top:-20px;translate:-50%;margin:0;padding:2px 14px 5px;border:1px solid #f0cf7c;border-radius:16px;font:600 18px/1.25 Corm,Georgia,serif;font-variant-ligatures:none;white-space:nowrap;color:#fff6dc;background:linear-gradient(#c22b39,#8f1b28);box-shadow:0 2px 6px #0007;pointer-events:none;animation:pv-in .6s}
+body:has(dialog[open]) :is(.pv-fall i,.pv-walks,.pv-walks b),body:has(dialog[open]) :is(.pv-chain,.pv-stands)::after{animation-play-state:paused}
 @media(min-width:760px),(min-width:560px) and (orientation:landscape){
-.pv{left:-50vw;right:-50vw;top:auto;bottom:63px}
-.pv-f{height:auto;bottom:88px;--pf:min(94vh,800px)}
-.pv-g{position:static;grid-area:1/1;align-self:end;width:auto;margin:0 0 14px;font-size:clamp(28px,2.7vw,38px)}}
-@media(prefers-reduced-motion:reduce){.pv,.pv::after,.pv-g{animation:none}.pv-f{display:none}}
+.pv-chain{left:-50vw;right:-50vw;top:auto;bottom:63px}
+.pv-stands{--h:clamp(96px,25vh,196px);top:auto;bottom:110px;left:calc(50% + 2.6vw);translate:-50%}
+.pv-walks{--h:62px;z-index:5;top:auto;bottom:68px}
+.pv-words{position:static;grid-area:1/1;align-self:end;justify-self:start;translate:none;margin:0 0 14px;padding:0;border:0;font-size:clamp(28px,2.7vw,38px);line-height:1.08;color:#ffe9ae;background:none;box-shadow:none;text-shadow:0 1px 2px #0b0d33,0 0 14px #0b0d33}}
+@media(min-width:760px) and (max-height:760px),(min-width:560px) and (max-width:759px) and (orientation:landscape){.pv-walks{--h:52px}}
+@media(prefers-reduced-motion:reduce){.pv-fall{display:none}:is(.pv-chain,.pv-stands,.pv-walks,.pv-walks b,.pv-words),:is(.pv-chain,.pv-stands)::after{animation:none}.pv-walks{translate:84px}}
+@media print{.pv-fall{display:none}}

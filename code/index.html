@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IU2vd1RWh94+wBq3mii916SrUGmbGinIcpv8GqeZGXM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Copy your code | Ask Ru</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#451540"><link rel="icon" href="/favicon.ico"><style>@font-face{font-family:Corm;font-weight:600;font-display:swap;src:url(/f/c6.woff2) format("woff2")}@font-face{font-family:Spec;font-weight:400;font-display:swap;src:url(/f/s4.woff2) format("woff2")}@font-face{font-family:Spec;font-weight:600;font-display:swap;src:url(/f/s6.woff2) format("woff2")}@font-face{font-family:Play;font-weight:600;font-style:italic;font-display:swap;src:url(/f/p6.woff2) format("woff2")}
+<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CslZ8/O6BWu6O/ZoMBaP0BedN3anQF8ENpalFt7cqAA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Copy your code | Ask Ru</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#451540"><link rel="icon" href="/favicon.ico"><style>@font-face{font-family:Corm;font-weight:600;font-display:swap;src:url(/f/c6.woff2) format("woff2")}@font-face{font-family:Spec;font-weight:400;font-display:swap;src:url(/f/s4.woff2) format("woff2")}@font-face{font-family:Spec;font-weight:600;font-display:swap;src:url(/f/s6.woff2) format("woff2")}@font-face{font-family:Play;font-weight:600;font-style:italic;font-display:swap;src:url(/f/p6.woff2) format("woff2")}
 *{box-sizing:border-box;font-variant-ligatures:none!important;font-variant-numeric:lining-nums}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}body{margin:0;font:400 18px/1.45 Spec,Spectral,Georgia,serif;color:#3b2f47;background:#faf1dd}h1,p{margin:0}
 header{padding:20px 0 18px;text-align:center;background:linear-gradient(#451540,#74244f);border-bottom:2px solid #d9a441}header a{font:italic 600 30px/40px Play,"Playfair Display",Georgia,serif;color:#ffe3a1;text-decoration:none}
 main{width:min(480px,100% - 32px);margin:26px auto 40px;text-align:center}h1{font:600 34px/1.1 Corm,"Cormorant Garamond",Georgia,serif;color:#5b1c47}h1 span{display:block;margin-top:4px;font:400 18px/1.4 Spec,Spectral,Georgia,serif;color:#5a4d66}
@@ -11,13 +11,18 @@ button{min-width:220px;min-height:54px;margin-top:16px;padding:10px 26px 12px;bo
 <section id="none" hidden><h1>There is no code here<span lang="hi-Latn">Yahan koi code nahi hai</span></h1><div class="say" id="back"><p>Open the mail from Ask Ru and press the Copy code button there.</p><p lang="hi-Latn">Ask Ru ki mail kholiye aur wahan Copy code ka button dabaiye.</p></div></section>
 <noscript><h1>Your code is in the mail</h1><div class="say"><p>Go back to the mail from Ask Ru and tap and hold the code to copy it.</p></div></noscript></main>
 <script>(() => {
-  const $ = (id) => document.getElementById(id), code = (/^#(\d{4,10})$/.exec(location.hash) || [])[1];
-  history.replaceState(null, '', location.pathname);
-  if (!code) { $('none').hidden = false; return; }
-  $('code').textContent = code; $('code').style.setProperty('--n', code.length); $('code').setAttribute('aria-label', [...code].join(' ')); $('have').hidden = false;
+  const $ = (id) => document.getElementById(id); let code;
   const done = () => { $('go').textContent = 'Copied'; $('go').dataset.done = ''; $('hold').hidden = true; $('next').hidden = false; };
   const byHand = () => { const r = document.createRange(), s = getSelection(); r.selectNodeContents($('code')); s.removeAllRanges(); s.addRange(r); try { return document.execCommand('copy'); } catch { return false; } };
   const copy = async (asked) => { try { await navigator.clipboard.writeText(code); done(); } catch { if (asked) { if (byHand()) done(); else $('hold').hidden = false; } } };
   $('go').addEventListener('click', () => copy(true));
-  copy(false);
+  /* The phone may bring a newer code into this same open page: then only what stands behind the # changes. */
+  const read = () => {
+    code = (/^#(\d{4,10})$/.exec(location.hash) || [])[1]; history.replaceState(null, '', location.pathname);
+    $('have').hidden = !code; $('none').hidden = !!code; $('next').hidden = $('hold').hidden = true; $('go').textContent = 'Copy code'; delete $('go').dataset.done;
+    if (!code) return;
+    $('code').textContent = code; $('code').style.setProperty('--n', code.length); $('code').setAttribute('aria-label', [...code].join(' '));
+    copy(false);
+  };
+  addEventListener('hashchange', read); read();
 })();</script></body></html>

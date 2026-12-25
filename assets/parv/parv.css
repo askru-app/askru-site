@@ -15,7 +15,7 @@
 .pv-stands::after{background:var(--pv-stands-lit) 0 0/100% 100%;animation-duration:1.9s}
 .pv-walks{--h:60px;left:0;top:calc(var(--s) - 24px - var(--h));aspect-ratio:100/114;overflow:hidden;animation:pv-walk 21s linear -5s infinite}
 .pv-walks b{display:block;width:800%;height:100%;background:var(--pv-walks) 0 0/100% 100%;animation:pv-step .95s steps(8) infinite}
-.pv-words{position:absolute;z-index:5;left:min(50% + 84px,100% - 88px);top:-20px;translate:-50%;margin:0;padding:2px 14px 5px;border:1px solid #f0cf7c;border-radius:16px;font:600 18px/1.25 Corm,Georgia,serif;font-variant-ligatures:none;white-space:nowrap;color:#fff6dc;background:linear-gradient(#c22b39,#8f1b28);box-shadow:0 2px 6px #0007;pointer-events:none;animation:pv-in .6s}
+.pv-words{position:absolute;z-index:5;left:min(50% + 84px,100% - 88px);top:-20px;translate:min(-50%,100vw - 8px - min(50vw + 84px,100vw - 88px) - 100%);margin:0;padding:2px 14px 5px;border:1px solid #f0cf7c;border-radius:16px;font:600 18px/1.25 Corm,Georgia,serif;font-variant-ligatures:none;white-space:nowrap;color:#fff6dc;background:linear-gradient(#c22b39,#8f1b28);box-shadow:0 2px 6px #0007;pointer-events:none;animation:pv-in .6s}
 body:has(dialog[open]) :is(.pv-fall i,.pv-walks,.pv-walks b),body:has(dialog[open]) :is(.pv-chain,.pv-stands)::after{animation-play-state:paused}
 @media(min-width:760px),(min-width:560px) and (orientation:landscape){
 .pv-chain{left:-50vw;right:-50vw;top:auto;bottom:63px}

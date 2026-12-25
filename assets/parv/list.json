@@ -1,0 +1,11 @@
+{
+  "zone": "Asia/Kolkata",
+  "before": 2,
+  "after": 1,
+  "dress": {
+    "christmas": { "words": ["Merry Christmas", "Merry Christmas"], "falls": "snow", "stands": "christmas-tree", "walks": "christmas-santa" }
+  },
+  "days": [
+    { "on": "2026-12-25", "dress": "christmas" }
+  ]
+}

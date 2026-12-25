@@ -344,6 +344,15 @@
       <div id="updates"></div>
     </section>
 
+    <section class="sec rise" id="rev" hidden>
+      <h2>What people wrote after a reading</h2>
+      <p style="margin:0" id="rev-say"></p>
+      <p class="sec-note">A review can stand on askru.in only if its writer said yes. Keep off abuse, adverts and private details. A low rating alone is no reason: people should see those too, under See more.</p>
+      <p class="msg" id="rev-msg" role="status" aria-live="polite"></p>
+      <div id="rev-list" style="margin-top:16px"></div>
+      <p style="margin:16px 0 0"><button type="button" class="ghost" id="rev-more" hidden>Older ones</button></p>
+    </section>
+
     <section class="sec rise" id="erp" hidden>
       <h2>ERP: who may enter</h2>
       <p style="margin:0 0 14px"><button class="primary" type="button" id="erp-open">Open the ERP</button></p>
@@ -950,10 +959,38 @@
             paintWho();
             paintUpdates();
             paintMetrics();
+            loadReviews(0);
             loadErp();
             return d;
         });
     }
+    var REV = [];
+    function loadReviews(from) {
+        return rpc("askru_founder_reviews", { code: CODE, p_from: from }).then(function(d) {
+            $("rev").hidden = !(d && d.ok);
+            if (!d || !d.ok) return;
+            REV = from ? REV.concat(d.reviews) : d.reviews;
+            $("rev-say").innerHTML = (d.waiting ? "<b>" + d.waiting + (d.waiting === 1 ? " waits" : " wait") + " for you.</b> " : "") + (d.standing ? d.standing + (d.standing === 1 ? " stands" : " stand") + " on askru.in." : "None stands on askru.in yet.") + (d.standing < d.least ? " The section appears there as soon as " + d.least + " do." : "");
+            $("rev-list").innerHTML = REV.map(function(r, i) {
+                var is = !r.may ? ["", "Only for you"] : r.shown ? ["live", "On askru.in"] : r.shown === false ? ["off", "Kept off"] : ["", "New"];
+                return '<div class="upd"><h3 class="serif"><span aria-hidden="true" style="color:#a3571a;letter-spacing:2px">' + "★".repeat(r.stars) + '<span style="opacity:.3">' + "★".repeat(5 - r.stars) + "</span></span> " + '<span class="pill ' + is[0] + '" style="vertical-align:3px">' + is[1] + "</span></h3>" +
+                    '<div class="at">' + r.stars + " of 5 · " + esc(stamp(new Date(r.at))) + (r.name ? " · " + esc(r.name) : "") + "</div>" + (r.body ? "<p>" + esc(r.body) + "</p>" : '<p class="none-yet">No words, only the stars.</p>') +
+                    (r.may ? '<div class="x">' + (r.shown ? "" : '<button type="button" class="primary" data-rev="' + i + '" data-on="1">Show it on askru.in</button> ') + (r.shown === false ? "" : '<button type="button" class="' + (r.shown ? "danger" : "ghost") + '" data-rev="' + i + '" data-on="0">' + (r.shown ? "Take it off" : "Keep it off") + "</button>") + "</div>" : "") + "</div>";
+            }).join("");
+            $("rev-more").hidden = REV.length >= d.total;
+        }).catch(function() { $("rev").hidden = true; });
+    }
+    $("rev-more").addEventListener("click", function() { loadReviews(REV.length); });
+    $("rev-list").addEventListener("click", function(e) {
+        var b = e.target.closest("[data-rev]"), r = b && REV[b.dataset.rev], on = b && b.dataset.on === "1", m = $("rev-msg");
+        if (!b) return;
+        b.disabled = true;
+        rpc("askru_founder_review_set", { code: CODE, p_id: r.id, p_seen: r.at, p_shown: on }).then(function(d) {
+            if (d && d.ok) say(m, "ok", on ? "It stands on askru.in now." : "It does not stand on askru.in.");
+            else say(m, "err", d && d.reason === "changed" ? "Its writer has changed it meanwhile. This is how it reads now." : "That was not saved.");
+            return loadReviews(0);
+        }).catch(function() { b.disabled = false; say(m, "err", "Could not reach the database."); });
+    });
     var ERP_URL = "https://askru-erp.sk-u-web-investors.workers.dev/";
     var MAY = [ [ "books", "See the books" ], [ "wallets", "See wallet balances" ], [ "refunds", "See refunds" ], [ "bank", "See the bank and fees" ], [ "gst", "See GST and invoices" ], [ "entries", "Make entries" ], [ "spend", "Bills, payments and salaries" ], [ "people", "Staff and attendance" ], [ "customers", "Customers and their complaints" ], [ "private", "See a customer's whole email" ], [ "marketing", "Ads and the waiting list" ] ];
     var ERP_WHY = { login_taken: "That login is already used.", bad_details: "Check the name and login: 3 to 30 letters or numbers.", locked: "Too many wrong codes in the last hour. It opens again by itself." };

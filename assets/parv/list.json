@@ -4,10 +4,13 @@
   "after": 1,
   "dress": {
     "christmas": { "words": ["Merry Christmas", "Merry Christmas"], "falls": "snow", "stands": "christmas-tree", "walks": "christmas-santa" },
-    "newyear": { "words": ["Happy New Year", "Happy New Year"], "falls": "newyear-star", "bits": ["#e8b440", "#c8385f", "#2f9d8c", "#f7e6c0", "#7a48b0"], "stands": "newyear-clock", "walks": "newyear-girl" }
+    "newyear": { "words": ["Happy New Year", "Happy New Year"], "falls": "newyear-star", "bits": ["#e8b440", "#c8385f", "#2f9d8c", "#f7e6c0", "#7a48b0"], "stands": "newyear-clock", "walks": "newyear-girl" },
+    "sankranti": { "words": ["Happy Sankranti & Pongal", "Happy Sankranti aur Pongal"], "falls": "sankranti-kite", "bits": ["#f2b81f", "#ef8a1d", "#d8375f", "#ffd65a", "#2f9d8c"], "round": "50% 0", "stands": "sankranti-pot", "walks": "sankranti-boy" }
   },
   "days": [
     { "on": "2026-12-25", "dress": "christmas" },
-    { "on": "2027-01-01", "dress": "newyear" }
+    { "on": "2027-01-01", "dress": "newyear" },
+    { "on": "2027-01-14", "dress": "sankranti", "words": ["Happy Lohri", "Happy Lohri"] },
+    { "on": "2027-01-15", "dress": "sankranti" }
   ]
 }

@@ -16,7 +16,7 @@
       document.body.append(fall);
     }
     if (!pn) return;
-    const [en, hi] = it.words, walks = it.walks && put('pv-walks', '<b></b>');
+    const [en, hi] = (near?.dress === name && near.words) || it.words, walks = it.walks && put('pv-walks', '<b></b>');
     hero.querySelector('.g').before(...[it.stands && put('pv-stands'), walks].filter(Boolean));
     pn.prepend(put('pv-chain'), put('pv-words', `<span class="e" lang="en">${en}</span><span class="h" lang="hi-Latn">${hi}</span>`, 'p'));
     if (walks) walks.style.animationDuration = (hero.clientWidth + walks.clientWidth) / (walks.clientHeight * .35) + 's';

@@ -110,9 +110,8 @@ const rukna = () => window.BIKRI?.hour(DAAM, Date.now() + (DAAM.aage || 0)) || 0
 function dikhaoDaam() {
   const r = rukna(), k = window.BIKRI?.coupon(DAAM, r) || 0; if (!r) $$('.gnt').forEach(e => { e.hidden = true; }); else if (ginta !== r) { ginta = r; import('/assets/ginti.js').then(m => m.ginti(r, DAAM?.aage || 0, async () => { DAAM = null; const d = await daam(); if (bt.open) kadam(); return d?.open; })); }
   H.toggleAttribute('data-band', !DAAM.open); H.toggleAttribute('data-kupon', !!k); $$('.bnd').forEach(e => e.hidden = !!(DAAM.open || r));
-  if (!DAAM.offer) return; const poora = kar(), a = DAAM.offer.paise, g = k && poora ? Math.round(k * DAAM.gst.rateBp / 1e4) : poora; bolo(DAAM.offer, DAAM.gst);
-  $('.bl .b-a').textContent = rup(a); $('.bl .b-g').textContent = rup(g); $('.bl .b-g').parentNode.hidden = !g; $('.bl .b-k').textContent = rup((k || a) + g); if (k) $('.bl .b-d').textContent = '−' + rup(a - k);
-  $$('[data-kp]').forEach(e => { e.textContent = { KUPON: rup(k, 1), BINA: rup(a + poora) }[e.dataset.kp]; }); window.BIKRI?.ticket($('.kpn'), k, a, poora, Date.now() + (DAAM.aage || 0));
+  if (!DAAM.offer) return; const poora = kar(), a = DAAM.offer.paise; bolo(DAAM.offer, DAAM.gst);
+  $$('[data-kp]').forEach(e => { e.textContent = rup(k, 1); }); window.BIKRI?.ticket($('.kpn'), k, a, poora, Date.now() + (DAAM.aage || 0));
 }
 function bhasha(v) {
   l = v; if (l) H.dataset.l = 'hi'; else delete H.dataset.l; H.lang = l ? 'hi-Latn' : 'en'; yaadMein(LS, 'askruL', l ? 'hi' : 'en');

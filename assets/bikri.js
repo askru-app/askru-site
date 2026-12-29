@@ -27,7 +27,8 @@ window.BIKRI = (() => {
     coupon: (sale, waits) => { const paise = waits || sale.open && sale.takesCode ? sale.codePaise ?? COUPON : 0; return paise < sale.offer?.paise ? paise : 0; },
     /** Fills the ticket: the price with the coupon, the price without it, and from when and where the coupon is found. */
     ticket(box, paise, full, gst, now) {
-      if (!box) return; box.hidden = !paise; const from = this.from(now), said = `${paise} ${full} ${!!gst} ${from}`; if (!paise || box.dataset.said === said) return; box.dataset.said = said;
+      if (!box) return; box.hidden = !paise; const from = this.from(now), said = paise && `${paise} ${full} ${!!gst} ${from}`; if (box.dataset.said === `${said}`) return; box.dataset.said = said; clearTimeout(box.later); if (!paise) return;
+      if (from) { const found = Date.parse(FOUND_FROM); box.later = setTimeout(() => this.ticket(box, paise, full, gst, found), found - now); } // a page that stays open changes its line at that hour too
       if (!document.getElementById('kpn')) document.head.append(Object.assign(document.createElement('style'), { id: 'kpn', textContent: STYLE }));
       const tax = gst ? ' + GST' : '';
       box.innerHTML = `<div class="kt"><p>${two('Use the launch coupon and get your report for', 'Launch coupon lagaiye aur apni report paiye')}</p><p class="rs">${two('only', 'sirf')} <b>${rupees(paise)}</b>${two(tax, tax + ' mein')}</p><p class="bn">${two('Without the coupon:', 'Bina coupon ke:')} ${rupees(full)}${tax}</p></div>

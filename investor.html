@@ -313,6 +313,7 @@
       --border:rgba(239,214,180,.24);--border-glow:rgba(230,184,92,.55);--grad:linear-gradient(120deg,#F0A9C1,#E6B85C);
       --grad-cta:linear-gradient(120deg,#7d2f63,#b83f68);--font-display:Corm,Georgia,serif;--font-body:Spec,Georgia,serif}
     body{background:#1c1028;font-variant-ligatures:none}
+    .nav{background:var(--bg);border-bottom:1px solid var(--border)}
     body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       background:linear-gradient(rgba(28,16,40,.18),rgba(28,16,40,.78) 58%,#1c1028),url(/a/nz-lamba-raat.webp) center top/cover no-repeat}
     .aurora,.grain{display:none}
@@ -501,7 +502,7 @@
       
       <section class="sec" aria-labelledby="tr-a-h" id="sec-traction">
         <div class="sec-head"><h2 id="tr-a-h">Traction</h2><span class="cadence">Live</span></div>
-        <p class="sec-note">Counted from Ask Ru’s own database when you opened this page. Nothing here is an estimate or a projection.</p>
+        <p class="sec-note">Counted live from Ask Ru’s own database. Nothing here is an estimate or a projection.</p>
         <div id="a-tr" aria-live="polite"><span class="muted">Loading…</span></div>
       </section>
 
@@ -997,15 +998,34 @@ function loadAskRuPanels() {
         return sentence(bits) + ". The bar above is the price after launch.";
     }
 
+    var COUNT = { every: 30000, at: 0, stands: false, timer: null };
+    function countAgain(olderThan) {
+        if (!COUNT.timer || document.visibilityState !== "visible" || document.getElementById("sec-traction").hidden || Date.now() - COUNT.at < olderThan) return;
+        loadAskRuTraction();
+    }
+    function onReturn() { countAgain(5000); }
+    function keepCounting() {
+        if (COUNT.timer) return;
+        COUNT.timer = setInterval(function () { countAgain(COUNT.every - 1000); }, COUNT.every);
+        document.addEventListener("visibilitychange", onReturn);
+    }
+    function stopCounting() {
+        clearInterval(COUNT.timer);
+        COUNT.timer = null;
+        document.removeEventListener("visibilitychange", onReturn);
+    }
+
     async function loadAskRuTraction() {
     var box = $("a-tr");
+    COUNT.at = Date.now();
     try {
         var r = await rpc("askru_room_traction", {
             code: CODE
         }, true);
         var d = r.ok ? await r.json() : null;
         if (!d || d.ok !== true) {
-            box.innerHTML = noNumbers("Today’s count");
+            if (d) stopCounting();
+            if (!COUNT.stands) box.innerHTML = noNumbers("Today’s count");
             return;
         }
         var wl = d.waitlist || {}, rd = d.readings || {}, u = d.unit || {}, of = d.offer || {}, vs = d.visits || {}, rv = d.revenue || {};
@@ -1015,7 +1035,7 @@ function loadAskRuPanels() {
           + trStat(fmtInt(vs.total), "visits to askru.in", (vs.devices ? fmtInt(vs.devices) + " devices" : "") + (vs.devices ? " · " : "") + "our own included")
           + trStat(has(u.cost_rupees) ? "₹" + Number(u.cost_rupees).toFixed(2) : "—", "cost of one reading", has(u.price_rupees) ? "sells for ₹" + Number(u.price_rupees).toFixed(0) : "")
           + trStat(fmtInt(wl.total), "on the waiting list", has(wl.week) ? "+" + fmtInt(wl.week) + " this week" : "") + trStat(fmtInt(rd.total), "readings given on the website", modeLine(rd.by_mode)) + trStat(has(rv.rupees) ? "₹" + fmtInt(rv.rupees) : "—", "revenue so far", [rv.payers ? fmtInt(rv.payers) + (Number(rv.payers) === 1 ? " person" : " people") + " paid" : "", rv.website_rupees ? "website ₹" + fmtInt(rv.website_rupees) : "", rv.app_rupees ? "app ₹" + fmtInt(rv.app_rupees) : ""].filter(Boolean).join(" · ")) + trStat(seatsTotal ? fmtInt(Math.max(0, seatsTotal - seatsTaken)) : "—", "free readings left", seatsTotal ? fmtInt(seatsTaken) + " of " + fmtInt(seatsTotal) + " taken" : "") + trStat(of.weekly_months ? of.weekly_months + " months" : "—", "free weekly reading", (of.launch_at ? "from " + esc(fmtDay(of.launch_at)) : "from the day the app opens") + (of.tier2_max ? ", first " + fmtInt(of.tier2_max) : "")) + "</div>");
-        html.push('<div class="tr-unit"><div class="l" style="font-size:12.5px;opacity:.68">Counted from our own database when you opened this page, ' + esc(new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + " IST.</div></div>");
+        html.push('<div class="tr-unit"><div class="l" style="font-size:12.5px;opacity:.68">Counted from our own database, and counted again by itself while this page is open. Last count ' + esc(new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + " IST.</div></div>");
         var cost = Number(u.cost_rupees), price = Number(u.price_rupees);
         if (has(u.cost_rupees) && has(u.price_rupees) && price > 0) {
             var scale = Math.max(cost, price);
@@ -1032,8 +1052,10 @@ function loadAskRuPanels() {
             }).join("") + '</div><div class="tr-dayslabel"><span>' + esc(fmtDay(days[0].day)) + "</span>" + "<span>" + esc(fmtDay(days[days.length - 1].day)) + "</span></div></div>");
         }
         box.innerHTML = html.join("");
+        COUNT.stands = true;
+        keepCounting();
     } catch (e) {
-        box.innerHTML = noNumbers("Today’s count");
+        if (!COUNT.stands) box.innerHTML = noNumbers("Today’s count");
     }
 }
 

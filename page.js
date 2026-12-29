@@ -157,10 +157,10 @@ const tukde = () => R.log.flatMap((x, i) => [...(x.h ? [{ h: x.h }] : []), ...(i
 const panch = v => `<ol class="p5">${v.cards.map((c, i) => `<li><small>${esc(v.positions?.[i] || PAD[i])}</small>${patte({ name: c, art: v.art?.[i] }, 'ch3')}<b>${esc(c)}</b>${v.clar[i] ? `<div class="ek2">${patte(v.clar[i], 'ch3')}<b>${esc(v.clar[i].name)}</b></div>` : `<button type="button" class="chp" data-saaf="${i}">${t(J.saafk)}</button>`}</li>`).join('')}</ol>`;
 function bolo() {
   const jw = $('#jw'), me = F.bol = {}, P1 = tukde(), n0 = R.dikha || 0; jw.innerHTML = ''; $('#bd2').innerHTML = '';
-  const likho = o => o.h ? `<p class="hr">${esc(o.h)}</p>` : o.f ? panch(R.five) : o.k ? `<div class="kns">${R.charts.map(kundli).join('')}</div>` : `<p>${md(o.p)}</p>`; P1.slice(0, n0).forEach(o => jw.insertAdjacentHTML('beforeend', likho(o))); let i = n0;
+  const likho = o => o.h ? `<p class="hr">${esc(o.h)}</p>` : o.f ? panch(R.five) : o.k ? `<div class="kns">${R.charts.map(kundli).join('')}</div>` : `<p>${md(o.p)}</p>`; P1.slice(0, n0).forEach(o => jw.insertAdjacentHTML('beforeend', likho(o))); let i = n0; const tez = () => i - n0 > 4;
   (function agla1() {
-    if (F.bol !== me || !jw.isConnected) return; if (i >= P1.length) { R.dikha = P1.length; rakhR(); return baad(); } const o = P1[i++], hua = () => { jw.insertAdjacentHTML('beforeend', likho(o)); if (n0 || i > 1) jw.lastElementChild.scrollIntoView({ block: 'nearest' }); setTimeout(agla1, o.p ? 420 : 120); };
-    if (!o.p) return hua(); jw.insertAdjacentHTML('beforeend', TY); setTimeout(() => { if (F.bol !== me || !jw.isConnected) return; $('.ty', jw)?.remove(); hua(); }, 850);
+    if (F.bol !== me || !jw.isConnected) return; if (i >= P1.length) { R.dikha = P1.length; rakhR(); return baad(); } const o = P1[i++], hua = () => { jw.insertAdjacentHTML('beforeend', likho(o)); const a1 = jw.children[n0].getBoundingClientRect().top, e1 = jw.lastElementChild; if ((n0 || i > 1) && a1 - Math.max(0, e1.getBoundingClientRect().bottom - innerHeight) > 70) e1.scrollIntoView({ block: 'nearest' }); setTimeout(agla1, !o.p ? 120 : tez() ? 150 : 420); };
+    if (!o.p) return hua(); jw.insertAdjacentHTML('beforeend', TY); setTimeout(() => { if (F.bol !== me || !jw.isConnected) return; $('.ty', jw)?.remove(); hua(); }, tez() ? 250 : 850);
   })();
 }
 function baad() {

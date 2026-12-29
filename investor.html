@@ -998,7 +998,7 @@ function loadAskRuPanels() {
         return sentence(bits) + ". The bar above is the price after launch.";
     }
 
-    var COUNT = { every: 30000, at: 0, stands: false, timer: null };
+    var COUNT = { every: 30000, at: 0, stands: false, shown: "", timer: null };
     function countAgain(olderThan) {
         if (!COUNT.timer || document.visibilityState !== "visible" || document.getElementById("sec-traction").hidden || Date.now() - COUNT.at < olderThan) return;
         loadAskRuTraction();
@@ -1035,7 +1035,7 @@ function loadAskRuPanels() {
           + trStat(fmtInt(vs.total), "visits to askru.in", (vs.devices ? fmtInt(vs.devices) + " devices" : "") + (vs.devices ? " · " : "") + "our own included")
           + trStat(has(u.cost_rupees) ? "₹" + Number(u.cost_rupees).toFixed(2) : "—", "cost of one reading", has(u.price_rupees) ? "sells for ₹" + Number(u.price_rupees).toFixed(0) : "")
           + trStat(fmtInt(wl.total), "on the waiting list", has(wl.week) ? "+" + fmtInt(wl.week) + " this week" : "") + trStat(fmtInt(rd.total), "readings given on the website", modeLine(rd.by_mode)) + trStat(has(rv.rupees) ? "₹" + fmtInt(rv.rupees) : "—", "revenue so far", [rv.payers ? fmtInt(rv.payers) + (Number(rv.payers) === 1 ? " person" : " people") + " paid" : "", rv.website_rupees ? "website ₹" + fmtInt(rv.website_rupees) : "", rv.app_rupees ? "app ₹" + fmtInt(rv.app_rupees) : ""].filter(Boolean).join(" · ")) + trStat(seatsTotal ? fmtInt(Math.max(0, seatsTotal - seatsTaken)) : "—", "free readings left", seatsTotal ? fmtInt(seatsTaken) + " of " + fmtInt(seatsTotal) + " taken" : "") + trStat(of.weekly_months ? of.weekly_months + " months" : "—", "free weekly reading", (of.launch_at ? "from " + esc(fmtDay(of.launch_at)) : "from the day the app opens") + (of.tier2_max ? ", first " + fmtInt(of.tier2_max) : "")) + "</div>");
-        html.push('<div class="tr-unit"><div class="l" style="font-size:12.5px;opacity:.68">Counted from our own database, and counted again by itself while this page is open. Last count ' + esc(new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + " IST.</div></div>");
+        html.push('<div class="tr-unit"><div class="l" aria-live="off" style="font-size:12.5px;opacity:.68">Counted from our own database, and counted again by itself while this page is open. Last count <span id="a-tr-at"></span> IST.</div></div>');
         var cost = Number(u.cost_rupees), price = Number(u.price_rupees);
         if (has(u.cost_rupees) && has(u.price_rupees) && price > 0) {
             var scale = Math.max(cost, price);
@@ -1051,7 +1051,9 @@ function loadAskRuPanels() {
                 return '<span class="d" style="height:' + h + '%" title="' + esc(fmtDay(x.day)) + ": " + fmtInt(x.joined) + '"></span>';
             }).join("") + '</div><div class="tr-dayslabel"><span>' + esc(fmtDay(days[0].day)) + "</span>" + "<span>" + esc(fmtDay(days[days.length - 1].day)) + "</span></div></div>");
         }
-        box.innerHTML = html.join("");
+        var now = html.join("");
+        if (now !== COUNT.shown) box.innerHTML = COUNT.shown = now;
+        $("a-tr-at").textContent = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
         COUNT.stands = true;
         keepCounting();
     } catch (e) {

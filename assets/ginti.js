@@ -1,7 +1,9 @@
-// The countdown to the hour at which the Yearly Report can be bought. The hour comes from the server, and so does the clock: not every visitor's own is right.
+// The countdown to the hour at which the Yearly Report can be bought. The hour comes from the server. So does the clock, where the server tells its own; if not, the visitor's counts.
 // It fills every .gnt on the page, in both languages, and asks the server again once the hour has come.
-const ZONE = 'Asia/Kolkata', DAY_PART = [[4, 'raat'], [12, 'subah'], [16, 'dopahar'], [20, 'shaam'], [24, 'raat']], UNITS = [[864e5, 'days', 'din'], [36e5, 'hours', 'ghante'], [6e4, 'minutes', 'minute'], [1e3, 'seconds', 'second']];
+const ZONE = 'Asia/Kolkata', DAY_PART = [[4, 'raat'], [12, 'subah'], [16, 'dopahar'], [20, 'shaam'], [24, 'raat']], UNITS = [[864e5, 'day days', 'din'], [36e5, 'hour hours', 'ghanta ghante'], [6e4, 'minute minutes', 'minute'], [1e3, 'second seconds', 'second']];
 const two = (en, hi) => `<span class="e" lang="en">${en}</span><span class="h" lang="hi-Latn">${hi}</span>`;
+/** Of two words the first stands for one, the second for any other number. */
+const word = (words, n) => words.split(' ').at(n === 1 ? 0 : -1);
 /** How long we ask again, in milliseconds. At first not everybody at the same moment. */
 const AGAIN = () => [Math.random() * 4e3, 5e3, 1e4, 2e4, 6e4];
 const STYLE = `.gnt{display:grid;justify-items:center;gap:11px;padding:15px 10px 16px;border-radius:20px;text-align:center;box-shadow:inset 0 0 0 1.5px #d9a441;background:#d9a44114}.gnt[hidden]{display:none}
@@ -22,8 +24,12 @@ export function ginti(at, ahead, ask) {
   const show = (left, what) => {
     const parts = UNITS.map(([ms], n) => Math.floor((n ? left % UNITS[n - 1][0] : left) / ms)), from = parts[0] ? 0 : 1, shape = `${what} ${from}`;
     for (const box of document.querySelectorAll('.gnt')) {
-      if (box.dataset.s !== shape || !box.firstChild) { box.dataset.s = shape; box.innerHTML = `<p>${line[what]}</p><div role="timer">${UNITS.slice(from).map(([, en, hi]) => `<i><b></b><small>${two(en, hi)}</small></i>`).join('')}</div>`; box.hidden = false; }
-      box.querySelectorAll('i b').forEach((b, n) => { const s = String(parts[n + from]).padStart(n + from ? 2 : 1, '0'); if (b.textContent !== s) b.textContent = s; });
+      if (box.dataset.s !== shape || !box.firstChild) { box.dataset.s = shape; box.innerHTML = `<p>${line[what]}</p><div role="timer">${'<i><b></b><small></small></i>'.repeat(UNITS.length - from)}</div>`; box.hidden = false; }
+      box.querySelectorAll('i').forEach((e, n) => {
+        const many = parts[n + from], [, en, hi] = UNITS[n + from], [b, small] = e.children, s = String(many).padStart(n + from ? 2 : 1, '0'), one = String(many === 1);
+        if (b.textContent !== s) b.textContent = s;
+        if (e.dataset.one !== one) { e.dataset.one = one; small.innerHTML = two(word(en, many), word(hi, many)); }
+      });
     }
   };
   const opened = async () => { show(0, 'open'); for (const ms of AGAIN()) { await new Promise(ok => setTimeout(ok, ms)); if (mine !== run || await ask()) return; } };

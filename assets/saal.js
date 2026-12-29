@@ -17,7 +17,7 @@
     clearInterval(ghadi); H.dataset.saalc = ''; host.setAttribute('on', ''); aaya = performance.now();
   }, 1e3);
   function banao(b) {
-    host = d.createElement('div'); host.setAttribute('role', 'region'); const S = host.attachShadow({ mode: 'open' }), daam = '₹' + ((b.codePaise ?? b.offer.paise) / 100).toLocaleString('en-IN');
+    host = d.createElement('div'); host.setAttribute('role', 'region'); const S = host.attachShadow({ mode: 'open' }), daam = '₹' + ((b.codePaise || b.offer.paise) / 100).toLocaleString('en-IN');
     const likho = () => { host.setAttribute('aria-label', t('s')); S.innerHTML = `<style>
 :host{all:initial;position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;visibility:hidden;transition:visibility 0s .6s}:host([on]){visibility:visible;transition:none}
 *{box-sizing:border-box;margin:0;font-variant-ligatures:none!important;font-variant-numeric:lining-nums!important}

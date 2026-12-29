@@ -103,10 +103,12 @@ async function poochh(q, body) {
 }
 const jao = u => window.NAKLI ? window.NAKLI.jao(u) : location.assign(u);
 let KOD = null;
-let DAAM = null; const kodHai = () => DAAM?.takesCode === true; async function daam() { if (DAAM) return DAAM; const { j } = await poochh(''); if (j?.ok) { DAAM = j; dikhaoDaam(); } return DAAM; }
+let DAAM = null; const kodHai = () => DAAM?.takesCode === true; async function daam() { if (DAAM) return DAAM; const { j } = await poochh(''); if (j?.ok) { DAAM = { ...j, aage: (+j.now || Date.now()) - Date.now() }; dikhaoDaam(); } return DAAM; }
 const kar = () => DAAM?.taxPaise ?? 0, bolo = (offer, gst) => { OFFER = offer; A = ankOf(offer, gst); $$('[data-n]').forEach(e => { e.textContent = A[e.dataset.n]; }); };
+const rukna = () => !DAAM.open && (Date.parse(DAAM.offer?.opens_at) || 0) > Date.now() + (DAAM.aage || 0) - 9e4; let ginta;
 function dikhaoDaam() {
-  H.toggleAttribute('data-band', !DAAM.open); $$('.bnd').forEach(e => e.hidden = DAAM.open); $$('.kdl').forEach(e => e.hidden = !(DAAM.open && kodHai()));
+  const r = rukna(), at = DAAM.offer?.opens_at; if (!r) $$('.gnt').forEach(e => { e.hidden = true; }); else if (ginta !== at) { ginta = at; import('/assets/ginti.js').then(m => m.ginti(Date.parse(at), DAAM?.aage || 0, async () => { DAAM = null; const d = await daam(); if (bt.open) kadam(); return d?.open; })); }
+  H.toggleAttribute('data-band', !DAAM.open); $$('.bnd').forEach(e => e.hidden = DAAM.open || r); $$('.kdl').forEach(e => e.hidden = !(DAAM.open && kodHai()));
   if (!DAAM.offer) return; const g = kar(), a = DAAM.offer.paise; bolo(DAAM.offer, DAAM.gst);
   $('.bl .b-a').textContent = rup(a); $('.bl .b-g').textContent = rup(g); $('.bl .b-g').parentNode.hidden = !g; $('.bl .b-k').textContent = rup(a + g);
 }
@@ -189,7 +191,7 @@ const HEAD = [0, 0, 1, 1, 1, 2, 3, 3, 4];
 let dikhaK = -1; function kadam() {
   const wahi = dikhaK === k && !dekhbhaal, y = wahi ? $('.bb', bt)?.scrollTop ?? 0 : 0; dikhaK = k;
   const bnd = DAAM && !DAAM.open, sir = `<div class="bh"><button class="ic" data-a="back" aria-label="${t(J.back)}" ${!k || dekhbhaal || bnd ? 'style="visibility:hidden"' : ''}>${BK}</button><div class="mo" aria-hidden="true">${J.steps.map((s, i) => `<span class="${i < HEAD[k] ? 'ok' : i === HEAD[k] ? 'ab' : ''}"><i></i>${t(s)}</span>`).join('')}</div><button class="ic" data-a="x" aria-label="${t(J.close)}">${X}</button></div>`;
-  bt.innerHTML = `${sir}<div class="bb"><div class="in">${dekhbhaal ? `${ruk('Ru')}<div class="care">${dekhbhaal.split(/(?<=\.) (?=Tele|Please|Agar|If)/).map(x => `<p>${esc(x)}</p>`).join('')}</div><button class="btn pl" data-a="x">${t(J.close)}</button>` : bnd ? `${ruk('Ru')}<p class="msg">${t(J.x.closed)}</p><button class="btn pl" data-a="x">${t(J.close)}</button>` : S[k]()}</div></div>`;
+  bt.innerHTML = `${sir}<div class="bb"><div class="in">${dekhbhaal ? `${ruk('Ru')}<div class="care">${dekhbhaal.split(/(?<=\.) (?=Tele|Please|Agar|If)/).map(x => `<p>${esc(x)}</p>`).join('')}</div><button class="btn pl" data-a="x">${t(J.close)}</button>` : bnd ? `${ruk('Ru')}${rukna() ? $('.gnt').outerHTML : `<p class="msg">${t(J.x.closed)}</p>`}<button class="btn pl" data-a="x">${t(J.close)}</button>` : S[k]()}</div></div>`;
   $('.bb', bt).scrollTop = y; const gl = Object.keys(dikkat).length && ($('[aria-invalid=true]', bt) || $('.er:not(:empty)', bt)); (gl || vyast && $('#pay') || $('#bth')).focus({ preventScroll: true }); if (gl) gl.scrollIntoView({ block: 'center' });
   if (k === ANT && !dekhbhaal && kodHai() && saaf(F.kod) && !KOD && saaf(F.kod) !== kodP) kodLagao();
   if ($('#phl')) phailao(); if (k === K.janm && $('#sch')) shehar(); if ($('#mtl')) matlab(); thahro(!wahi || !$('#phl'));
@@ -271,5 +273,6 @@ $('#ob').addEventListener('click', e => { const a = e.target.closest('[data-a]')
 $('#copy').addEventListener('click', async () => { const u = location.origin + location.pathname + '?o=' + KEY; try { await navigator.clipboard.writeText(u); } catch { const i = Object.assign(document.createElement('textarea'), { value: u }); document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } $('#copy').innerHTML = t(J.h.copied); setTimeout(() => { $('#copy').innerHTML = t(J.h.copy); }, 2500); });
 document.addEventListener('click', e => { const m = $('.mn'); if (m.open && !e.target.closest('.mn summary')) m.open = false; const b = e.target.closest('.lg button,[data-kholo]'); if (!b) return; if (b.dataset.l) bhasha(+(b.dataset.l === 'hi')); else { e.preventDefault(); kholo(); } });
 { const s = $('#stk'), seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); s.classList.toggle('on', ![...seen.values()].some(Boolean)); }, { rootMargin: '0px 0px -6% 0px' }); $$('.cta .btn,.bl .btn,.gh .btn').forEach(x => { seen.set(x, true); io.observe(x); }); }
+async function khulaKya(n = 0) { if (await daam()) return; if (n) $$('.bnd').forEach(e => { e.hidden = false; }); const ms = [2e3, 6e3, 15e3, 4e4][n]; if (ms) setTimeout(khulaKya, ms, n + 1); }
 bhasha(l); chalo(); if (location.hash === '#banwao' && !KEY) { history.replaceState(null, '', location.pathname + location.search); kholo(); }
-if (KEY) { try { history.replaceState(null, '', location.pathname + '?o=' + KEY); } catch {} yaadMein(LS, YAAD, KEY); khulo(KEY, DIYA); } else { delete H.dataset.o; const o = yaadMein(LS, YAAD); if (/^[0-9a-f-]{36}$/.test(o || '')) { const a = $('#wapas'); a.hidden = false; a.href = '?o=' + o; if (window.NAKLI) a.addEventListener('click', e => { e.preventDefault(); khulo(o); }); } (window.requestIdleCallback || setTimeout)(() => daam(), { timeout: 2000 }); }
+if (KEY) { try { history.replaceState(null, '', location.pathname + '?o=' + KEY); } catch {} yaadMein(LS, YAAD, KEY); khulo(KEY, DIYA); } else { delete H.dataset.o; const o = yaadMein(LS, YAAD); if (/^[0-9a-f-]{36}$/.test(o || '')) { const a = $('#wapas'); a.hidden = false; a.href = '?o=' + o; if (window.NAKLI) a.addEventListener('click', e => { e.preventDefault(); khulo(o); }); } (window.requestIdleCallback || setTimeout)(() => khulaKya(), { timeout: 2000 }); }

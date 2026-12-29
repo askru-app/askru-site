@@ -998,7 +998,7 @@ function loadAskRuPanels() {
         return sentence(bits) + ". The bar above is the price after launch.";
     }
 
-    var COUNT = { every: 30000, look: 5000, at: 0, stands: false, shown: "", timer: null };
+    var COUNT = { every: 30000, untilFirst: 10000, look: 5000, at: 0, stands: false, shown: "", timer: null };
     function countAgain(olderThan) {
         if (!COUNT.timer || document.visibilityState !== "visible" || document.getElementById("sec-traction").hidden || Date.now() - COUNT.at < olderThan) return;
         loadAskRuTraction();
@@ -1006,7 +1006,7 @@ function loadAskRuPanels() {
     function onReturn() { countAgain(5000); }
     function keepCounting() {
         if (COUNT.timer) return;
-        COUNT.timer = setInterval(function () { countAgain(COUNT.every); }, COUNT.look);
+        COUNT.timer = setInterval(function () { countAgain(COUNT.stands ? COUNT.every : COUNT.untilFirst); }, COUNT.look);
         document.addEventListener("visibilitychange", onReturn);
     }
     function stopCounting() {
@@ -1024,7 +1024,7 @@ function loadAskRuPanels() {
         }, true);
         var d = r.ok ? await r.json() : null;
         if (!d || d.ok !== true) {
-            if (d) stopCounting();
+            if (d) stopCounting(); else keepCounting();
             if (!COUNT.stands) box.innerHTML = noNumbers("Today’s count");
             return;
         }
@@ -1058,6 +1058,7 @@ function loadAskRuPanels() {
         keepCounting();
     } catch (e) {
         if (!COUNT.stands) box.innerHTML = noNumbers("Today’s count");
+        keepCounting();
     }
 }
 

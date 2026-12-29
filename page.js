@@ -246,7 +246,7 @@ $('#fm').addEventListener('submit', e => { e.preventDefault(); const q = $('#q')
 let ginta; async function saalLao() {   // the Yearly Report: hidden while it is not sold, a countdown while its hour is still to come, the button from that hour on; the price with the launch coupon as long as one is taken
   const { s, b } = await fn('yearly-order'), z = $('#saal'); if (s !== 200 || !b?.ok) return; const aage = (+b.now || Date.now()) - Date.now(), BK = window.BIKRI, at = BK?.hour(b, Date.now() + aage) || 0, kam = BK?.coupon(b, at) || 0;
   z.hidden = !b.open && !at; $$('[data-yl]').forEach(a => { a.hidden = z.hidden; }); if (!b.offer) return; $('.btn.go', z).hidden = !b.open; if (!at) $('.gnt', z).hidden = true;
-  const x = { a: rup(b.offer.paise), h: b.offer.hours }; z.querySelectorAll('[data-y]').forEach(e => { e.textContent = x[e.dataset.y]; }); z.querySelector('[data-yg]').hidden = !b.taxPaise; $('.yd', z).hidden = !!kam; BK?.ticket($('.kpn', z), kam, b.offer.paise, b.taxPaise);
+  const x = { a: rup(b.offer.paise), h: b.offer.hours }; z.querySelectorAll('[data-y]').forEach(e => { e.textContent = x[e.dataset.y]; }); z.querySelector('[data-yg]').hidden = !b.taxPaise; $('.yd', z).hidden = !!kam; BK?.ticket($('.kpn', z), kam, b.offer.paise, b.taxPaise, Date.now() + aage);
   if (at && ginta !== at) { ginta = at; import('/assets/ginti.js').then(m => m.ginti(at, aage, saalLao)); } return b.open;
 } saalLao();
 let ROZ = null; async function rozLao(kya) { if (!T) return; const r = await rpc('askru_try_streak', { p_token: T, ...(kya && { p_practice: kya }) }); if (r.s === 200 && r.b?.ok) { HO = true; ROZ = r.b; rozLikho(); } else if (kya) $('#rze').textContent = t(J.nahigaya); }

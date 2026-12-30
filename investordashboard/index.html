@@ -532,7 +532,7 @@
         var shown = REVIEWS.length;
         var body;
         if (!REV_TOTAL) {
-            body = '<p class="none-yet">No one has left a review yet. They are asked for one straight after a reading, ' + "so this fills up as readings do.</p>";
+            body = '<p class="none-yet">A review stands here only when its writer has agreed to it being shown. ' + "None has so far. The average above counts every review.</p>";
         } else {
             body = REVIEWS.map(function(r) {
                 var stars = "★★★★★".slice(0, r.stars) + "☆☆☆☆☆".slice(0, 5 - r.stars);

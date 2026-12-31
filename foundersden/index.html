@@ -976,7 +976,7 @@
             $("rev-list").innerHTML = REV.map(function(r, i) {
                 var is = !r.may ? ["", "Only for you"] : r.shown ? ["live", "On askru.in"] : r.shown === false ? ["off", "Kept off"] : ["", "New"];
                 return '<div class="upd"><h3 class="serif"><span aria-hidden="true" style="color:#a3571a;letter-spacing:2px">' + "★".repeat(r.stars) + '<span style="opacity:.3">' + "★".repeat(5 - r.stars) + "</span></span> " + '<span class="pill ' + is[0] + '" style="vertical-align:3px">' + is[1] + "</span></h3>" +
-                    '<div class="at">' + r.stars + " of 5 · " + esc(stamp(new Date(r.at))) + (r.name ? " · " + esc(r.name) : "") + "</div>" + (r.body ? "<p>" + esc(r.body) + "</p>" : '<p class="none-yet">No words, only the stars.</p>') +
+                    '<div class="at">' + r.stars + " of 5 · " + esc(stamp(new Date(r.at))) + (r.name ? " · " + esc(r.name) : "") + (r.yearly ? " · Yearly Report" : "") + "</div>" + (r.body ? "<p>" + esc(r.body) + "</p>" : '<p class="none-yet">No words, only the stars.</p>') +
                     (r.may ? '<div class="x">' + (r.shown ? "" : '<button type="button" class="primary" data-rev="' + i + '" data-on="1">Show it on askru.in</button> ') + (r.shown === false ? "" : '<button type="button" class="' + (r.shown ? "danger" : "ghost") + '" data-rev="' + i + '" data-on="0">' + (r.shown ? "Take it off" : "Keep it off") + "</button>") + "</div>" : "") + "</div>";
             }).join("");
             $("rev-more").hidden = REV.length >= d.total;

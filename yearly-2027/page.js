@@ -192,6 +192,7 @@ ${a ? `<dl class="bll tn">${g || KOD ? `<div><dt>${t(J.item)}</dt><dd>${rup(poor
 ];
 const HEAD = [0, 0, 1, 1, 1, 2, 3, 3, 4];
 let dikhaK = -1; function kadam() {
+  if (!dekhbhaal && (!DAAM || DAAM.open)) pahuncha(k + 1);
   const wahi = dikhaK === k && !dekhbhaal, y = wahi ? $('.bb', bt)?.scrollTop ?? 0 : 0; dikhaK = k;
   const bnd = DAAM && !DAAM.open, sir = `<div class="bh"><button class="ic" data-a="back" aria-label="${t(J.back)}" ${!k || dekhbhaal || bnd ? 'style="visibility:hidden"' : ''}>${BK}</button><div class="mo" aria-hidden="true">${J.steps.map((s, i) => `<span class="${i < HEAD[k] ? 'ok' : i === HEAD[k] ? 'ab' : ''}"><i></i>${t(s)}</span>`).join('')}</div><button class="ic" data-a="x" aria-label="${t(J.close)}">${X}</button></div>`;
   bt.innerHTML = `${sir}<div class="bb"><div class="in">${dekhbhaal ? `${ruk('Ru')}<div class="care">${dekhbhaal.split(/(?<=\.) (?=Tele|Please|Agar|If)/).map(x => `<p>${esc(x)}</p>`).join('')}</div><button class="btn pl" data-a="x">${t(J.close)}</button>` : bnd ? `${ruk('Ru')}${rukna() ? $('.gnt').outerHTML : `<p class="msg">${t(J.x.closed)}</p>`}<button class="btn pl" data-a="x">${t(J.close)}</button>` : S[k]()}</div></div>`;
@@ -233,7 +234,7 @@ async function bhejo() {
   vyast = 0; if (!bt.open) return; if (j && typeof j.care === 'string') { dekhbhaal = j.care; F.q = ''; F.o = null; rakho(); return kadam(); }
   if (k !== ANT) return;
   if (j?.ok && j.payUrl) {
-    const gst = DAAM?.gst ?? BANA.gst, { code, list_paise, ...o } = j.offer, aam = { ...o, paise: list_paise ?? o.paise }, D = KOD ?? DAAM; if (D && D.offer.paise + D.taxPaise === j.totalPaise && JSON.stringify(ankOf(aam, gst)) === JSON.stringify(A)) { vyast = 1; yaadMein(LS, YAAD, F.ord = j.o); rakho(); return jao(j.payUrl); }
+    const gst = DAAM?.gst ?? BANA.gst, { code, list_paise, ...o } = j.offer, aam = { ...o, paise: list_paise ?? o.paise }, D = KOD ?? DAAM; if (D && D.offer.paise + D.taxPaise === j.totalPaise && JSON.stringify(ankOf(aam, gst)) === JSON.stringify(A)) { vyast = 1; yaadMein(LS, YAAD, F.ord = j.o); rakho(); pahuncha(ANT + 2); return jao(j.payUrl); }
     DAAM = null; await daam(); DAAM = { open: true, gst, ...DAAM, offer: aam, taxPaise: code ? DAAM?.taxPaise ?? 0 : j.taxPaise }; KOD = code ? { k: code, offer: j.offer, taxPaise: j.taxPaise } : null; dikhaoDaam(); dikkat = { pay: 'badla' }; return kadam();
   }
   const f = j?.error?.field; if (f === 'closed') { DAAM = { ...DAAM, open: false }; dikhaoDaam(); return kadam(); }
@@ -281,5 +282,17 @@ $('#copy').addEventListener('click', async () => { const u = location.origin + l
 document.addEventListener('click', e => { const m = $('.mn'); if (m.open && !e.target.closest('.mn summary')) m.open = false; const b = e.target.closest('.lg button,[data-kholo]'); if (!b) return; if (b.dataset.l) bhasha(+(b.dataset.l === 'hi'), 1); else { e.preventDefault(); kholo(); } });
 { const s = $('#stk'), seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); s.classList.toggle('on', ![...seen.values()].some(Boolean)); }, { rootMargin: '0px 0px -6% 0px' }); $$('.cta .btn,.bl .btn,.gh .btn').forEach(x => { seen.set(x, true); io.observe(x); }); }
 async function khulaKya(n = 0) { if (await daam()) { if (n && bt.open && !DAAM.open) kadam(); return; } if (n) $$('.bnd').forEach(e => { e.hidden = false; }); const ms = [2e3, 6e3, 15e3, 4e4][n]; if (ms) setTimeout(khulaKya, ms, n + 1); }
+const SV = window.NAKLI ? null : window.ASKRU, DBU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : SV?.url, GAYE = YAAD + 'g';
+const gino = (kahan, body) => { if (SV) fetch(DBU + kahan, { method: 'POST', keepalive: true, headers: { apikey: SV.anonKey, Authorization: 'Bearer ' + SV.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {}); };
+const pahuncha = n => { const p = +(yaadMein(SS, GAYE) ?? -1); if (KEY || n <= p) return; yaadMein(SS, GAYE, n); gino('/rest/v1/rpc/askru_yearly_reached', { p_from: p + 1, p_to: n }); };
+function aaya() {
+  const N = 'askru.visit.', u = ['source', 'medium', 'campaign'].map(x => Q.get('utm_' + x) || '-'), path = location.pathname, t0 = Date.now(); let key = yaadMein(SS, N + 'key'), gaya = 0;
+  if (!key) { yaadMein(SS, N + 'key', key = Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); yaadMein(SS, N + 'landing', path); }
+  if (u.some(x => x !== '-')) yaadMein(SS, N + 'campaign', u.join(' | ').slice(0, 200));
+  gino('/functions/v1/askru-visit', { key, path, ref: document.referrer || null, landing: yaadMein(SS, N + 'landing') || path, campaign: yaadMein(SS, N + 'campaign') });
+  const ja = () => { if (gaya) return; gaya = 1; gino('/functions/v1/askru-visit', { key, path, seconds: Math.round((Date.now() - t0) / 1e3) }); };
+  addEventListener('pagehide', ja); document.addEventListener('visibilitychange', () => { if (document.hidden) ja(); });
+}
+if (!KEY) { aaya(); pahuncha(0); }
 bhasha(l); chalo(); if (location.hash === '#banwao' && !KEY) { history.replaceState(null, '', location.pathname + location.search); kholo(); }
 if (KEY) { try { history.replaceState(null, '', location.pathname + '?o=' + KEY); } catch {} yaadMein(LS, YAAD, KEY); khulo(KEY, DIYA); } else { delete H.dataset.o; const o = yaadMein(LS, YAAD); if (/^[0-9a-f-]{36}$/.test(o || '')) { const a = $('#wapas'); a.hidden = false; a.href = '?o=' + o; if (window.NAKLI) a.addEventListener('click', e => { e.preventDefault(); khulo(o); }); } (window.requestIdleCallback || setTimeout)(() => khulaKya(), { timeout: 2000 }); }

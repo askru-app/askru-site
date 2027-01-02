@@ -1,20 +1,18 @@
 
 (() => {
-  const W = {"saal":2027,"pata":"yearly-2027/","pic":[["/yearly-2027/a/p-rohan-kundli.webp","/yearly-2027/a/p-rohan-cover.webp"]],"ghar":3,"ruko":25,"page":8,"s":"Yearly Report 2027","h":"Your 2027, month by month.","p":"Vedic, tarot and oracle in one report.","go":"See my 2027 report","band":"Close"}, d = document, H = d.documentElement, K = 'askru.saal.' + W.saal, hi = () => +(H.dataset.l === 'hi' || H.lang.startsWith('hi')), GHAR = /^\/(index\.html)?$/.test(location.pathname), aaj = () => new Date().toLocaleDateString('en-CA');
+  const W = {"saal":2027,"pata":"yearly-2027/","pic":[["/yearly-2027/a/p-rohan-kundli.webp","/yearly-2027/a/p-rohan-cover.webp"]],"ghar":3,"s":"Yearly Report 2027","h":"Your 2027, month by month.","p":"Vedic, tarot and oracle in one report.","go":"See my 2027 report","band":"Close"}, d = document, H = d.documentElement, K = 'askru.saal.' + W.saal, hi = () => +(H.dataset.l === 'hi' || H.lang.startsWith('hi')), GHAR = /^\/(index\.html)?$/.test(location.pathname), aaj = () => new Date().toLocaleDateString('en-CA');
   const yaad = v => { try { return v ? localStorage.setItem(K, v) : localStorage.getItem(K); } catch { return 1; } };
   const ho = () => [1, aaj()].includes(yaad());
-  if (ho() || /[?&](o|razorpay_\w+)=/.test(location.search)) return;
-  const kitna = v => { try { return v === undefined ? +sessionStorage.getItem(K) || 0 : sessionStorage.setItem(K, v); } catch { return 0; } };
-  let kul = kitna(), yahan = 0, taiyaar = null, host = null, aaya = 0, chhua = 0;
+  if (!GHAR || ho() || /[?&](o|razorpay_\w+)=/.test(location.search)) return;
+  let yahan = 0, taiyaar = null, host = null, aaya = 0, chhua = 0;
   const pata = () => window.ASKRU ? Promise.resolve() : new Promise((ok, no) => d.head.append(Object.assign(d.createElement('script'), { src: '/assets/config.js', onload: ok, onerror: no })));
   const poochho = () => pata().then(() => fetch(ASKRU.url + '/functions/v1/yearly-order', { headers: { apikey: ASKRU.anonKey, Authorization: 'Bearer ' + ASKRU.anonKey } })).then(r => r.json()).then(b => b.ok && b.open && b.offer ? b : null).catch(() => null);
   const likhRahe = () => /^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement?.tagName ?? ''), adhura = () => { try { return !!d.querySelector('#q')?.value.trim() || !!localStorage.getItem('askru_try_pending'); } catch { return false; } };
-  const upar = r => [...d.querySelectorAll('#fm,#ant .btn,#saal')].some(e => { const x = e.getBoundingClientRect(); return x.width && x.bottom > r.top - 8 && x.top < r.bottom && x.right > r.left && x.left < r.right; });
   const ghadi = setInterval(async () => {
-    if (d.hidden) return; yahan++; kitna(++kul); if (!GHAR && (kul < W.ruko || yahan < W.page) || 'khula' in H.dataset || likhRahe() || adhura()) return;
+    if (d.hidden) return; yahan++; if ('khula' in H.dataset || likhRahe() || adhura()) return;
     if (!taiyaar) { taiyaar = 1; const b = await poochho(); if (!b) return clearInterval(ghadi); taiyaar = b; banao(); return; }
-    if (taiyaar === 1 || !host || GHAR && yahan < W.ghar || ho()) return;
-    const h = host.offsetHeight, w = host.offsetWidth, x = host.offsetLeft, r = { top: innerHeight - h - 10, bottom: innerHeight, left: x, right: x + w }; if (h > innerHeight * .64 || !GHAR && upar(r)) return;
+    if (taiyaar === 1 || !host || yahan < W.ghar || ho()) return;
+    if (host.offsetHeight > innerHeight * .64) return;
     clearInterval(ghadi); H.dataset.saalc = ''; host.setAttribute('on', ''); yaad(aaj()); aaya = performance.now();
   }, 1e3);
   function banao() {

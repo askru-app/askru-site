@@ -4,7 +4,7 @@ window.BIKRI = (() => {
   const OPENS = '2026-12-31T11:59:00+05:30', COUPON = 39900, FOUND_FROM = '2026-12-31T18:00:00+05:30';
   const WHERE = [
     ['Instagram', 'https://www.instagram.com/reel/DhnSSW1BKtk/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'],
-    ['Facebook', 'https://www.facebook.com/profile.php?id=61595831228428', '<path d="M16.5 4H15a3.5 3.5 0 0 0-3.5 3.5V21M8 12.5h7.5"/>'],
+    ['Facebook', 'https://www.facebook.com/reel/1806046700470272', '<path d="M16.5 4H15a3.5 3.5 0 0 0-3.5 3.5V21M8 12.5h7.5"/>'],
   ];
   const two = (en, hi) => `<span class="e" lang="en">${en}</span><span class="h" lang="hi-Latn">${hi}</span>`, rupees = p => '₹' + (p / 100).toLocaleString('en-IN');
   const STYLE = `.kpn{display:grid;width:min(430px,100%);margin-top:16px;text-align:center;line-height:1.3;color:#3a1238;filter:drop-shadow(0 8px 13px #3a123833)}.kpn[hidden]{display:none}.yt .kpn{width:100%}.kpn p{margin:0;color:inherit}

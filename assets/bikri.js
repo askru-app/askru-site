@@ -3,7 +3,7 @@
 window.BIKRI = (() => {
   const OPENS = '2026-12-31T11:59:00+05:30', COUPON = 39900, FOUND_FROM = '2026-12-31T18:00:00+05:30';
   const WHERE = [
-    ['Instagram', 'https://www.instagram.com/askruai/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'],
+    ['Instagram', 'https://www.instagram.com/reel/DhnSSW1BKtk/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'],
     ['Facebook', 'https://www.facebook.com/profile.php?id=61595831228428', '<path d="M16.5 4H15a3.5 3.5 0 0 0-3.5 3.5V21M8 12.5h7.5"/>'],
   ];
   const two = (en, hi) => `<span class="e" lang="en">${en}</span><span class="h" lang="hi-Latn">${hi}</span>`, rupees = p => '₹' + (p / 100).toLocaleString('en-IN');

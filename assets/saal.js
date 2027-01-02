@@ -1,6 +1,6 @@
 
 (() => {
-  const W = {"saal":2027,"pata":"yearly-2027/","pic":[["/yearly-2027/a/p-rohan-kundli.webp","/yearly-2027/a/p-rohan-cover.webp"]],"ghar":3,"s":"Yearly Report 2027","h":"Your 2027, month by month.","p":"Vedic, tarot and oracle in one report.","go":"See my 2027 report","band":"Close"}, d = document, H = d.documentElement, K = 'askru.saal.' + W.saal, hi = () => +(H.dataset.l === 'hi' || H.lang.startsWith('hi')), GHAR = /^\/(index\.html)?$/.test(location.pathname), aaj = () => new Date().toLocaleDateString('en-CA');
+  const W = {"saal":2027,"pata":"yearly-2027/","pic":[["/yearly-2027/a/p-rohan-kundli.webp","/yearly-2027/a/p-rohan-cover.webp"]],"ghar":3,"s":"Yearly Report 2027","h":"Your 2027, month by month.","p":"Vedic, tarot and oracle in one report.","go":"See my 2027 report","band":"Close"}, d = document, H = d.documentElement, K = 'askru.saal.' + W.saal + '.din', hi = () => +(H.dataset.l === 'hi' || H.lang.startsWith('hi')), GHAR = /^\/(index\.html)?$/.test(location.pathname), aaj = () => new Date().toLocaleDateString('en-CA');
   const yaad = v => { try { return v ? localStorage.setItem(K, v) : localStorage.getItem(K); } catch { return 1; } };
   const ho = () => [1, aaj()].includes(yaad());
   if (!GHAR || ho() || /[?&](o|razorpay_\w+)=/.test(location.search)) return;
